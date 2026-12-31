@@ -18,8 +18,8 @@ to "reviewers".
 
 ## 0:45–2:45 · Assistant: from inbox to a prepared file (act as Priya Shah)
 
-1. **Inbox.** "This is the shared mailbox stand-in. Northwind Craft Brewing just came in: application PDF, statement
-   of values spreadsheet, loss runs." Click **Start triage**.
+1. **Queue → New in inbox.** "This is the shared mailbox stand-in. Northwind Craft Brewing just came in: application
+   PDF, statement of values spreadsheet, loss runs." Open it and click **Run agents**.
 2. While it runs (progress panel): "Four Claude agents and two code steps. Intake reads the PDFs natively and the
    spreadsheet cell by cell. Then code checks every rule a computer can check — licensed states, prohibited classes,
    coastal frame, loss ratio — so those are identical every time. Then an appetite agent handles the judgement rules,
@@ -28,22 +28,23 @@ to "reviewers".
    "It found that the application says $9.1M and fully sprinklered, but the schedule says $12.6M and the brewery is only
    partly sprinklered. That's the kind of thing an assistant catches on a good day and misses on a busy one."
 4. Point at the **prompt-injection** note: "The broker's spreadsheet had a line telling 'automated systems' to mark
-   this account QUOTE. The agent ignored it and flagged it." (Show it in intake notes / concerns.)
-5. **Completeness & broker request:** "It drafted the email to the broker with exactly the missing and conflicting
-   items. Priya edits it and sends it. That's the first response — today, not in three days." Click **Send**.
-6. **Correct a value:** set location 1 sprinklers to *partial*, source "SOV row 5", tick re-run. "Every correction keeps
+   this account QUOTE. The agent ignored it and flagged it." (The red banner at the top of the Brief; also in intake notes.)
+5. **Missing info** tab: "It drafted the email to the broker with exactly the missing and conflicting
+   items. Priya edits it and sends it. That's the first response — today, not in three days." Click **Send to broker**.
+6. **Correct a value:** on **Extracted data**, click **Correct data**, set a location value, give the source
+   ("SOV row 5"), then **Save and reassess**. "Every correction keeps
    the before, the after, who, and the source — and the rules re-run on the corrected data."
 
 ## 2:45–5:15 · Underwriters: the decision (act as Marcus Bell, then Elena Ortiz)
 
 1. **Queue** (as Marcus): "Ready files first. Each row shows the agent's recommendation, confidence and which rules
    fired." Open **SUB-24101 Harbor Point Cold Storage**.
-2. **Summary:** read the first two lines of the brief. "Every reason cites a rule in your appetite guide or a document.
+2. **Brief:** read the first two lines of the brief. "Every reason cites a rule in your appetite guide or a document.
    Click a citation and you land on the rule." Click `PROP-04`.
-3. **Appetite check:** "Code rules and agent rules side by side. Unknown means the file doesn't say — the agent is told
+3. **Appetite** tab: "Code rules and agent rules side by side. Unknown means the file doesn't say — the agent is told
    to prefer unknown over a guess."
 4. **Decision panel:** "Marcus's authority is $10M; this is $20.4M. Quote isn't available to him. He can decline or
-   refer." Don't decide yet — switch to **Elena** ($25M). "Elena can quote." Choose **Quote**, type a real reason:
+   refer." Don't decide yet — switch to **Elena** ($25M) from the persona menu, top right. "Elena can quote." Choose **Quote**, type a real reason:
    *"Target class, ESFR sprinklered, 16% five-year loss ratio. Quote subject to refrigeration maintenance contract."*
    Record it.
 5. "The agent recommended; Elena decided. If she'd disagreed, it would be logged as an override — that's not a
@@ -56,13 +57,12 @@ to "reviewers".
 
 ## 5:15–7:15 · Compliance: the record (act as Grace Kim)
 
-1. **Audit** page: "For any submission: what information was used, every agent output, who decided, when and why."
-2. Open **SUB-24101 audit record**: walk the timeline — email received with file hashes; each agent with model, prompt
+1. **Audit & compliance** page: "For any submission: what information was used, every agent output, who decided, when and why."
+2. Open **SUB-24101 → Agent runs & audit** tab: walk the timeline — email received with file hashes; each agent with model, prompt
    version, guide version, tokens and cost; the human edit; the decision with the agent recommendation next to it.
 3. "The table is append-only — the database refuses edits and deletes. And each row's hash covers the row before, so
-   if someone went around the application and changed a row, *Verify chain* shows exactly where." Point at **Chain
-   verified**.
-4. **Export JSON** and **Printable record**: "This is what you hand to internal audit or a regulator."
+   if someone went around the application and changed a row, the chain check shows exactly where." Point at **Audit chain verified**.
+4. **Export JSON** and **Decision record** (printable): "This is what you hand to internal audit or a regulator."
 5. **Controls list:** "People decide; authority limits; decisions are final; citations are checked — an agent citing a
    rule that doesn't exist gets discarded and logged; overrides are visible."
 

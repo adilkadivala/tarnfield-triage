@@ -6,3 +6,5 @@ __pycache__
 data/*.sqlite*
 data/uploads
 tests
+frontend/node_modules
+app/static/dist

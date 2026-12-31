@@ -90,7 +90,7 @@ Tarnfield's systems.
 - Six submissions ship with **precomputed** real agent runs (`data/precomputed/`, made by `scripts/precompute.py`), so
   browsing costs nothing. Their audit events are marked `precomputed` and keep the original model, prompt version,
   tokens and timestamp.
-- Live runs (Start triage, re-run after a correction, upload) are capped at **3 per user per day** and a global
+- Live runs (Run agents, re-run after a correction, upload) are capped at **3 per user per day** and a global
   **$5 per day** budget enforced from the token ledger. `LLM_ENABLED=false` switches live runs off.
 - Uploads: PDF/XLSX/CSV/TXT only, at most 6 files, 10 MB each, 25 pages per PDF.
 
@@ -99,13 +99,17 @@ Tarnfield's systems.
 ```bash
 uv sync
 cp .env.example .env    # set ANTHROPIC_API_KEY, SESSION_SECRET, DEMO_PASSWORD
+(cd frontend && npm install && npm run build)   # builds the React app into app/static/dist
 uv run uvicorn app.main:app --reload
 ```
+
+Frontend development with hot reload: run the API on port 8000 (`uv run uvicorn app.main:app --reload`) and
+`cd frontend && npm run dev`; Vite proxies `/api` and `/files` to it.
 
 Credentials for the Claude API: `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`
 
 ```bash
-uv run pytest                                   # 42 tests, no API calls (fake LLM)
+uv run pytest                                   # 44 tests, no API calls (fake LLM)
 uv run python scripts/generate_samples.py       # rebuild the sample submissions
 uv run python scripts/precompute.py             # real agent runs for the demo (about $0.30-0.60 each)
 ```
@@ -121,8 +125,9 @@ fly deploy
 
 ## Stack and design choices
 
-- **Python, FastAPI, Jinja2 + HTMX.** Server-rendered pages: fast to build, fast to load, nothing to install. HTMX polls
-  the pipeline progress.
+- **FastAPI JSON API + React SPA.** The backend is a JSON API under `/api`; the UI is React 19 + TypeScript, built with
+  Vite, styled with Tailwind CSS v4 and shadcn/ui components, with TanStack Query for data fetching (it polls while
+  the agents run). FastAPI serves the built app, so it deploys as one container with one origin and cookie auth.
 - **LangGraph** for the pipeline: explicit nodes and conditional edges (skip intake when re-assessing after a human
   correction; draft a broker request only when something is missing).
 - **Claude through the official Anthropic SDK** (`client.beta.messages.parse` with Pydantic output schemas), model
@@ -180,10 +185,10 @@ app/
   policy_system.py     policy system stand-in
   audit.py             append-only hash-chained log, verification, export
   service.py           human actions: decisions, edits, broker requests (permission and authority checks)
-  main.py              FastAPI routes
-  templates/, static/  UI
+  main.py              FastAPI JSON API, serves the built frontend
 data/                  appetite guide, policy system, inbox, precomputed runs
 scripts/               sample generator, precompute
-tests/                 42 tests
+frontend/              React + Tailwind + shadcn/ui app (pages/, components/, lib/api.ts)
+tests/                 44 tests
 docs/VIDEO_SCRIPT.md   presentation script
 ```
