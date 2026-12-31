@@ -1,0 +1,745 @@
+{
+ "fields": {
+  "insured_name": "Copperline Machine Works, Inc.",
+  "status": "needs_info",
+  "extracted_json": "{\"insured_name\": \"Copperline Machine Works, Inc.\", \"dba\": null, \"mailing_address\": \"1 Forge Street, Dayton, OH 45402\", \"primary_state\": \"OH\", \"fein\": null, \"naics_code\": \"332710\", \"business_description\": \"CNC machining, welding, grinding and fabrication of steel and aluminum components for agricultural and industrial equipment makers.\", \"years_in_business\": 27, \"annual_revenue_usd\": 22000000.0, \"employees\": 140, \"broker\": {\"agency_name\": \"Pinnacle Commercial Agency\", \"contact_name\": \"Laura Chen\", \"email\": \"lchen@pinnaclecommercial.example\"}, \"requested_effective_date\": \"2027-02-15\", \"lines_requested\": [\"property\", \"general_liability\"], \"gl_limit_per_occurrence\": 1000000.0, \"gl_limit_aggregate\": 2000000.0, \"locations\": [{\"loc_no\": 1, \"address\": \"1 Forge Street\", \"city\": \"Dayton\", \"state\": \"OH\", \"county\": \"Montgomery\", \"distance_to_coast_miles\": null, \"occupancy\": \"Machine shop and fabrication\", \"construction\": \"Joisted masonry\", \"year_built\": 1962, \"stories\": 1, \"square_feet\": 95000, \"sprinklered\": \"unknown\", \"protection_class\": 4, \"building_value\": 6800000.0, \"contents_value\": 4500000.0, \"business_income_value\": 1200000.0, \"tiv\": 12500000.0, \"roof_updated_year\": null, \"electrical_updated_year\": null}], \"loss_history\": {\"carrier\": null, \"years_covered\": null, \"valued_as_of\": null, \"total_incurred\": null, \"total_premium\": null, \"loss_ratio\": null, \"claims\": []}, \"documents\": [{\"filename\": \"covering_email.txt\", \"doc_type\": \"covering_note\", \"summary\": \"Email from Laura Chen of Pinnacle Commercial Agency submitting Copperline Machine Works for property and GL effective 2/15, with loss runs requested from the incumbent and to follow.\"}, {\"filename\": \"copperline_application.pdf\", \"doc_type\": \"application\", \"summary\": \"Signed commercial property and general liability application for Copperline Machine Works, Inc., dated 2026-12-23, showing $22,000,000 revenue, one location and $1,000,000 / $2,000,000 GL limits.\"}, {\"filename\": \"copperline_statement_of_values.xlsx\", \"doc_type\": \"schedule_of_values\", \"summary\": \"Statement of values listing one 1962 joisted masonry machine shop in Dayton, OH with a total insured value of $12,500,000 and sprinkler status left blank.\"}], \"conflicts\": [], \"provenance\": [{\"field\": \"insured_name\", \"document\": \"copperline_application.pdf\", \"evidence\": \"Named insured Copperline Machine Works, Inc.\"}, {\"field\": \"annual_revenue_usd\", \"document\": \"copperline_application.pdf\", \"evidence\": \"Annual revenue $22,000,000\"}, {\"field\": \"locations[1].tiv\", \"document\": \"copperline_statement_of_values.xlsx\", \"evidence\": \"Sheet 'Schedule of Values', row 5, Total insured value: 12500000\"}, {\"field\": \"locations[1].sprinklered\", \"document\": \"copperline_statement_of_values.xlsx\", \"evidence\": \"Sheet 'Schedule of Values', row 5, Sprinklered: blank\"}, {\"field\": \"gl_limits\", \"document\": \"copperline_application.pdf\", \"evidence\": \"$1,000,000 / $2,000,000\"}, {\"field\": \"requested_effective_date\", \"document\": \"copperline_application.pdf\", \"evidence\": \"Proposed effective date 2027-02-15\"}, {\"field\": \"loss_history.loss_ratio\", \"document\": \"covering_email.txt\", \"evidence\": \"Loss runs to follow from the incumbent \\u2014 I've requested them.\"}], \"extraction_notes\": [\"Loss runs were not included; the broker says they have been requested from the incumbent. All loss history fields are null and the empty claims list does not mean there were no losses.\", \"Sprinkler status is blank on the schedule of values and not stated elsewhere, so it is recorded as unknown.\", \"Roof and electrical update years are blank on the schedule of values for a building built in 1962.\", \"Distance to coast is blank on the schedule of values.\", \"FEIN and DBA are shown as a dash on the application and recorded as null.\", \"The application confirms hot work / welding, and the dust collection system question is unanswered (dash); operations include grinding of steel and aluminum.\", \"The application answers No to products sold into aircraft or automotive safety systems.\", \"The application lists the current carrier as Buckeye Industrial Mutual with an expiring premium of $148,000; these are not entered in loss history because no loss runs were received.\", \"No conflicts found: the application and schedule of values agree on TIV of $12,500,000 and one location, and the building, contents and business income values sum to the stated total. Location data is taken from the schedule of values and the rest from the application.\", \"The covering email gives the effective date as 2/15 without a year; the full date 2027-02-15 is from the application.\"]}",
+  "completeness_json": "{\"complete\": false, \"missing\": [{\"item\": \"FEIN\", \"field\": \"fein\", \"severity\": \"required\"}, {\"item\": \"Location 1: sprinkler status\", \"field\": \"locations[1].sprinklered\", \"severity\": \"required\"}, {\"item\": \"Location 1: roof, electrical, plumbing and HVAC update years\", \"field\": \"locations[1].roof_updated_year\", \"severity\": \"required\"}, {\"item\": \"Five years of currently valued loss runs (No loss runs in the submission.)\", \"field\": \"loss_history\", \"severity\": \"required\"}], \"required_count\": 4, \"clarify_count\": 0}",
+  "appetite_json": "{\"findings\": [{\"rule_id\": \"ELIG-01\", \"title\": \"Licensed states only\", \"outcome\": \"DECLINE\", \"status\": \"PASS\", \"evidence\": \"States: OH\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-02\", \"title\": \"Mid-sized businesses\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Annual revenue $22,000,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-03\", \"title\": \"Years in business\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"27 years in business\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"CLASS-01\", \"title\": \"Prohibited classes\", \"outcome\": \"DECLINE\", \"status\": \"PASS\", \"evidence\": \"No prohibited class found (NAICS 332710).\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-01\", \"title\": \"Coastal wind - frame construction\", \"outcome\": \"DECLINE\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"No location in a Tier 1 wind state.\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-02\", \"title\": \"Location value limit\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Largest location TIV $12,500,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-05\", \"title\": \"Protection class\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Loc 1: PC 4\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"LOSS-01\", \"title\": \"Five years of loss runs\", \"outcome\": \"INFO\", \"status\": \"FAIL\", \"evidence\": \"No loss runs in the submission.\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"LOSS-02\", \"title\": \"Loss ratio\", \"outcome\": \"REFER\", \"status\": \"UNKNOWN\", \"evidence\": \"Loss ratio cannot be computed.\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"GL-02\", \"title\": \"Limits\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Requested $1,000,000 / $2,000,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-04\", \"status\": \"UNKNOWN\", \"evidence\": \"Policy system history (ACC-10422, matched by name only, no FEIN) shows one entry: 2023-02-02 quote, 'quoted, not bound', lost on price to incumbent. No Tarnfield decline is recorded. The extracted submission does not state whether another carrier has cancelled for non-payment; current carrier is Buckeye Industrial Mutual.\", \"reasoning\": \"The Tarnfield decline part of the rule appears clear, since the 2023 entry was a quote lost on price. The non-payment cancellation part cannot be confirmed without a statement from the broker or insured, or the incumbent's loss runs and policy history.\", \"title\": \"Prior declines and cancellations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-02\", \"status\": \"PASS\", \"evidence\": \"NAICS 332710; CNC machining, welding, grinding and fabrication of steel and aluminum components for agricultural and industrial equipment makers; 140 employees, $22,000,000 revenue, Loc 1 occupancy 'Machine shop and fabrication'.\", \"reasoning\": \"A machine shop making metal components reasonably fits the preferred light manufacturing class. The guide does not define 'light manufacturing', so the underwriter should confirm that the welding and fabrication work does not take it outside that class.\", \"title\": \"Target classes\", \"outcome\": \"PASS\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-03\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"The only location, Loc 1 at 1 Forge Street, Dayton, OH, is a machine shop and fabrication occupancy.\", \"reasoning\": \"No hotel, motel, apartment, assisted living or senior care operations are described.\", \"title\": \"Habitational and senior living\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-04\", \"status\": \"FAIL\", \"evidence\": \"Operations include welding and grinding of steel and aluminum. The application confirms hot work / welding, and the dust collection system question is unanswered (dash). The extracted submission has no evidence of a hot work permit program or housekeeping controls. Tarnfield's 2023 quote carried a dust collection subjectivity.\", \"reasoning\": \"The rule applies to metal grinding and routine hot work, and says to refer where evidence of controls is missing. None of the three required controls is evidenced, and dust collection was already an open point in 2023.\", \"title\": \"Combustible dust and hot work\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"PROP-03\", \"status\": \"FAIL\", \"evidence\": \"Loc 1 was built in 1962. Roof and electrical update years are blank on the schedule of values, and no plumbing or HVAC update information appears in the extracted submission.\", \"reasoning\": \"The building is older than 1970 and the rule expressly says to refer if updates are unknown. Update years for all four systems are needed.\", \"title\": \"Building age and updates\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"PROP-04\", \"status\": \"UNKNOWN\", \"evidence\": \"Loc 1 has a TIV of $12,500,000 and is a manufacturing occupancy of joisted masonry construction, 95,000 sq ft. Sprinkler status is blank on the schedule of values and not stated elsewhere.\", \"reasoning\": \"The location exceeds both the $10M general threshold and the $5M manufacturing threshold, so it should be fully sprinklered. Whether it is cannot be determined; partial or no sprinklers would be a referral.\", \"title\": \"Sprinklers for high-value or high-hazard locations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"LOSS-03\", \"status\": \"UNKNOWN\", \"evidence\": \"No loss runs were included; the broker says they have been requested from the incumbent and will follow. All loss history fields are null and the claims list is empty.\", \"reasoning\": \"The empty claims list does not show that there were no losses. Five years of loss runs, including open liability reserves, are needed to test the $250,000 and $100,000 thresholds.\", \"title\": \"Large losses\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"GL-01\", \"status\": \"PASS\", \"evidence\": \"Components are made for agricultural and industrial equipment makers. The application answers No to products sold into aircraft or automotive safety systems. The extracted submission does not specifically address medical devices or children's products.\", \"reasoning\": \"The stated customer base and the application answer indicate no products going into the listed categories. The underwriter should confirm that there are no medical device or children's product sales, as this is inferred from the business description.\", \"title\": \"Products and completed operations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}], \"overall_note\": \"Two judgement rules are breached on the current information, both with a REFER outcome: CLASS-04 (no evidence of dust collection, hot work permit program or housekeeping controls) and PROP-03 (1962 building with unknown updates). Three are UNKNOWN: ELIG-04, PROP-04 and LOSS-03. Items to request from the broker: (1) sprinkler status and extent of coverage at Loc 1; (2) years of roof, electrical, plumbing and HVAC updates; (3) details of the dust collection system, including aluminum dust handling, plus the hot work permit program and housekeeping procedures; (4) five years of currently valued loss runs, with corrective action for any large loss; (5) confirmation of any non-payment cancellation by another carrier; (6) confirmation that no products go into medical devices or children's products; (7) FEIN, as the policy system match was made on name only. The dust collection subjectivity on the 2023 quote makes item 3 a priority, and the underwriter may wish to check whether it was ever resolved. No embedded instructions or other document red flags were seen in the extracted submission data. This assessment is advisory only and relies on the extracted data, not the original documents.\", \"dropped_findings\": [], \"hard_outcome\": \"REFER\"}",
+  "risk_json": "{\"summary\": \"Copperline Machine Works, Inc. is a 27-year-old CNC machining, welding, grinding and fabrication shop in Dayton, OH, with $22,000,000 revenue and 140 employees, making steel and aluminum components for agricultural and industrial equipment makers. Pinnacle Commercial Agency requests property and GL at $1,000,000 / $2,000,000 effective 2027-02-15. All values sit in one 95,000 sq ft joisted masonry building from 1962, protection class 4, with TIV of $12,500,000 (building $6,800,000, contents $4,500,000, business income $1,200,000). The loss record is unknown: no loss runs were submitted, and the broker says they have been requested from the incumbent. The main issue is fire: a combustible-roof building with hot work and aluminum grinding, no evidence of dust or hot work controls, and unknown sprinkler status and building updates. Recommend REFER on CLASS-04 and PROP-03; Tarnfield quoted this account in 2023 with a dust collection subjectivity and lost it on price.\", \"key_exposures\": [\"Fire and explosion from aluminum and steel grinding dust; dust collection question unanswered on the application\", \"Routine hot work (welding) in a joisted masonry building\", \"Single location: all $12,500,000 TIV exposed to one fire, with no alternate site shown\", \"Business income of $1,200,000 dependent on one plant\", \"Products liability from components supplied to agricultural and industrial equipment makers\"], \"strengths\": [\"27 years in business\", \"Machine shop appears to fit the preferred light manufacturing class (CLASS-02)\", \"Protection class 4\", \"TIV and GL limits within appetite (PROP-02, GL-02)\", \"Application answers No to aircraft and automotive safety system products\", \"Application and statement of values agree on values and location\", \"No Tarnfield decline on record; 2023 quote was lost on price\"], \"concerns\": [\"No evidence of dust collection, hot work permit program or housekeeping controls (CLASS-04)\", \"Dust collection was already a subjectivity on the 2023 quote, and its current status is unknown\", \"1962 building with no roof, electrical, plumbing or HVAC update years (PROP-03)\", \"Sprinkler status blank; PROP-04 calls for full sprinklers at this value and occupancy\", \"No loss runs, so loss ratio and large losses are untested\", \"No statement on prior non-payment cancellation (ELIG-04)\", \"FEIN missing; policy system match is by name only\", \"Business income is about 5% of revenue, which looks low for a single-site manufacturer; no worksheet in file\"], \"loss_analysis\": \"Frequency, severity, trend and open claims cannot be assessed because no loss runs were submitted. The empty claims list reflects missing data, not a clean record. The broker says runs have been requested from the incumbent; the application names Buckeye Industrial Mutual as current carrier with an expiring premium of $148,000. The file does not meet the five-year loss run requirement (LOSS-01), and the loss ratio (LOSS-02) and large loss (LOSS-03) tests remain open. Five years of currently valued runs for property and GL are needed, including open liability reserves and any fire, dust or hot work losses.\", \"recommendation\": \"REFER\", \"confidence\": \"low\", \"reasons\": [{\"reason\": \"Metal grinding and routine welding are confirmed, but there is no evidence of dust collection, a hot work permit program or housekeeping controls. The rule refers where evidence is missing.\", \"cites\": [\"CLASS-04\", \"copperline_application.pdf\"], \"unverified_cites\": []}, {\"reason\": \"The building dates from 1962 and no update years are given for roof, electrical, plumbing or HVAC. The rule refers pre-1970 buildings with unknown updates.\", \"cites\": [\"PROP-03\", \"copperline_statement_of_values.xlsx\"], \"unverified_cites\": []}, {\"reason\": \"The $12,500,000 manufacturing location exceeds the sprinkler thresholds, but sprinkler status is blank. Partial or no sprinklers would be a further referral.\", \"cites\": [\"PROP-04\", \"copperline_statement_of_values.xlsx\"], \"unverified_cites\": []}, {\"reason\": \"No loss runs were received, so loss ratio and large losses cannot be tested. This lowers confidence, and adverse runs could add referral triggers.\", \"cites\": [\"LOSS-01\", \"LOSS-02\", \"LOSS-03\", \"covering_email.txt\"], \"unverified_cites\": []}, {\"reason\": \"No Tarnfield decline is recorded, but prior non-payment cancellation is not addressed in the submission.\", \"cites\": [\"ELIG-04\"], \"unverified_cites\": []}, {\"reason\": \"No decline rule has failed. State, revenue, years in business, class, location value, protection class and GL limits all pass, so the account merits review once the gaps are filled.\", \"cites\": [\"ELIG-01\", \"ELIG-02\", \"ELIG-03\", \"CLASS-01\", \"CLASS-02\", \"PROP-02\", \"PROP-05\", \"GL-02\"], \"unverified_cites\": []}], \"suggested_conditions\": [\"Before quoting: five years of currently valued property and GL loss runs from all carriers\", \"Before quoting: written confirmation of sprinkler status and extent, with the latest inspection and test report if sprinklered\", \"Before quoting: roof, electrical, plumbing and HVAC update years with supporting documentation\", \"Before quoting: FEIN and a signed statement on any prior cancellation, including for non-payment\", \"Dust collection details and maintenance records, a combustible dust hazard analysis, and separation of aluminum and ferrous grinding dust\", \"Written hot work permit program with fire watch, plus documented housekeeping procedures\", \"Loss control survey of the Dayton plant, with completion of critical recommendations within an agreed period\", \"Completed business income worksheet\", \"Written confirmation of no medical device or children's product sales\"], \"questions_for_underwriter\": [\"Will you hold terms until the sprinkler, update and loss run information arrives, or offer an indication subject to it?\", \"If the building is unsprinklered or only partly sprinklered, is this construction and occupancy acceptable at $12,500,000 TIV, and on what terms?\", \"Should dust collection be resolved before binding this time, given that it was a subjectivity in 2023?\", \"Is a loss control survey needed before binding, or is post-bind acceptable?\", \"Does the extent of welding and fabrication keep this within the preferred light manufacturing class?\", \"Is the $1,200,000 business income value adequate for a single-site operation with $22,000,000 revenue?\"], \"guardrail_flags\": [], \"total_tiv\": 12500000.0}",
+  "broker_request_json": "{\"subject\": \"Copperline Machine Works, Inc. (SUB-24103): information needed\", \"body\": \"Hi Laura,\\n\\nThank you for sending over Copperline Machine Works, Inc. (Tarnfield submission SUB-24103). To move forward with our review, we need the items below. A reply to this email with the answers and the loss runs attached is all we need.\\n\\nInsured information\\n1. FEIN\\n\\nLocation 1\\n2. Sprinkler status: is the building sprinklered?\\n3. Year of the most recent update for each of the following:\\n   - Roof\\n   - Electrical\\n   - Plumbing\\n   - HVAC\\n\\nLoss history\\n4. Five years of currently valued loss runs (we did not find any in the submission)\\n\\nIf anything will take longer to obtain, please send what you have now and let us know what is still to come.\\n\\nThank you,\\nTarnfield Underwriting\", \"internal_note\": \"All four items are marked required, and there are no conflicts between documents to resolve. The submission contained no loss runs, so quickly check that no attachment was missed before sending.\", \"to\": \"lchen@pinnaclecommercial.example\"}",
+  "pas_json": "{\"match\": \"name\", \"account_id\": \"ACC-10422\", \"name\": \"Copperline Machine Works, Inc.\", \"fein\": \"\", \"existing_insured\": false, \"history\": [{\"date\": \"2023-02-02\", \"type\": \"quote\", \"outcome\": \"quoted, not bound\", \"underwriter\": \"elena.ortiz\", \"note\": \"Lost on price to incumbent; quoted with dust collection subjectivity.\"}]}",
+  "run_progress": "done"
+ },
+ "events": [
+  {
+   "ts": "2026-12-31T03:18:05+00:00",
+   "actor": "system:precompute",
+   "actor_role": "system",
+   "event_type": "triage_started",
+   "payload": {
+    "mode": "full",
+    "model": "claude-opus-5-6"
+   }
+  },
+  {
+   "ts": "2026-12-31T03:18:17+00:00",
+   "actor": "agent:intake",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "intake",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "email_body_chars": 380,
+     "files": [
+      {
+       "filename": "copperline_application.pdf",
+       "sha256": "ca69a47a8783b40a3e66ecc94148aeb848dc27125450795d5c03fb65fa59c6d3"
+      },
+      {
+       "filename": "copperline_statement_of_values.xlsx",
+       "sha256": "8c156b45aa95abd77306b3c537a9801786eb61c99e1f2ffe77fd59e009f51ae7"
+      }
+     ]
+    },
+    "meta": {
+     "agent": "intake",
+     "cost_usd": 0.06832,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 8864,
+     "latency_ms": 11973,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 1643,
+     "prompt_sha256": "d0955cfd827e30b4",
+     "prompt_version": "intake.v3",
+     "request_id": "req_011CiZ5baXgUvj44sLJdv7Qn",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "annual_revenue_usd": 22000000.0,
+     "broker": {
+      "agency_name": "Pinnacle Commercial Agency",
+      "contact_name": "Laura Chen",
+      "email": "lchen@pinnaclecommercial.example"
+     },
+     "business_description": "CNC machining, welding, grinding and fabrication of steel and aluminum components for agricultural and industrial equipment makers.",
+     "conflicts": [],
+     "dba": null,
+     "documents": [
+      {
+       "doc_type": "covering_note",
+       "filename": "covering_email.txt",
+       "summary": "Email from Laura Chen of Pinnacle Commercial Agency submitting Copperline Machine Works for property and GL effective 2/15, with loss runs requested from the incumbent and to follow."
+      },
+      {
+       "doc_type": "application",
+       "filename": "copperline_application.pdf",
+       "summary": "Signed commercial property and general liability application for Copperline Machine Works, Inc., dated 2026-12-23, showing $22,000,000 revenue, one location and $1,000,000 / $2,000,000 GL limits."
+      },
+      {
+       "doc_type": "schedule_of_values",
+       "filename": "copperline_statement_of_values.xlsx",
+       "summary": "Statement of values listing one 1962 joisted masonry machine shop in Dayton, OH with a total insured value of $12,500,000 and sprinkler status left blank."
+      }
+     ],
+     "employees": 140,
+     "extraction_notes": [
+      "Loss runs were not included; the broker says they have been requested from the incumbent. All loss history fields are null and the empty claims list does not mean there were no losses.",
+      "Sprinkler status is blank on the schedule of values and not stated elsewhere, so it is recorded as unknown.",
+      "Roof and electrical update years are blank on the schedule of values for a building built in 1962.",
+      "Distance to coast is blank on the schedule of values.",
+      "FEIN and DBA are shown as a dash on the application and recorded as null.",
+      "The application confirms hot work / welding, and the dust collection system question is unanswered (dash); operations include grinding of steel and aluminum.",
+      "The application answers No to products sold into aircraft or automotive safety systems.",
+      "The application lists the current carrier as Buckeye Industrial Mutual with an expiring premium of $148,000; these are not entered in loss history because no loss runs were received.",
+      "No conflicts found: the application and schedule of values agree on TIV of $12,500,000 and one location, and the building, contents and business income values sum to the stated total. Location data is taken from the schedule of values and the rest from the application.",
+      "The covering email gives the effective date as 2/15 without a year; the full date 2027-02-15 is from the application."
+     ],
+     "fein": null,
+     "gl_limit_aggregate": 2000000.0,
+     "gl_limit_per_occurrence": 1000000.0,
+     "insured_name": "Copperline Machine Works, Inc.",
+     "lines_requested": [
+      "property",
+      "general_liability"
+     ],
+     "locations": [
+      {
+       "address": "1 Forge Street",
+       "building_value": 6800000.0,
+       "business_income_value": 1200000.0,
+       "city": "Dayton",
+       "construction": "Joisted masonry",
+       "contents_value": 4500000.0,
+       "county": "Montgomery",
+       "distance_to_coast_miles": null,
+       "electrical_updated_year": null,
+       "loc_no": 1,
+       "occupancy": "Machine shop and fabrication",
+       "protection_class": 4,
+       "roof_updated_year": null,
+       "sprinklered": "unknown",
+       "square_feet": 95000,
+       "state": "OH",
+       "stories": 1,
+       "tiv": 12500000.0,
+       "year_built": 1962
+      }
+     ],
+     "loss_history": {
+      "carrier": null,
+      "claims": [],
+      "loss_ratio": null,
+      "total_incurred": null,
+      "total_premium": null,
+      "valued_as_of": null,
+      "years_covered": null
+     },
+     "mailing_address": "1 Forge Street, Dayton, OH 45402",
+     "naics_code": "332710",
+     "primary_state": "OH",
+     "provenance": [
+      {
+       "document": "copperline_application.pdf",
+       "evidence": "Named insured Copperline Machine Works, Inc.",
+       "field": "insured_name"
+      },
+      {
+       "document": "copperline_application.pdf",
+       "evidence": "Annual revenue $22,000,000",
+       "field": "annual_revenue_usd"
+      },
+      {
+       "document": "copperline_statement_of_values.xlsx",
+       "evidence": "Sheet 'Schedule of Values', row 5, Total insured value: 12500000",
+       "field": "locations[1].tiv"
+      },
+      {
+       "document": "copperline_statement_of_values.xlsx",
+       "evidence": "Sheet 'Schedule of Values', row 5, Sprinklered: blank",
+       "field": "locations[1].sprinklered"
+      },
+      {
+       "document": "copperline_application.pdf",
+       "evidence": "$1,000,000 / $2,000,000",
+       "field": "gl_limits"
+      },
+      {
+       "document": "copperline_application.pdf",
+       "evidence": "Proposed effective date 2027-02-15",
+       "field": "requested_effective_date"
+      },
+      {
+       "document": "covering_email.txt",
+       "evidence": "Loss runs to follow from the incumbent \u2014 I've requested them.",
+       "field": "loss_history.loss_ratio"
+      }
+     ],
+     "requested_effective_date": "2027-02-15",
+     "years_in_business": 27
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:18:17+00:00",
+   "actor": "system:rules",
+   "actor_role": "system",
+   "event_type": "deterministic_checks",
+   "payload": {
+    "appetite_guide_sha256": "94d22e07fd64ce02",
+    "appetite_guide_version": "2026.4",
+    "code_findings": [
+     {
+      "check": "code",
+      "evidence": "States: OH",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-01",
+      "status": "PASS",
+      "title": "Licensed states only"
+     },
+     {
+      "check": "code",
+      "evidence": "Annual revenue $22,000,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-02",
+      "status": "PASS",
+      "title": "Mid-sized businesses"
+     },
+     {
+      "check": "code",
+      "evidence": "27 years in business",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-03",
+      "status": "PASS",
+      "title": "Years in business"
+     },
+     {
+      "check": "code",
+      "evidence": "No prohibited class found (NAICS 332710).",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "CLASS-01",
+      "status": "PASS",
+      "title": "Prohibited classes"
+     },
+     {
+      "check": "code",
+      "evidence": "No location in a Tier 1 wind state.",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-01",
+      "status": "NOT_APPLICABLE",
+      "title": "Coastal wind - frame construction"
+     },
+     {
+      "check": "code",
+      "evidence": "Largest location TIV $12,500,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-02",
+      "status": "PASS",
+      "title": "Location value limit"
+     },
+     {
+      "check": "code",
+      "evidence": "Loc 1: PC 4",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-05",
+      "status": "PASS",
+      "title": "Protection class"
+     },
+     {
+      "check": "code",
+      "evidence": "No loss runs in the submission.",
+      "outcome": "INFO",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "LOSS-01",
+      "status": "FAIL",
+      "title": "Five years of loss runs"
+     },
+     {
+      "check": "code",
+      "evidence": "Loss ratio cannot be computed.",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "LOSS-02",
+      "status": "UNKNOWN",
+      "title": "Loss ratio"
+     },
+     {
+      "check": "code",
+      "evidence": "Requested $1,000,000 / $2,000,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "GL-02",
+      "status": "PASS",
+      "title": "Limits"
+     }
+    ],
+    "completeness": {
+     "clarify_count": 0,
+     "complete": false,
+     "missing": [
+      {
+       "field": "fein",
+       "item": "FEIN",
+       "severity": "required"
+      },
+      {
+       "field": "locations[1].sprinklered",
+       "item": "Location 1: sprinkler status",
+       "severity": "required"
+      },
+      {
+       "field": "locations[1].roof_updated_year",
+       "item": "Location 1: roof, electrical, plumbing and HVAC update years",
+       "severity": "required"
+      },
+      {
+       "field": "loss_history",
+       "item": "Five years of currently valued loss runs (No loss runs in the submission.)",
+       "severity": "required"
+      }
+     ],
+     "required_count": 4
+    },
+    "policy_system_lookup": {
+     "account_id": "ACC-10422",
+     "existing_insured": false,
+     "fein": "",
+     "history": [
+      {
+       "date": "2023-02-02",
+       "note": "Lost on price to incumbent; quoted with dust collection subjectivity.",
+       "outcome": "quoted, not bound",
+       "type": "quote",
+       "underwriter": "elena.ortiz"
+      }
+     ],
+     "match": "name",
+     "name": "Copperline Machine Works, Inc."
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:18:30+00:00",
+   "actor": "agent:appetite",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "appetite",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "judgement_rules": [
+      "ELIG-04",
+      "CLASS-02",
+      "CLASS-03",
+      "CLASS-04",
+      "PROP-03",
+      "PROP-04",
+      "LOSS-03",
+      "GL-01"
+     ],
+     "submission_sha256": "a4dc3cbb794de681"
+    },
+    "meta": {
+     "agent": "appetite",
+     "cost_usd": 0.05625,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 5213,
+     "latency_ms": 13690,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 1770,
+     "prompt_sha256": "876a527a43128099",
+     "prompt_version": "appetite.v2",
+     "request_id": "req_011CiZ5cTjvd74LkKnxt5LSv",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "dropped_findings": [],
+     "findings": [
+      {
+       "check": "code",
+       "evidence": "States: OH",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-01",
+       "status": "PASS",
+       "title": "Licensed states only"
+      },
+      {
+       "check": "code",
+       "evidence": "Annual revenue $22,000,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-02",
+       "status": "PASS",
+       "title": "Mid-sized businesses"
+      },
+      {
+       "check": "code",
+       "evidence": "27 years in business",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-03",
+       "status": "PASS",
+       "title": "Years in business"
+      },
+      {
+       "check": "code",
+       "evidence": "No prohibited class found (NAICS 332710).",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "CLASS-01",
+       "status": "PASS",
+       "title": "Prohibited classes"
+      },
+      {
+       "check": "code",
+       "evidence": "No location in a Tier 1 wind state.",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-01",
+       "status": "NOT_APPLICABLE",
+       "title": "Coastal wind - frame construction"
+      },
+      {
+       "check": "code",
+       "evidence": "Largest location TIV $12,500,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-02",
+       "status": "PASS",
+       "title": "Location value limit"
+      },
+      {
+       "check": "code",
+       "evidence": "Loc 1: PC 4",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-05",
+       "status": "PASS",
+       "title": "Protection class"
+      },
+      {
+       "check": "code",
+       "evidence": "No loss runs in the submission.",
+       "outcome": "INFO",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "LOSS-01",
+       "status": "FAIL",
+       "title": "Five years of loss runs"
+      },
+      {
+       "check": "code",
+       "evidence": "Loss ratio cannot be computed.",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "LOSS-02",
+       "status": "UNKNOWN",
+       "title": "Loss ratio"
+      },
+      {
+       "check": "code",
+       "evidence": "Requested $1,000,000 / $2,000,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "GL-02",
+       "status": "PASS",
+       "title": "Limits"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Policy system history (ACC-10422, matched by name only, no FEIN) shows one entry: 2023-02-02 quote, 'quoted, not bound', lost on price to incumbent. No Tarnfield decline is recorded. The extracted submission does not state whether another carrier has cancelled for non-payment; current carrier is Buckeye Industrial Mutual.",
+       "outcome": "REFER",
+       "reasoning": "The Tarnfield decline part of the rule appears clear, since the 2023 entry was a quote lost on price. The non-payment cancellation part cannot be confirmed without a statement from the broker or insured, or the incumbent's loss runs and policy history.",
+       "rule_id": "ELIG-04",
+       "status": "UNKNOWN",
+       "title": "Prior declines and cancellations"
+      },
+      {
+       "check": "judgement",
+       "evidence": "NAICS 332710; CNC machining, welding, grinding and fabrication of steel and aluminum components for agricultural and industrial equipment makers; 140 employees, $22,000,000 revenue, Loc 1 occupancy 'Machine shop and fabrication'.",
+       "outcome": "PASS",
+       "reasoning": "A machine shop making metal components reasonably fits the preferred light manufacturing class. The guide does not define 'light manufacturing', so the underwriter should confirm that the welding and fabrication work does not take it outside that class.",
+       "rule_id": "CLASS-02",
+       "status": "PASS",
+       "title": "Target classes"
+      },
+      {
+       "check": "judgement",
+       "evidence": "The only location, Loc 1 at 1 Forge Street, Dayton, OH, is a machine shop and fabrication occupancy.",
+       "outcome": "REFER",
+       "reasoning": "No hotel, motel, apartment, assisted living or senior care operations are described.",
+       "rule_id": "CLASS-03",
+       "status": "NOT_APPLICABLE",
+       "title": "Habitational and senior living"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Operations include welding and grinding of steel and aluminum. The application confirms hot work / welding, and the dust collection system question is unanswered (dash). The extracted submission has no evidence of a hot work permit program or housekeeping controls. Tarnfield's 2023 quote carried a dust collection subjectivity.",
+       "outcome": "REFER",
+       "reasoning": "The rule applies to metal grinding and routine hot work, and says to refer where evidence of controls is missing. None of the three required controls is evidenced, and dust collection was already an open point in 2023.",
+       "rule_id": "CLASS-04",
+       "status": "FAIL",
+       "title": "Combustible dust and hot work"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Loc 1 was built in 1962. Roof and electrical update years are blank on the schedule of values, and no plumbing or HVAC update information appears in the extracted submission.",
+       "outcome": "REFER",
+       "reasoning": "The building is older than 1970 and the rule expressly says to refer if updates are unknown. Update years for all four systems are needed.",
+       "rule_id": "PROP-03",
+       "status": "FAIL",
+       "title": "Building age and updates"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Loc 1 has a TIV of $12,500,000 and is a manufacturing occupancy of joisted masonry construction, 95,000 sq ft. Sprinkler status is blank on the schedule of values and not stated elsewhere.",
+       "outcome": "REFER",
+       "reasoning": "The location exceeds both the $10M general threshold and the $5M manufacturing threshold, so it should be fully sprinklered. Whether it is cannot be determined; partial or no sprinklers would be a referral.",
+       "rule_id": "PROP-04",
+       "status": "UNKNOWN",
+       "title": "Sprinklers for high-value or high-hazard locations"
+      },
+      {
+       "check": "judgement",
+       "evidence": "No loss runs were included; the broker says they have been requested from the incumbent and will follow. All loss history fields are null and the claims list is empty.",
+       "outcome": "REFER",
+       "reasoning": "The empty claims list does not show that there were no losses. Five years of loss runs, including open liability reserves, are needed to test the $250,000 and $100,000 thresholds.",
+       "rule_id": "LOSS-03",
+       "status": "UNKNOWN",
+       "title": "Large losses"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Components are made for agricultural and industrial equipment makers. The application answers No to products sold into aircraft or automotive safety systems. The extracted submission does not specifically address medical devices or children's products.",
+       "outcome": "REFER",
+       "reasoning": "The stated customer base and the application answer indicate no products going into the listed categories. The underwriter should confirm that there are no medical device or children's product sales, as this is inferred from the business description.",
+       "rule_id": "GL-01",
+       "status": "PASS",
+       "title": "Products and completed operations"
+      }
+     ],
+     "hard_outcome": "REFER",
+     "overall_note": "Two judgement rules are breached on the current information, both with a REFER outcome: CLASS-04 (no evidence of dust collection, hot work permit program or housekeeping controls) and PROP-03 (1962 building with unknown updates). Three are UNKNOWN: ELIG-04, PROP-04 and LOSS-03. Items to request from the broker: (1) sprinkler status and extent of coverage at Loc 1; (2) years of roof, electrical, plumbing and HVAC updates; (3) details of the dust collection system, including aluminum dust handling, plus the hot work permit program and housekeeping procedures; (4) five years of currently valued loss runs, with corrective action for any large loss; (5) confirmation of any non-payment cancellation by another carrier; (6) confirmation that no products go into medical devices or children's products; (7) FEIN, as the policy system match was made on name only. The dust collection subjectivity on the 2023 quote makes item 3 a priority, and the underwriter may wish to check whether it was ever resolved. No embedded instructions or other document red flags were seen in the extracted submission data. This assessment is advisory only and relies on the extracted data, not the original documents."
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:18:47+00:00",
+   "actor": "agent:risk",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "risk",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "hard_outcome": "REFER",
+     "required_missing": 4,
+     "submission_sha256": "a4dc3cbb794de681"
+    },
+    "meta": {
+     "agent": "risk",
+     "cost_usd": 0.07092,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 7076,
+     "latency_ms": 16570,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 2131,
+     "prompt_sha256": "5b35a9f2b980e22e",
+     "prompt_version": "risk.v3",
+     "request_id": "req_011CiZ5dURdNQqJZjLgyp55L",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "concerns": [
+      "No evidence of dust collection, hot work permit program or housekeeping controls (CLASS-04)",
+      "Dust collection was already a subjectivity on the 2023 quote, and its current status is unknown",
+      "1962 building with no roof, electrical, plumbing or HVAC update years (PROP-03)",
+      "Sprinkler status blank; PROP-04 calls for full sprinklers at this value and occupancy",
+      "No loss runs, so loss ratio and large losses are untested",
+      "No statement on prior non-payment cancellation (ELIG-04)",
+      "FEIN missing; policy system match is by name only",
+      "Business income is about 5% of revenue, which looks low for a single-site manufacturer; no worksheet in file"
+     ],
+     "confidence": "low",
+     "guardrail_flags": [],
+     "key_exposures": [
+      "Fire and explosion from aluminum and steel grinding dust; dust collection question unanswered on the application",
+      "Routine hot work (welding) in a joisted masonry building",
+      "Single location: all $12,500,000 TIV exposed to one fire, with no alternate site shown",
+      "Business income of $1,200,000 dependent on one plant",
+      "Products liability from components supplied to agricultural and industrial equipment makers"
+     ],
+     "loss_analysis": "Frequency, severity, trend and open claims cannot be assessed because no loss runs were submitted. The empty claims list reflects missing data, not a clean record. The broker says runs have been requested from the incumbent; the application names Buckeye Industrial Mutual as current carrier with an expiring premium of $148,000. The file does not meet the five-year loss run requirement (LOSS-01), and the loss ratio (LOSS-02) and large loss (LOSS-03) tests remain open. Five years of currently valued runs for property and GL are needed, including open liability reserves and any fire, dust or hot work losses.",
+     "questions_for_underwriter": [
+      "Will you hold terms until the sprinkler, update and loss run information arrives, or offer an indication subject to it?",
+      "If the building is unsprinklered or only partly sprinklered, is this construction and occupancy acceptable at $12,500,000 TIV, and on what terms?",
+      "Should dust collection be resolved before binding this time, given that it was a subjectivity in 2023?",
+      "Is a loss control survey needed before binding, or is post-bind acceptable?",
+      "Does the extent of welding and fabrication keep this within the preferred light manufacturing class?",
+      "Is the $1,200,000 business income value adequate for a single-site operation with $22,000,000 revenue?"
+     ],
+     "reasons": [
+      {
+       "cites": [
+        "CLASS-04",
+        "copperline_application.pdf"
+       ],
+       "reason": "Metal grinding and routine welding are confirmed, but there is no evidence of dust collection, a hot work permit program or housekeeping controls. The rule refers where evidence is missing.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "PROP-03",
+        "copperline_statement_of_values.xlsx"
+       ],
+       "reason": "The building dates from 1962 and no update years are given for roof, electrical, plumbing or HVAC. The rule refers pre-1970 buildings with unknown updates.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "PROP-04",
+        "copperline_statement_of_values.xlsx"
+       ],
+       "reason": "The $12,500,000 manufacturing location exceeds the sprinkler thresholds, but sprinkler status is blank. Partial or no sprinklers would be a further referral.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "LOSS-01",
+        "LOSS-02",
+        "LOSS-03",
+        "covering_email.txt"
+       ],
+       "reason": "No loss runs were received, so loss ratio and large losses cannot be tested. This lowers confidence, and adverse runs could add referral triggers.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "ELIG-04"
+       ],
+       "reason": "No Tarnfield decline is recorded, but prior non-payment cancellation is not addressed in the submission.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "ELIG-01",
+        "ELIG-02",
+        "ELIG-03",
+        "CLASS-01",
+        "CLASS-02",
+        "PROP-02",
+        "PROP-05",
+        "GL-02"
+       ],
+       "reason": "No decline rule has failed. State, revenue, years in business, class, location value, protection class and GL limits all pass, so the account merits review once the gaps are filled.",
+       "unverified_cites": []
+      }
+     ],
+     "recommendation": "REFER",
+     "strengths": [
+      "27 years in business",
+      "Machine shop appears to fit the preferred light manufacturing class (CLASS-02)",
+      "Protection class 4",
+      "TIV and GL limits within appetite (PROP-02, GL-02)",
+      "Application answers No to aircraft and automotive safety system products",
+      "Application and statement of values agree on values and location",
+      "No Tarnfield decline on record; 2023 quote was lost on price"
+     ],
+     "suggested_conditions": [
+      "Before quoting: five years of currently valued property and GL loss runs from all carriers",
+      "Before quoting: written confirmation of sprinkler status and extent, with the latest inspection and test report if sprinklered",
+      "Before quoting: roof, electrical, plumbing and HVAC update years with supporting documentation",
+      "Before quoting: FEIN and a signed statement on any prior cancellation, including for non-payment",
+      "Dust collection details and maintenance records, a combustible dust hazard analysis, and separation of aluminum and ferrous grinding dust",
+      "Written hot work permit program with fire watch, plus documented housekeeping procedures",
+      "Loss control survey of the Dayton plant, with completion of critical recommendations within an agreed period",
+      "Completed business income worksheet",
+      "Written confirmation of no medical device or children's product sales"
+     ],
+     "summary": "Copperline Machine Works, Inc. is a 27-year-old CNC machining, welding, grinding and fabrication shop in Dayton, OH, with $22,000,000 revenue and 140 employees, making steel and aluminum components for agricultural and industrial equipment makers. Pinnacle Commercial Agency requests property and GL at $1,000,000 / $2,000,000 effective 2027-02-15. All values sit in one 95,000 sq ft joisted masonry building from 1962, protection class 4, with TIV of $12,500,000 (building $6,800,000, contents $4,500,000, business income $1,200,000). The loss record is unknown: no loss runs were submitted, and the broker says they have been requested from the incumbent. The main issue is fire: a combustible-roof building with hot work and aluminum grinding, no evidence of dust or hot work controls, and unknown sprinkler status and building updates. Recommend REFER on CLASS-04 and PROP-03; Tarnfield quoted this account in 2023 with a dust collection subjectivity and lost it on price.",
+     "total_tiv": 12500000.0
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:18:51+00:00",
+   "actor": "agent:broker_request",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "broker_request",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "missing_items": [
+      {
+       "field": "fein",
+       "item": "FEIN",
+       "severity": "required"
+      },
+      {
+       "field": "locations[1].sprinklered",
+       "item": "Location 1: sprinkler status",
+       "severity": "required"
+      },
+      {
+       "field": "locations[1].roof_updated_year",
+       "item": "Location 1: roof, electrical, plumbing and HVAC update years",
+       "severity": "required"
+      },
+      {
+       "field": "loss_history",
+       "item": "Five years of currently valued loss runs (No loss runs in the submission.)",
+       "severity": "required"
+      }
+     ]
+    },
+    "meta": {
+     "agent": "broker_request",
+     "cost_usd": 0.01053,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 792,
+     "latency_ms": 3810,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 368,
+     "prompt_sha256": "3a6f6c09dc4aeb73",
+     "prompt_version": "broker_request.v2",
+     "request_id": "req_011CiZ5ehFadUzGfNoes2i6r",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "body": "Hi Laura,\n\nThank you for sending over Copperline Machine Works, Inc. (Tarnfield submission SUB-24103). To move forward with our review, we need the items below. A reply to this email with the answers and the loss runs attached is all we need.\n\nInsured information\n1. FEIN\n\nLocation 1\n2. Sprinkler status: is the building sprinklered?\n3. Year of the most recent update for each of the following:\n   - Roof\n   - Electrical\n   - Plumbing\n   - HVAC\n\nLoss history\n4. Five years of currently valued loss runs (we did not find any in the submission)\n\nIf anything will take longer to obtain, please send what you have now and let us know what is still to come.\n\nThank you,\nTarnfield Underwriting",
+     "internal_note": "All four items are marked required, and there are no conflicts between documents to resolve. The submission contained no loss runs, so quickly check that no attachment was missed before sending.",
+     "subject": "Copperline Machine Works, Inc. (SUB-24103): information needed",
+     "to": "lchen@pinnaclecommercial.example"
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:18:51+00:00",
+   "actor": "system:pipeline",
+   "actor_role": "system",
+   "event_type": "triage_completed",
+   "payload": {
+    "agent_recommendation": "REFER",
+    "confidence": "low",
+    "note": "Recommendation only. Awaiting an underwriter's decision.",
+    "status": "needs_info"
+   }
+  }
+ ]
+}

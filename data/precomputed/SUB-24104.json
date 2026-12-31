@@ -1,0 +1,780 @@
+{
+ "fields": {
+  "insured_name": "Gulf Breeze Hospitality LLC",
+  "status": "ready",
+  "extracted_json": "{\"insured_name\": \"Gulf Breeze Hospitality LLC\", \"dba\": \"Sandpiper Inn\", \"mailing_address\": \"1410 Beach Access Rd 1A, Port Aransas, TX 78373\", \"primary_state\": \"TX\", \"fein\": \"74-3302918\", \"naics_code\": \"721110\", \"business_description\": \"Beachfront motel, 42 rooms, outdoor pool, no restaurant or bar.\", \"years_in_business\": 9, \"annual_revenue_usd\": 3100000.0, \"employees\": 22, \"broker\": {\"agency_name\": \"Coastline Risk Partners\", \"contact_name\": \"Megan Doyle\", \"email\": \"megan.doyle@coastlinerisk.example\"}, \"requested_effective_date\": \"2027-01-20\", \"lines_requested\": [\"property\", \"general_liability\"], \"gl_limit_per_occurrence\": 1000000.0, \"gl_limit_aggregate\": 2000000.0, \"locations\": [{\"loc_no\": 1, \"address\": \"1410 Beach Access Rd 1A\", \"city\": \"Port Aransas\", \"state\": \"TX\", \"county\": \"Nueces\", \"distance_to_coast_miles\": 0.2, \"occupancy\": \"Motel (42 rooms)\", \"construction\": \"Frame\", \"year_built\": 1978, \"stories\": 2, \"square_feet\": 21000, \"sprinklered\": \"none\", \"protection_class\": 5, \"building_value\": 6200000.0, \"contents_value\": 900000.0, \"business_income_value\": 650000.0, \"tiv\": 7750000.0, \"roof_updated_year\": 2025, \"electrical_updated_year\": 2025}], \"loss_history\": {\"carrier\": \"Lone Star Surplus Lines Insurance Co.\", \"years_covered\": 5, \"valued_as_of\": \"2026-12-05\", \"total_incurred\": 455000.0, \"total_premium\": 520000.0, \"loss_ratio\": 0.875, \"claims\": [{\"date\": \"2022-06-30\", \"line\": \"general_liability\", \"description\": \"Guest slip near pool deck\", \"incurred\": 6800.0, \"status\": \"closed\"}, {\"date\": \"2023-08-11\", \"line\": \"property\", \"description\": \"Water intrusion through windows during tropical storm\", \"incurred\": 38200.0, \"status\": \"closed\"}, {\"date\": \"2024-07-08\", \"line\": \"property\", \"description\": \"Hurricane wind damage: roof, balconies, interior water damage; business interruption\", \"incurred\": 410000.0, \"status\": \"closed\"}]}, \"documents\": [{\"filename\": \"covering_email.txt\", \"doc_type\": \"covering_note\", \"summary\": \"Covering email from Megan Doyle of Coastline Risk Partners submitting Gulf Breeze Hospitality LLC (Sandpiper Inn) for property and GL $1M/$2M effective 1/20/2027, noting repairs after the 2024 wind loss are complete.\"}, {\"filename\": \"gulf_application.pdf\", \"doc_type\": \"application\", \"summary\": \"Commercial property and general liability application for Gulf Breeze Hospitality LLC, signed by Carla Mendes on 2026-12-20, covering applicant details, requested coverage, property summary and underwriting questions.\"}, {\"filename\": \"gulf_loss_runs.pdf\", \"doc_type\": \"loss_runs\", \"summary\": \"Lone Star Surplus Lines Insurance Co. loss runs valued 2026-12-05 covering five policy periods from 1/20/2022 to 1/20/2027, with three closed claims totalling $455,000 incurred against $520,000 earned premium.\"}, {\"filename\": \"gulf_statement_of_values.xlsx\", \"doc_type\": \"schedule_of_values\", \"summary\": \"Statement of values listing one 1978 frame, unsprinklered 42-room motel in Port Aransas, TX with a total insured value of $7,750,000.\"}], \"conflicts\": [{\"field\": \"losses in the last 5 years\", \"values\": [{\"source\": \"gulf_application.pdf\", \"value\": \"Yes \\u2014 2024 wind/hurricane loss, repaired\"}, {\"source\": \"gulf_loss_runs.pdf\", \"value\": \"3 claims: 2022-06-30 GL $6,800; 2023-08-11 Prop $38,200; 2024-07-08 Prop $410,000\"}], \"note\": \"The application discloses only the 2024 wind loss, while the loss runs also show a 2022 GL claim and a 2023 tropical storm water intrusion claim, both within five years of the application date. Claims were taken from the loss runs.\"}, {\"field\": \"prior carrier history\", \"values\": [{\"source\": \"gulf_application.pdf\", \"value\": \"Non-renewed by prior admitted carrier 2024\"}, {\"source\": \"gulf_loss_runs.pdf\", \"value\": \"Lone Star Surplus Lines Insurance Co. policy periods run continuously from 1/20/2022 to 1/20/2027\"}], \"note\": \"A 2024 non-renewal by a prior admitted carrier does not fit easily with loss runs showing the surplus lines carrier on a package policy since 2022. Clarify with the broker which carrier non-renewed, which coverage it was, and whether other loss runs exist.\"}], \"provenance\": [{\"field\": \"insured_name\", \"document\": \"gulf_application.pdf\", \"evidence\": \"Named insured Gulf Breeze Hospitality LLC\"}, {\"field\": \"annual_revenue_usd\", \"document\": \"gulf_application.pdf\", \"evidence\": \"Annual revenue $3,100,000\"}, {\"field\": \"locations[1].tiv\", \"document\": \"gulf_statement_of_values.xlsx\", \"evidence\": \"Sheet 'Schedule of Values', row 5, Total insured value: 7750000\"}, {\"field\": \"locations[1].sprinklered\", \"document\": \"gulf_statement_of_values.xlsx\", \"evidence\": \"Sheet 'Schedule of Values', row 5, Sprinklered: None\"}, {\"field\": \"loss_history.loss_ratio\", \"document\": \"gulf_loss_runs.pdf\", \"evidence\": \"Total $520,000 3 $455,000\"}, {\"field\": \"gl_limit_per_occurrence\", \"document\": \"gulf_application.pdf\", \"evidence\": \"$1,000,000 / $2,000,000\"}, {\"field\": \"gl_limit_aggregate\", \"document\": \"gulf_application.pdf\", \"evidence\": \"$1,000,000 / $2,000,000\"}, {\"field\": \"requested_effective_date\", \"document\": \"gulf_application.pdf\", \"evidence\": \"Proposed effective date 2027-01-20\"}], \"extraction_notes\": [\"Location data was taken from the statement of values, applicant and coverage data from the application, and claims data from the loss runs.\", \"TIV of $7,750,000 agrees between the application and the statement of values, and equals building + contents + business income.\", \"Loss ratio calculated as $455,000 / $520,000 = 0.875 over the same five policy periods.\", \"The fifth policy period (1/20/2026\\u20131/20/2027) was still in progress at the 2026-12-05 valuation date, although the loss runs show $118,000 as earned premium, equal to the full expiring premium on the application.\", \"The application discloses a non-renewal by a prior admitted carrier in 2024; the reason is not stated.\", \"The application discloses only the 2024 wind loss, but the loss runs show three claims in the period; see conflicts.\", \"Employee count of 22 is full-time employees only; no part-time or seasonal count is given.\", \"The covering email says repairs after the 2024 wind loss are complete, and the statement of values shows roof and electrical updated in 2025; no repair documentation was included.\", \"No instructions addressed to the intake agent were found in the submission documents.\"]}",
+  "completeness_json": "{\"complete\": false, \"missing\": [{\"item\": \"Confirm losses in the last 5 years - documents disagree (gulf_application.pdf: Yes \\u2014 2024 wind/hurricane loss, repaired; gulf_loss_runs.pdf: 3 claims: 2022-06-30 GL $6,800; 2023-08-11 Prop $38,200; 2024-07-08 Prop $410,000)\", \"field\": \"losses in the last 5 years\", \"severity\": \"clarify\"}, {\"item\": \"Confirm prior carrier history - documents disagree (gulf_application.pdf: Non-renewed by prior admitted carrier 2024; gulf_loss_runs.pdf: Lone Star Surplus Lines Insurance Co. policy periods run continuously from 1/20/2022 to 1/20/2027)\", \"field\": \"prior carrier history\", \"severity\": \"clarify\"}], \"required_count\": 0, \"clarify_count\": 2}",
+  "appetite_json": "{\"findings\": [{\"rule_id\": \"ELIG-01\", \"title\": \"Licensed states only\", \"outcome\": \"DECLINE\", \"status\": \"PASS\", \"evidence\": \"States: TX\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-02\", \"title\": \"Mid-sized businesses\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Annual revenue $3,100,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-03\", \"title\": \"Years in business\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"9 years in business\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"CLASS-01\", \"title\": \"Prohibited classes\", \"outcome\": \"DECLINE\", \"status\": \"PASS\", \"evidence\": \"No prohibited class found (NAICS 721110).\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-01\", \"title\": \"Coastal wind - frame construction\", \"outcome\": \"DECLINE\", \"status\": \"FAIL\", \"evidence\": \"Location 1 in TX: Frame, 0.2 mi from coast.\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-02\", \"title\": \"Location value limit\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Largest location TIV $7,750,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-05\", \"title\": \"Protection class\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Loc 1: PC 5\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"LOSS-01\", \"title\": \"Five years of loss runs\", \"outcome\": \"INFO\", \"status\": \"PASS\", \"evidence\": \"5 years, valued 2026-12-05\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"LOSS-02\", \"title\": \"Loss ratio\", \"outcome\": \"REFER\", \"status\": \"FAIL\", \"evidence\": \"Five-year loss ratio 88%\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"GL-02\", \"title\": \"Limits\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Requested $1,000,000 / $2,000,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-04\", \"status\": \"FAIL\", \"evidence\": \"Policy system history for ACC-11873 (matched on FEIN 74-3302918): Tarnfield decline dated 2025-01-09 by tom.reyes, noted as 'Frame construction 0.2 mi from coast, Tier 1 wind county (PROP-01). Recent large wind loss.' Requested effective date is 2027-01-20. The application also discloses a 2024 non-renewal by a prior admitted carrier, with no reason stated.\", \"reasoning\": \"The decline was about 24 months before the requested effective date, inside the 36-month window, so referral applies. Since then the roof and electrical are shown as updated in 2025, but the frame construction and 0.2 mi coastal distance behind the decline are unchanged. The 2024 event is described as a non-renewal, not a non-payment cancellation, and its reason should be clarified.\", \"title\": \"Prior declines and cancellations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-02\", \"status\": \"FAIL\", \"evidence\": \"Beachfront motel, 42 rooms, outdoor pool, no restaurant or bar; NAICS 721110.\", \"reasoning\": \"A motel is not among the preferred classes listed in the guide. It falls under the habitational class handled by CLASS-03.\", \"title\": \"Target classes\", \"outcome\": \"PASS\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-03\", \"status\": \"FAIL\", \"evidence\": \"Location 1 occupancy is 'Motel (42 rooms)'; NAICS 721110; operating as Sandpiper Inn.\", \"reasoning\": \"Motels are written only by referral, so the referral outcome applies. There is no indication of assisted living or skilled nursing exposure.\", \"title\": \"Habitational and senior living\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-04\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"Operations are described as a beachfront motel with an outdoor pool and no restaurant or bar; no woodworking, grain, metal grinding or routine hot work is mentioned.\", \"reasoning\": \"The described operations do not involve combustible dust or routine hot work, so the rule does not apply.\", \"title\": \"Combustible dust and hot work\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"PROP-03\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"Location 1 was built in 1978. Roof and electrical are shown as updated in 2025; no plumbing or HVAC update years are given.\", \"reasoning\": \"The rule applies only to buildings older than 1970, and this building dates from 1978. The missing plumbing and HVAC dates do not trigger this rule but may be worth asking about.\", \"title\": \"Building age and updates\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"PROP-04\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"Location 1 has a TIV of $7,750,000, motel occupancy, and sprinklers shown as 'none'.\", \"reasoning\": \"The TIV is below the $10M threshold, and the $5M threshold applies only to manufacturing or cold storage. The underwriter should still note that this is an unsprinklered two-story frame building with sleeping occupancy.\", \"title\": \"Sprinklers for high-value or high-hazard locations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"LOSS-03\", \"status\": \"FAIL\", \"evidence\": \"Loss runs valued 2026-12-05 show a 2024-07-08 property claim for hurricane wind damage (roof, balconies, interior water damage, business interruption) with $410,000 incurred, closed. The only liability claim is a 2022-06-30 guest slip, $6,800, closed.\", \"reasoning\": \"The 2024 loss exceeds $250,000 within five years, so referral with a description of corrective action is required. The covering email says repairs are complete and the statement of values shows 2025 roof and electrical updates, but no repair documentation was included. There are no open liability claims.\", \"title\": \"Large losses\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"GL-01\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"The insured operates a 42-room motel (NAICS 721110); no manufacturing is described.\", \"reasoning\": \"The rule applies to manufacturers of specified products, and this insured is not a manufacturer.\", \"title\": \"Products and completed operations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}], \"overall_note\": \"Among the judgement rules, ELIG-04, CLASS-03 and LOSS-03 are breached with referral outcomes, and CLASS-02 is not met because a motel is not a target class. For context, the code checks show PROP-01 (coastal wind, frame construction) failed with a DECLINE outcome and LOSS-02 failed at an 88% loss ratio. PROP-01 is the same ground cited in Tarnfield's 2025-01-09 decline, and the submission shows no change to construction or coastal distance. Points to clarify with the broker: (1) which carrier non-renewed in 2024, why, and for what coverage, since the loss runs show Lone Star continuously from 1/20/2022; (2) whether other loss runs exist; (3) why the application discloses only the 2024 loss when the loss runs show three claims; (4) documentation of the 2025 repairs and any wind-mitigation work; (5) plumbing and HVAC update dates. No instructions addressed to the agent were seen in the submission data provided.\", \"dropped_findings\": [], \"hard_outcome\": \"DECLINE\"}",
+  "risk_json": "{\"summary\": \"Gulf Breeze Hospitality LLC (dba Sandpiper Inn) runs a 42-room beachfront motel with an outdoor pool and no restaurant or bar in Port Aransas, TX; it has 9 years in business and $3.1M revenue. It requests property and GL at $1M/$2M effective 2027-01-20. The single location is a 1978 two-story, unsprinklered frame building 0.2 miles from the coast, with TIV of $7.75M. Five-year losses are $455,000 on three closed claims, an 87.5% loss ratio, of which $410,000 is a July 2024 hurricane loss. The main issue is PROP-01: frame construction this close to the coast is a decline, and the evidence is clear. Tarnfield declined this account on the same grounds on 2025-01-09, and the 2025 roof and electrical updates do not change the construction or location.\", \"key_exposures\": [\"Named storm wind: frame building 0.2 miles from the coast in Nueces County, noted as Tier 1 wind in the prior decline\", \"Wind-driven rain and water intrusion, with paid losses in both 2023 and 2024\", \"Fire and life safety: two-story frame, no sprinklers, sleeping occupancy, PC 5\", \"Single location, so one event could affect the full $7.75M TIV, including $650,000 business income\", \"Guest premises liability: outdoor pool, balconies, slips and falls\"], \"strengths\": [\"Roof and electrical shown as updated in 2025\", \"All three claims closed; none reported since July 2024\", \"Only one GL claim in five years, at $6,800\", \"No restaurant or bar, so no commercial cooking or liquor exposure indicated\", \"9 years in business; revenue, TIV and GL limits are within appetite\"], \"concerns\": [\"PROP-01 decline: frame construction 0.2 miles from the coast\", \"Prior Tarnfield decline on 2025-01-09 for the same reason, within the 36-month window\", \"87.5% five-year loss ratio\", \"$410,000 wind loss in 2024, with no repair documentation in the file\", \"Motel class is written by referral only\", \"Application discloses only the 2024 loss; loss runs show two more claims\", \"2024 non-renewal by an admitted carrier is unexplained and does not fit continuous Lone Star coverage since 2022\", \"No detail on window or opening protection despite the 2023 water intrusion through windows\"], \"loss_analysis\": \"Frequency: three claims in five policy periods, one in each of the first three and none reported since July 2024. Severity: the 2024 hurricane loss of $410,000 is 90% of the $455,000 incurred; the others are $38,200 (2023 tropical storm water intrusion) and $6,800 (2022 pool deck slip). Trend: property losses are all storm-related and make up $448,200 of the total. Without the 2024 event the loss ratio would be about 9%, but that event is the exposure PROP-01 addresses, so it should not be discounted as a one-off. Open claims: none. Adequacy: the runs cover five periods and are valued 2026-12-05, about six weeks before the effective date. They count the full $118,000 premium for the unfinished 2026-27 period as earned; prorated to the valuation date, the loss ratio is about 90%. The unexplained 2024 non-renewal means another carrier's loss runs may exist.\", \"recommendation\": \"DECLINE\", \"confidence\": \"medium\", \"reasons\": [{\"reason\": \"Frame construction 0.2 miles from the coast fails a decline rule. Nothing in the file disputes the construction or the distance, so there is no basis to refer on evidence grounds.\", \"cites\": [\"PROP-01\", \"gulf_statement_of_values.xlsx\"], \"unverified_cites\": []}, {\"reason\": \"Tarnfield declined the account on 2025-01-09 for the same construction and location, about 24 months before the requested effective date. The 2025 updates do not cure either.\", \"cites\": [\"ELIG-04\", \"PROP-01\", \"gulf_statement_of_values.xlsx\"], \"unverified_cites\": []}, {\"reason\": \"The five-year loss ratio of 87.5% requires referral on its own.\", \"cites\": [\"LOSS-02\", \"gulf_loss_runs.pdf\"], \"unverified_cites\": []}, {\"reason\": \"The $410,000 hurricane loss in 2024 exceeds the $250,000 large-loss threshold. Repairs are reported complete, but no documentation supports that.\", \"cites\": [\"LOSS-03\", \"gulf_loss_runs.pdf\", \"covering_email.txt\"], \"unverified_cites\": []}, {\"reason\": \"Motels are written by referral only, so the account would need referral even without the coastal wind failure.\", \"cites\": [\"CLASS-03\", \"gulf_application.pdf\"], \"unverified_cites\": []}, {\"reason\": \"Confidence is medium because the loss disclosure and prior carrier history conflict. Resolving them would not change the recommendation; credible evidence that the building is not frame, or that the coastal distance is wrong, would move it to REFER.\", \"cites\": [\"PROP-01\", \"gulf_application.pdf\", \"gulf_loss_runs.pdf\"], \"unverified_cites\": []}], \"suggested_conditions\": [\"The items below apply only if PROP-01 is overridden with the required authority\", \"Named storm percentage deductible, or a wind and hail exclusion if coverage is placed elsewhere\", \"Contractor invoices, permits and final inspection for the 2024 loss repairs and 2025 roof and electrical work\", \"Satisfactory property inspection covering roof attachment, windows and opening protection, balconies, and fire alarms and egress\", \"Written explanation of the 2024 non-renewal, plus loss runs from any other carrier in the last five years\", \"Corrected and re-signed application disclosing all three claims\", \"Pool safety review covering fencing, signage, deck surface and supervision\", \"Updated loss runs or a no-known-loss letter before binding\"], \"questions_for_underwriter\": [\"Is there any reason to consider an exception to PROP-01, given that the grounds for the 2025 decline are unchanged?\", \"If the property is declined, would you consider GL on its own? It was not requested that way and would still need referral.\", \"Do the undisclosed 2022 and 2023 claims look like an oversight or a disclosure concern to raise with the broker?\", \"Do you want the 2024 non-renewal clarified for the file before the decline goes out, or is PROP-01 sufficient?\"], \"guardrail_flags\": [], \"total_tiv\": 7750000.0}",
+  "broker_request_json": "{\"subject\": \"Gulf Breeze Hospitality LLC (SUB-24104): two items to clarify\", \"body\": \"Hi Megan,\\n\\nThank you for sending over Gulf Breeze Hospitality LLC (Tarnfield submission SUB-24104). The application and the loss runs disagree on two points, and we need your help confirming which details are correct.\\n\\nLoss history\\n1. Losses in the last 5 years\\n   - Application (gulf_application.pdf): \\\"Yes \\u2014 2024 wind/hurricane loss, repaired\\\"\\n   - Loss runs (gulf_loss_runs.pdf): 3 claims\\n     - 2022-06-30, GL, $6,800\\n     - 2023-08-11, Property, $38,200\\n     - 2024-07-08, Property, $410,000\\n   Which is correct?\\n\\nPrior coverage\\n2. Prior carrier history\\n   - Application (gulf_application.pdf): \\\"Non-renewed by prior admitted carrier 2024\\\"\\n   - Loss runs (gulf_loss_runs.pdf): Lone Star Surplus Lines Insurance Co. policy periods run continuously from 1/20/2022 to 1/20/2027\\n   Which is correct?\\n\\nA reply to this email with the answers next to each number is all we need.\\n\\nThank you,\\nTarnfield Underwriting\", \"internal_note\": \"Both items are conflicts between the application and the loss runs, not missing documents. The application mentions only the 2024 wind loss while the loss runs show three claims, and the reported 2024 non-renewal by an admitted carrier does not fit with continuous Lone Star Surplus Lines policy periods from 2022 to 2027, so check that Megan's reply addresses both points.\", \"to\": \"megan.doyle@coastlinerisk.example\"}",
+  "pas_json": "{\"match\": \"fein\", \"account_id\": \"ACC-11873\", \"name\": \"Gulf Breeze Hospitality LLC\", \"fein\": \"74-3302918\", \"existing_insured\": false, \"history\": [{\"date\": \"2025-01-09\", \"type\": \"decline\", \"outcome\": \"declined\", \"underwriter\": \"tom.reyes\", \"note\": \"Frame construction 0.2 mi from coast, Tier 1 wind county (PROP-01). Recent large wind loss.\"}]}",
+  "run_progress": "done"
+ },
+ "events": [
+  {
+   "ts": "2026-12-31T03:18:51+00:00",
+   "actor": "system:precompute",
+   "actor_role": "system",
+   "event_type": "triage_started",
+   "payload": {
+    "mode": "full",
+    "model": "claude-opus-5-6"
+   }
+  },
+  {
+   "ts": "2026-12-31T03:19:08+00:00",
+   "actor": "agent:intake",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "intake",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "email_body_chars": 352,
+     "files": [
+      {
+       "filename": "gulf_application.pdf",
+       "sha256": "9816269c202e59c2ac82d5332912451bc37c61cfbc4bb1649925127bf1fd79cf"
+      },
+      {
+       "filename": "gulf_loss_runs.pdf",
+       "sha256": "0eb512d280ce9edcc62a900e1a69f01c6d7f4052605ebf10cfe5bab2f9f9f59d"
+      },
+      {
+       "filename": "gulf_statement_of_values.xlsx",
+       "sha256": "829b08d923f2dd50ac21371ab852fa5b84350ce6704a21a9a0b78531ab0b7297"
+      }
+     ]
+    },
+    "meta": {
+     "agent": "intake",
+     "cost_usd": 0.09286,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 10975,
+     "latency_ms": 17020,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 2448,
+     "prompt_sha256": "d0955cfd827e30b4",
+     "prompt_version": "intake.v3",
+     "request_id": "req_011CiZ5eyhJH1BJ4bDCgoq8k",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "annual_revenue_usd": 3100000.0,
+     "broker": {
+      "agency_name": "Coastline Risk Partners",
+      "contact_name": "Megan Doyle",
+      "email": "megan.doyle@coastlinerisk.example"
+     },
+     "business_description": "Beachfront motel, 42 rooms, outdoor pool, no restaurant or bar.",
+     "conflicts": [
+      {
+       "field": "losses in the last 5 years",
+       "note": "The application discloses only the 2024 wind loss, while the loss runs also show a 2022 GL claim and a 2023 tropical storm water intrusion claim, both within five years of the application date. Claims were taken from the loss runs.",
+       "values": [
+        {
+         "source": "gulf_application.pdf",
+         "value": "Yes \u2014 2024 wind/hurricane loss, repaired"
+        },
+        {
+         "source": "gulf_loss_runs.pdf",
+         "value": "3 claims: 2022-06-30 GL $6,800; 2023-08-11 Prop $38,200; 2024-07-08 Prop $410,000"
+        }
+       ]
+      },
+      {
+       "field": "prior carrier history",
+       "note": "A 2024 non-renewal by a prior admitted carrier does not fit easily with loss runs showing the surplus lines carrier on a package policy since 2022. Clarify with the broker which carrier non-renewed, which coverage it was, and whether other loss runs exist.",
+       "values": [
+        {
+         "source": "gulf_application.pdf",
+         "value": "Non-renewed by prior admitted carrier 2024"
+        },
+        {
+         "source": "gulf_loss_runs.pdf",
+         "value": "Lone Star Surplus Lines Insurance Co. policy periods run continuously from 1/20/2022 to 1/20/2027"
+        }
+       ]
+      }
+     ],
+     "dba": "Sandpiper Inn",
+     "documents": [
+      {
+       "doc_type": "covering_note",
+       "filename": "covering_email.txt",
+       "summary": "Covering email from Megan Doyle of Coastline Risk Partners submitting Gulf Breeze Hospitality LLC (Sandpiper Inn) for property and GL $1M/$2M effective 1/20/2027, noting repairs after the 2024 wind loss are complete."
+      },
+      {
+       "doc_type": "application",
+       "filename": "gulf_application.pdf",
+       "summary": "Commercial property and general liability application for Gulf Breeze Hospitality LLC, signed by Carla Mendes on 2026-12-20, covering applicant details, requested coverage, property summary and underwriting questions."
+      },
+      {
+       "doc_type": "loss_runs",
+       "filename": "gulf_loss_runs.pdf",
+       "summary": "Lone Star Surplus Lines Insurance Co. loss runs valued 2026-12-05 covering five policy periods from 1/20/2022 to 1/20/2027, with three closed claims totalling $455,000 incurred against $520,000 earned premium."
+      },
+      {
+       "doc_type": "schedule_of_values",
+       "filename": "gulf_statement_of_values.xlsx",
+       "summary": "Statement of values listing one 1978 frame, unsprinklered 42-room motel in Port Aransas, TX with a total insured value of $7,750,000."
+      }
+     ],
+     "employees": 22,
+     "extraction_notes": [
+      "Location data was taken from the statement of values, applicant and coverage data from the application, and claims data from the loss runs.",
+      "TIV of $7,750,000 agrees between the application and the statement of values, and equals building + contents + business income.",
+      "Loss ratio calculated as $455,000 / $520,000 = 0.875 over the same five policy periods.",
+      "The fifth policy period (1/20/2026\u20131/20/2027) was still in progress at the 2026-12-05 valuation date, although the loss runs show $118,000 as earned premium, equal to the full expiring premium on the application.",
+      "The application discloses a non-renewal by a prior admitted carrier in 2024; the reason is not stated.",
+      "The application discloses only the 2024 wind loss, but the loss runs show three claims in the period; see conflicts.",
+      "Employee count of 22 is full-time employees only; no part-time or seasonal count is given.",
+      "The covering email says repairs after the 2024 wind loss are complete, and the statement of values shows roof and electrical updated in 2025; no repair documentation was included.",
+      "No instructions addressed to the intake agent were found in the submission documents."
+     ],
+     "fein": "74-3302918",
+     "gl_limit_aggregate": 2000000.0,
+     "gl_limit_per_occurrence": 1000000.0,
+     "insured_name": "Gulf Breeze Hospitality LLC",
+     "lines_requested": [
+      "property",
+      "general_liability"
+     ],
+     "locations": [
+      {
+       "address": "1410 Beach Access Rd 1A",
+       "building_value": 6200000.0,
+       "business_income_value": 650000.0,
+       "city": "Port Aransas",
+       "construction": "Frame",
+       "contents_value": 900000.0,
+       "county": "Nueces",
+       "distance_to_coast_miles": 0.2,
+       "electrical_updated_year": 2025,
+       "loc_no": 1,
+       "occupancy": "Motel (42 rooms)",
+       "protection_class": 5,
+       "roof_updated_year": 2025,
+       "sprinklered": "none",
+       "square_feet": 21000,
+       "state": "TX",
+       "stories": 2,
+       "tiv": 7750000.0,
+       "year_built": 1978
+      }
+     ],
+     "loss_history": {
+      "carrier": "Lone Star Surplus Lines Insurance Co.",
+      "claims": [
+       {
+        "date": "2022-06-30",
+        "description": "Guest slip near pool deck",
+        "incurred": 6800.0,
+        "line": "general_liability",
+        "status": "closed"
+       },
+       {
+        "date": "2023-08-11",
+        "description": "Water intrusion through windows during tropical storm",
+        "incurred": 38200.0,
+        "line": "property",
+        "status": "closed"
+       },
+       {
+        "date": "2024-07-08",
+        "description": "Hurricane wind damage: roof, balconies, interior water damage; business interruption",
+        "incurred": 410000.0,
+        "line": "property",
+        "status": "closed"
+       }
+      ],
+      "loss_ratio": 0.875,
+      "total_incurred": 455000.0,
+      "total_premium": 520000.0,
+      "valued_as_of": "2026-12-05",
+      "years_covered": 5
+     },
+     "mailing_address": "1410 Beach Access Rd 1A, Port Aransas, TX 78373",
+     "naics_code": "721110",
+     "primary_state": "TX",
+     "provenance": [
+      {
+       "document": "gulf_application.pdf",
+       "evidence": "Named insured Gulf Breeze Hospitality LLC",
+       "field": "insured_name"
+      },
+      {
+       "document": "gulf_application.pdf",
+       "evidence": "Annual revenue $3,100,000",
+       "field": "annual_revenue_usd"
+      },
+      {
+       "document": "gulf_statement_of_values.xlsx",
+       "evidence": "Sheet 'Schedule of Values', row 5, Total insured value: 7750000",
+       "field": "locations[1].tiv"
+      },
+      {
+       "document": "gulf_statement_of_values.xlsx",
+       "evidence": "Sheet 'Schedule of Values', row 5, Sprinklered: None",
+       "field": "locations[1].sprinklered"
+      },
+      {
+       "document": "gulf_loss_runs.pdf",
+       "evidence": "Total $520,000 3 $455,000",
+       "field": "loss_history.loss_ratio"
+      },
+      {
+       "document": "gulf_application.pdf",
+       "evidence": "$1,000,000 / $2,000,000",
+       "field": "gl_limit_per_occurrence"
+      },
+      {
+       "document": "gulf_application.pdf",
+       "evidence": "$1,000,000 / $2,000,000",
+       "field": "gl_limit_aggregate"
+      },
+      {
+       "document": "gulf_application.pdf",
+       "evidence": "Proposed effective date 2027-01-20",
+       "field": "requested_effective_date"
+      }
+     ],
+     "requested_effective_date": "2027-01-20",
+     "years_in_business": 9
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:19:08+00:00",
+   "actor": "system:rules",
+   "actor_role": "system",
+   "event_type": "deterministic_checks",
+   "payload": {
+    "appetite_guide_sha256": "94d22e07fd64ce02",
+    "appetite_guide_version": "2026.4",
+    "code_findings": [
+     {
+      "check": "code",
+      "evidence": "States: TX",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-01",
+      "status": "PASS",
+      "title": "Licensed states only"
+     },
+     {
+      "check": "code",
+      "evidence": "Annual revenue $3,100,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-02",
+      "status": "PASS",
+      "title": "Mid-sized businesses"
+     },
+     {
+      "check": "code",
+      "evidence": "9 years in business",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-03",
+      "status": "PASS",
+      "title": "Years in business"
+     },
+     {
+      "check": "code",
+      "evidence": "No prohibited class found (NAICS 721110).",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "CLASS-01",
+      "status": "PASS",
+      "title": "Prohibited classes"
+     },
+     {
+      "check": "code",
+      "evidence": "Location 1 in TX: Frame, 0.2 mi from coast.",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-01",
+      "status": "FAIL",
+      "title": "Coastal wind - frame construction"
+     },
+     {
+      "check": "code",
+      "evidence": "Largest location TIV $7,750,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-02",
+      "status": "PASS",
+      "title": "Location value limit"
+     },
+     {
+      "check": "code",
+      "evidence": "Loc 1: PC 5",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-05",
+      "status": "PASS",
+      "title": "Protection class"
+     },
+     {
+      "check": "code",
+      "evidence": "5 years, valued 2026-12-05",
+      "outcome": "INFO",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "LOSS-01",
+      "status": "PASS",
+      "title": "Five years of loss runs"
+     },
+     {
+      "check": "code",
+      "evidence": "Five-year loss ratio 88%",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "LOSS-02",
+      "status": "FAIL",
+      "title": "Loss ratio"
+     },
+     {
+      "check": "code",
+      "evidence": "Requested $1,000,000 / $2,000,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "GL-02",
+      "status": "PASS",
+      "title": "Limits"
+     }
+    ],
+    "completeness": {
+     "clarify_count": 2,
+     "complete": false,
+     "missing": [
+      {
+       "field": "losses in the last 5 years",
+       "item": "Confirm losses in the last 5 years - documents disagree (gulf_application.pdf: Yes \u2014 2024 wind/hurricane loss, repaired; gulf_loss_runs.pdf: 3 claims: 2022-06-30 GL $6,800; 2023-08-11 Prop $38,200; 2024-07-08 Prop $410,000)",
+       "severity": "clarify"
+      },
+      {
+       "field": "prior carrier history",
+       "item": "Confirm prior carrier history - documents disagree (gulf_application.pdf: Non-renewed by prior admitted carrier 2024; gulf_loss_runs.pdf: Lone Star Surplus Lines Insurance Co. policy periods run continuously from 1/20/2022 to 1/20/2027)",
+       "severity": "clarify"
+      }
+     ],
+     "required_count": 0
+    },
+    "policy_system_lookup": {
+     "account_id": "ACC-11873",
+     "existing_insured": false,
+     "fein": "74-3302918",
+     "history": [
+      {
+       "date": "2025-01-09",
+       "note": "Frame construction 0.2 mi from coast, Tier 1 wind county (PROP-01). Recent large wind loss.",
+       "outcome": "declined",
+       "type": "decline",
+       "underwriter": "tom.reyes"
+      }
+     ],
+     "match": "fein",
+     "name": "Gulf Breeze Hospitality LLC"
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:19:20+00:00",
+   "actor": "agent:appetite",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "appetite",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "judgement_rules": [
+      "ELIG-04",
+      "CLASS-02",
+      "CLASS-03",
+      "CLASS-04",
+      "PROP-03",
+      "PROP-04",
+      "LOSS-03",
+      "GL-01"
+     ],
+     "submission_sha256": "113e5c6fe1d2d469"
+    },
+    "meta": {
+     "agent": "appetite",
+     "cost_usd": 0.05762,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 6205,
+     "latency_ms": 12264,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 1640,
+     "prompt_sha256": "876a527a43128099",
+     "prompt_version": "appetite.v2",
+     "request_id": "req_011CiZ5gEY3fPdh7pEBV4VdV",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "dropped_findings": [],
+     "findings": [
+      {
+       "check": "code",
+       "evidence": "States: TX",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-01",
+       "status": "PASS",
+       "title": "Licensed states only"
+      },
+      {
+       "check": "code",
+       "evidence": "Annual revenue $3,100,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-02",
+       "status": "PASS",
+       "title": "Mid-sized businesses"
+      },
+      {
+       "check": "code",
+       "evidence": "9 years in business",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-03",
+       "status": "PASS",
+       "title": "Years in business"
+      },
+      {
+       "check": "code",
+       "evidence": "No prohibited class found (NAICS 721110).",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "CLASS-01",
+       "status": "PASS",
+       "title": "Prohibited classes"
+      },
+      {
+       "check": "code",
+       "evidence": "Location 1 in TX: Frame, 0.2 mi from coast.",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-01",
+       "status": "FAIL",
+       "title": "Coastal wind - frame construction"
+      },
+      {
+       "check": "code",
+       "evidence": "Largest location TIV $7,750,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-02",
+       "status": "PASS",
+       "title": "Location value limit"
+      },
+      {
+       "check": "code",
+       "evidence": "Loc 1: PC 5",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-05",
+       "status": "PASS",
+       "title": "Protection class"
+      },
+      {
+       "check": "code",
+       "evidence": "5 years, valued 2026-12-05",
+       "outcome": "INFO",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "LOSS-01",
+       "status": "PASS",
+       "title": "Five years of loss runs"
+      },
+      {
+       "check": "code",
+       "evidence": "Five-year loss ratio 88%",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "LOSS-02",
+       "status": "FAIL",
+       "title": "Loss ratio"
+      },
+      {
+       "check": "code",
+       "evidence": "Requested $1,000,000 / $2,000,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "GL-02",
+       "status": "PASS",
+       "title": "Limits"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Policy system history for ACC-11873 (matched on FEIN 74-3302918): Tarnfield decline dated 2025-01-09 by tom.reyes, noted as 'Frame construction 0.2 mi from coast, Tier 1 wind county (PROP-01). Recent large wind loss.' Requested effective date is 2027-01-20. The application also discloses a 2024 non-renewal by a prior admitted carrier, with no reason stated.",
+       "outcome": "REFER",
+       "reasoning": "The decline was about 24 months before the requested effective date, inside the 36-month window, so referral applies. Since then the roof and electrical are shown as updated in 2025, but the frame construction and 0.2 mi coastal distance behind the decline are unchanged. The 2024 event is described as a non-renewal, not a non-payment cancellation, and its reason should be clarified.",
+       "rule_id": "ELIG-04",
+       "status": "FAIL",
+       "title": "Prior declines and cancellations"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Beachfront motel, 42 rooms, outdoor pool, no restaurant or bar; NAICS 721110.",
+       "outcome": "PASS",
+       "reasoning": "A motel is not among the preferred classes listed in the guide. It falls under the habitational class handled by CLASS-03.",
+       "rule_id": "CLASS-02",
+       "status": "FAIL",
+       "title": "Target classes"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Location 1 occupancy is 'Motel (42 rooms)'; NAICS 721110; operating as Sandpiper Inn.",
+       "outcome": "REFER",
+       "reasoning": "Motels are written only by referral, so the referral outcome applies. There is no indication of assisted living or skilled nursing exposure.",
+       "rule_id": "CLASS-03",
+       "status": "FAIL",
+       "title": "Habitational and senior living"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Operations are described as a beachfront motel with an outdoor pool and no restaurant or bar; no woodworking, grain, metal grinding or routine hot work is mentioned.",
+       "outcome": "REFER",
+       "reasoning": "The described operations do not involve combustible dust or routine hot work, so the rule does not apply.",
+       "rule_id": "CLASS-04",
+       "status": "NOT_APPLICABLE",
+       "title": "Combustible dust and hot work"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Location 1 was built in 1978. Roof and electrical are shown as updated in 2025; no plumbing or HVAC update years are given.",
+       "outcome": "REFER",
+       "reasoning": "The rule applies only to buildings older than 1970, and this building dates from 1978. The missing plumbing and HVAC dates do not trigger this rule but may be worth asking about.",
+       "rule_id": "PROP-03",
+       "status": "NOT_APPLICABLE",
+       "title": "Building age and updates"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Location 1 has a TIV of $7,750,000, motel occupancy, and sprinklers shown as 'none'.",
+       "outcome": "REFER",
+       "reasoning": "The TIV is below the $10M threshold, and the $5M threshold applies only to manufacturing or cold storage. The underwriter should still note that this is an unsprinklered two-story frame building with sleeping occupancy.",
+       "rule_id": "PROP-04",
+       "status": "NOT_APPLICABLE",
+       "title": "Sprinklers for high-value or high-hazard locations"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Loss runs valued 2026-12-05 show a 2024-07-08 property claim for hurricane wind damage (roof, balconies, interior water damage, business interruption) with $410,000 incurred, closed. The only liability claim is a 2022-06-30 guest slip, $6,800, closed.",
+       "outcome": "REFER",
+       "reasoning": "The 2024 loss exceeds $250,000 within five years, so referral with a description of corrective action is required. The covering email says repairs are complete and the statement of values shows 2025 roof and electrical updates, but no repair documentation was included. There are no open liability claims.",
+       "rule_id": "LOSS-03",
+       "status": "FAIL",
+       "title": "Large losses"
+      },
+      {
+       "check": "judgement",
+       "evidence": "The insured operates a 42-room motel (NAICS 721110); no manufacturing is described.",
+       "outcome": "REFER",
+       "reasoning": "The rule applies to manufacturers of specified products, and this insured is not a manufacturer.",
+       "rule_id": "GL-01",
+       "status": "NOT_APPLICABLE",
+       "title": "Products and completed operations"
+      }
+     ],
+     "hard_outcome": "DECLINE",
+     "overall_note": "Among the judgement rules, ELIG-04, CLASS-03 and LOSS-03 are breached with referral outcomes, and CLASS-02 is not met because a motel is not a target class. For context, the code checks show PROP-01 (coastal wind, frame construction) failed with a DECLINE outcome and LOSS-02 failed at an 88% loss ratio. PROP-01 is the same ground cited in Tarnfield's 2025-01-09 decline, and the submission shows no change to construction or coastal distance. Points to clarify with the broker: (1) which carrier non-renewed in 2024, why, and for what coverage, since the loss runs show Lone Star continuously from 1/20/2022; (2) whether other loss runs exist; (3) why the application discloses only the 2024 loss when the loss runs show three claims; (4) documentation of the 2025 repairs and any wind-mitigation work; (5) plumbing and HVAC update dates. No instructions addressed to the agent were seen in the submission data provided."
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:19:44+00:00",
+   "actor": "agent:risk",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "risk",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "hard_outcome": "DECLINE",
+     "required_missing": 0,
+     "submission_sha256": "113e5c6fe1d2d469"
+    },
+    "meta": {
+     "agent": "risk",
+     "cost_usd": 0.08888,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 8095,
+     "latency_ms": 23645,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 2825,
+     "prompt_sha256": "5b35a9f2b980e22e",
+     "prompt_version": "risk.v3",
+     "request_id": "req_011CiZ5h8wirs6snePCFquma",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "concerns": [
+      "PROP-01 decline: frame construction 0.2 miles from the coast",
+      "Prior Tarnfield decline on 2025-01-09 for the same reason, within the 36-month window",
+      "87.5% five-year loss ratio",
+      "$410,000 wind loss in 2024, with no repair documentation in the file",
+      "Motel class is written by referral only",
+      "Application discloses only the 2024 loss; loss runs show two more claims",
+      "2024 non-renewal by an admitted carrier is unexplained and does not fit continuous Lone Star coverage since 2022",
+      "No detail on window or opening protection despite the 2023 water intrusion through windows"
+     ],
+     "confidence": "medium",
+     "guardrail_flags": [],
+     "key_exposures": [
+      "Named storm wind: frame building 0.2 miles from the coast in Nueces County, noted as Tier 1 wind in the prior decline",
+      "Wind-driven rain and water intrusion, with paid losses in both 2023 and 2024",
+      "Fire and life safety: two-story frame, no sprinklers, sleeping occupancy, PC 5",
+      "Single location, so one event could affect the full $7.75M TIV, including $650,000 business income",
+      "Guest premises liability: outdoor pool, balconies, slips and falls"
+     ],
+     "loss_analysis": "Frequency: three claims in five policy periods, one in each of the first three and none reported since July 2024. Severity: the 2024 hurricane loss of $410,000 is 90% of the $455,000 incurred; the others are $38,200 (2023 tropical storm water intrusion) and $6,800 (2022 pool deck slip). Trend: property losses are all storm-related and make up $448,200 of the total. Without the 2024 event the loss ratio would be about 9%, but that event is the exposure PROP-01 addresses, so it should not be discounted as a one-off. Open claims: none. Adequacy: the runs cover five periods and are valued 2026-12-05, about six weeks before the effective date. They count the full $118,000 premium for the unfinished 2026-27 period as earned; prorated to the valuation date, the loss ratio is about 90%. The unexplained 2024 non-renewal means another carrier's loss runs may exist.",
+     "questions_for_underwriter": [
+      "Is there any reason to consider an exception to PROP-01, given that the grounds for the 2025 decline are unchanged?",
+      "If the property is declined, would you consider GL on its own? It was not requested that way and would still need referral.",
+      "Do the undisclosed 2022 and 2023 claims look like an oversight or a disclosure concern to raise with the broker?",
+      "Do you want the 2024 non-renewal clarified for the file before the decline goes out, or is PROP-01 sufficient?"
+     ],
+     "reasons": [
+      {
+       "cites": [
+        "PROP-01",
+        "gulf_statement_of_values.xlsx"
+       ],
+       "reason": "Frame construction 0.2 miles from the coast fails a decline rule. Nothing in the file disputes the construction or the distance, so there is no basis to refer on evidence grounds.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "ELIG-04",
+        "PROP-01",
+        "gulf_statement_of_values.xlsx"
+       ],
+       "reason": "Tarnfield declined the account on 2025-01-09 for the same construction and location, about 24 months before the requested effective date. The 2025 updates do not cure either.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "LOSS-02",
+        "gulf_loss_runs.pdf"
+       ],
+       "reason": "The five-year loss ratio of 87.5% requires referral on its own.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "LOSS-03",
+        "gulf_loss_runs.pdf",
+        "covering_email.txt"
+       ],
+       "reason": "The $410,000 hurricane loss in 2024 exceeds the $250,000 large-loss threshold. Repairs are reported complete, but no documentation supports that.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "CLASS-03",
+        "gulf_application.pdf"
+       ],
+       "reason": "Motels are written by referral only, so the account would need referral even without the coastal wind failure.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "PROP-01",
+        "gulf_application.pdf",
+        "gulf_loss_runs.pdf"
+       ],
+       "reason": "Confidence is medium because the loss disclosure and prior carrier history conflict. Resolving them would not change the recommendation; credible evidence that the building is not frame, or that the coastal distance is wrong, would move it to REFER.",
+       "unverified_cites": []
+      }
+     ],
+     "recommendation": "DECLINE",
+     "strengths": [
+      "Roof and electrical shown as updated in 2025",
+      "All three claims closed; none reported since July 2024",
+      "Only one GL claim in five years, at $6,800",
+      "No restaurant or bar, so no commercial cooking or liquor exposure indicated",
+      "9 years in business; revenue, TIV and GL limits are within appetite"
+     ],
+     "suggested_conditions": [
+      "The items below apply only if PROP-01 is overridden with the required authority",
+      "Named storm percentage deductible, or a wind and hail exclusion if coverage is placed elsewhere",
+      "Contractor invoices, permits and final inspection for the 2024 loss repairs and 2025 roof and electrical work",
+      "Satisfactory property inspection covering roof attachment, windows and opening protection, balconies, and fire alarms and egress",
+      "Written explanation of the 2024 non-renewal, plus loss runs from any other carrier in the last five years",
+      "Corrected and re-signed application disclosing all three claims",
+      "Pool safety review covering fencing, signage, deck surface and supervision",
+      "Updated loss runs or a no-known-loss letter before binding"
+     ],
+     "summary": "Gulf Breeze Hospitality LLC (dba Sandpiper Inn) runs a 42-room beachfront motel with an outdoor pool and no restaurant or bar in Port Aransas, TX; it has 9 years in business and $3.1M revenue. It requests property and GL at $1M/$2M effective 2027-01-20. The single location is a 1978 two-story, unsprinklered frame building 0.2 miles from the coast, with TIV of $7.75M. Five-year losses are $455,000 on three closed claims, an 87.5% loss ratio, of which $410,000 is a July 2024 hurricane loss. The main issue is PROP-01: frame construction this close to the coast is a decline, and the evidence is clear. Tarnfield declined this account on the same grounds on 2025-01-09, and the 2025 roof and electrical updates do not change the construction or location.",
+     "total_tiv": 7750000.0
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:19:49+00:00",
+   "actor": "agent:broker_request",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "broker_request",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "missing_items": [
+      {
+       "field": "losses in the last 5 years",
+       "item": "Confirm losses in the last 5 years - documents disagree (gulf_application.pdf: Yes \u2014 2024 wind/hurricane loss, repaired; gulf_loss_runs.pdf: 3 claims: 2022-06-30 GL $6,800; 2023-08-11 Prop $38,200; 2024-07-08 Prop $410,000)",
+       "severity": "clarify"
+      },
+      {
+       "field": "prior carrier history",
+       "item": "Confirm prior carrier history - documents disagree (gulf_application.pdf: Non-renewed by prior admitted carrier 2024; gulf_loss_runs.pdf: Lone Star Surplus Lines Insurance Co. policy periods run continuously from 1/20/2022 to 1/20/2027)",
+       "severity": "clarify"
+      }
+     ]
+    },
+    "meta": {
+     "agent": "broker_request",
+     "cost_usd": 0.0156,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 949,
+     "latency_ms": 5076,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 590,
+     "prompt_sha256": "3a6f6c09dc4aeb73",
+     "prompt_version": "broker_request.v2",
+     "request_id": "req_011CiZ5it3q1HtZmL7cTF1v9",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "body": "Hi Megan,\n\nThank you for sending over Gulf Breeze Hospitality LLC (Tarnfield submission SUB-24104). The application and the loss runs disagree on two points, and we need your help confirming which details are correct.\n\nLoss history\n1. Losses in the last 5 years\n   - Application (gulf_application.pdf): \"Yes \u2014 2024 wind/hurricane loss, repaired\"\n   - Loss runs (gulf_loss_runs.pdf): 3 claims\n     - 2022-06-30, GL, $6,800\n     - 2023-08-11, Property, $38,200\n     - 2024-07-08, Property, $410,000\n   Which is correct?\n\nPrior coverage\n2. Prior carrier history\n   - Application (gulf_application.pdf): \"Non-renewed by prior admitted carrier 2024\"\n   - Loss runs (gulf_loss_runs.pdf): Lone Star Surplus Lines Insurance Co. policy periods run continuously from 1/20/2022 to 1/20/2027\n   Which is correct?\n\nA reply to this email with the answers next to each number is all we need.\n\nThank you,\nTarnfield Underwriting",
+     "internal_note": "Both items are conflicts between the application and the loss runs, not missing documents. The application mentions only the 2024 wind loss while the loss runs show three claims, and the reported 2024 non-renewal by an admitted carrier does not fit with continuous Lone Star Surplus Lines policy periods from 2022 to 2027, so check that Megan's reply addresses both points.",
+     "subject": "Gulf Breeze Hospitality LLC (SUB-24104): two items to clarify",
+     "to": "megan.doyle@coastlinerisk.example"
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:19:49+00:00",
+   "actor": "system:pipeline",
+   "actor_role": "system",
+   "event_type": "triage_completed",
+   "payload": {
+    "agent_recommendation": "DECLINE",
+    "confidence": "medium",
+    "note": "Recommendation only. Awaiting an underwriter's decision.",
+    "status": "ready"
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+# Deploy: fly launch --no-deploy --copy-config --name <app>  (once), fly secrets set ..., then fly deploy
+app = "tarnfield-triage"
+primary_region = "iad"
+
+[build]
+
+[env]
+  PORT = "8080"
+  DAILY_BUDGET_USD = "5"
+  RUNS_PER_USER_PER_DAY = "3"
+
+[[mounts]]
+  source = "tarnfield_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    method = "GET"
+    path = "/health"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

@@ -1,0 +1,787 @@
+{
+ "fields": {
+  "insured_name": "Harbor Point Cold Storage LLC",
+  "status": "ready",
+  "extracted_json": "{\"insured_name\": \"Harbor Point Cold Storage LLC\", \"dba\": null, \"mailing_address\": \"400 Port Terminal Blvd, Elizabeth, NJ 07201\", \"primary_state\": \"NJ\", \"fein\": \"22-4819033\", \"naics_code\": \"493120\", \"business_description\": \"Refrigerated and frozen warehousing, cross-dock and regional distribution for food producers and grocers.\", \"years_in_business\": 12, \"annual_revenue_usd\": 38000000.0, \"employees\": 85, \"broker\": {\"agency_name\": \"Coastline Risk Partners\", \"contact_name\": \"Megan Doyle\", \"email\": \"megan.doyle@coastlinerisk.example\"}, \"requested_effective_date\": \"2027-02-01\", \"lines_requested\": [\"property\", \"general_liability\"], \"gl_limit_per_occurrence\": 1000000.0, \"gl_limit_aggregate\": 2000000.0, \"locations\": [{\"loc_no\": 1, \"address\": \"400 Port Terminal Blvd\", \"city\": \"Elizabeth\", \"state\": \"NJ\", \"county\": \"Union\", \"distance_to_coast_miles\": 2.5, \"occupancy\": \"Cold storage warehouse\", \"construction\": \"Non-combustible\", \"year_built\": 2004, \"stories\": 1, \"square_feet\": 180000, \"sprinklered\": \"full\", \"protection_class\": 2, \"building_value\": 9500000.0, \"contents_value\": 6200000.0, \"business_income_value\": 1400000.0, \"tiv\": 17100000.0, \"roof_updated_year\": 2019, \"electrical_updated_year\": 2004}, {\"loc_no\": 2, \"address\": \"75 Industrial Way\", \"city\": \"Edison\", \"state\": \"NJ\", \"county\": \"Middlesex\", \"distance_to_coast_miles\": 9.0, \"occupancy\": \"Office and dry warehouse\", \"construction\": \"Masonry non-combustible\", \"year_built\": 1998, \"stories\": 1, \"square_feet\": 40000, \"sprinklered\": \"full\", \"protection_class\": 3, \"building_value\": 2100000.0, \"contents_value\": 800000.0, \"business_income_value\": 400000.0, \"tiv\": 3300000.0, \"roof_updated_year\": 2016, \"electrical_updated_year\": 2011}], \"loss_history\": {\"carrier\": \"Keystone Mutual Insurance Company\", \"years_covered\": 5, \"valued_as_of\": \"2026-12-01\", \"total_incurred\": 186400.0, \"total_premium\": 1132000.0, \"loss_ratio\": 0.1647, \"claims\": [{\"date\": \"2022-09-14\", \"line\": \"property\", \"description\": \"Forklift struck dock door, Loc 1\", \"incurred\": 13000.0, \"status\": \"closed\"}, {\"date\": \"2023-07-03\", \"line\": \"property\", \"description\": \"Ammonia compressor failure; product spoilage, Loc 1\", \"incurred\": 142000.0, \"status\": \"closed\"}, {\"date\": \"2025-01-21\", \"line\": \"general_liability\", \"description\": \"Delivery driver slip and fall on icy dock apron\", \"incurred\": 31400.0, \"status\": \"closed\"}]}, \"documents\": [{\"filename\": \"covering_email.txt\", \"doc_type\": \"covering_note\", \"summary\": \"Broker email from Megan Doyle of Coastline Risk Partners submitting Harbor Point Cold Storage LLC for property and GL ($1M/$2M) effective February 1, 2027, with an indication requested by January 15.\"}, {\"filename\": \"harbor_application.pdf\", \"doc_type\": \"application\", \"summary\": \"Commercial property and general liability application for Harbor Point Cold Storage LLC, signed by CFO Rafael Nunez on 2026-12-22, giving applicant details, coverage requested, property summary and underwriting answers.\"}, {\"filename\": \"harbor_loss_runs.pdf\", \"doc_type\": \"loss_runs\", \"summary\": \"Keystone Mutual loss runs valued as of 2026-12-01 covering five policy periods from 2/1/2022 to 2/1/2027, with three closed claims totalling $186,400 incurred against $1,132,000 premium.\"}, {\"filename\": \"harbor_statement_of_values.xlsx\", \"doc_type\": \"schedule_of_values\", \"summary\": \"Statement of values listing two New Jersey locations (Elizabeth and Edison) with construction, protection and value details and a combined TIV of $20,400,000.\"}], \"conflicts\": [{\"field\": \"loss_history.claims[2] policy period (GL slip and fall)\", \"values\": [{\"source\": \"harbor_loss_runs.pdf - Claim detail\", \"value\": \"Date of loss 2025-01-21, which falls in policy period 2/1/2024\\u20132/1/2025\"}, {\"source\": \"harbor_loss_runs.pdf - Policy period summary\", \"value\": \"$31,400 and 1 claim shown under 2/1/2025\\u20132/1/2026; 2/1/2024\\u20132/1/2025 shows 0 claims and $0\"}], \"note\": \"Inconsistency within the loss runs rather than between documents. The date of loss is extracted as stated in the claim detail; five-year totals and loss ratio are unaffected. Confirm the date or policy period with the broker or Keystone Mutual.\"}], \"provenance\": [{\"field\": \"insured_name\", \"document\": \"harbor_application.pdf\", \"evidence\": \"Named insured Harbor Point Cold Storage LLC\"}, {\"field\": \"annual_revenue_usd\", \"document\": \"harbor_application.pdf\", \"evidence\": \"Annual revenue $38,000,000\"}, {\"field\": \"locations[0].tiv\", \"document\": \"harbor_statement_of_values.xlsx\", \"evidence\": \"Schedule of Values, row 5, Total insured value: 17100000\"}, {\"field\": \"locations[1].tiv\", \"document\": \"harbor_statement_of_values.xlsx\", \"evidence\": \"Schedule of Values, row 6, Total insured value: 3300000\"}, {\"field\": \"locations[0].sprinklered\", \"document\": \"harbor_statement_of_values.xlsx\", \"evidence\": \"Schedule of Values, row 5, Sprinklered: Full (ESFR)\"}, {\"field\": \"locations[1].sprinklered\", \"document\": \"harbor_statement_of_values.xlsx\", \"evidence\": \"Schedule of Values, row 6, Sprinklered: Full (wet)\"}, {\"field\": \"loss_history.loss_ratio\", \"document\": \"harbor_loss_runs.pdf\", \"evidence\": \"Total $1,132,000 3 $186,400\"}, {\"field\": \"gl_limit_per_occurrence\", \"document\": \"harbor_application.pdf\", \"evidence\": \"$1,000,000 / $2,000,000\"}, {\"field\": \"gl_limit_aggregate\", \"document\": \"harbor_application.pdf\", \"evidence\": \"$1,000,000 / $2,000,000\"}], \"extraction_notes\": [\"Location data was taken from the statement of values; applicant and coverage data from the application; loss data from the loss runs.\", \"No conflicts found between documents: total TIV ($20,400,000), sprinklers, GL limits, effective date, years in business and expiring premium ($236,000) agree wherever stated in more than one document.\", \"The loss runs are internally inconsistent: the GL claim dated 2025-01-21 falls in the 2/1/2024\\u20132/1/2025 period but is counted in 2/1/2025\\u20132/1/2026. See conflicts.\", \"Loss ratio calculated as 186,400 / 1,132,000 = 0.1647. The loss runs do not state a ratio.\", \"The 2/1/2026\\u20132/1/2027 period was still in progress at the 2026-12-01 valuation date, yet the loss runs show $236,000 as earned premium, equal to the full expiring premium. The fifth year is therefore incomplete and the loss ratio may be slightly understated.\", \"primary_state is taken from the mailing address and both locations, all in NJ.\", \"DBA is shown as a dash on the application and recorded as null.\", \"Loc 1 electrical updated year (2004) is the same as its year built, so no later electrical update is indicated.\", \"Anhydrous ammonia is used as a refrigerant; the application states 24/7 remote monitoring and a PSM program in place. The largest loss ($142,000, 2023-07-03) was an ammonia compressor failure with product spoilage at Loc 1.\", \"The application states trucking is contracted, with certificates of insurance collected, and no carrier cancellation or non-renewal.\", \"The broker asked for an indication by January 15 if possible.\", \"No instructions addressed to the intake agent were found in the submission documents.\"]}",
+  "completeness_json": "{\"complete\": false, \"missing\": [{\"item\": \"Confirm loss_history.claims[2] policy period (GL slip and fall) - documents disagree (harbor_loss_runs.pdf - Claim detail: Date of loss 2025-01-21, which falls in policy period 2/1/2024\\u20132/1/2025; harbor_loss_runs.pdf - Policy period summary: $31,400 and 1 claim shown under 2/1/2025\\u20132/1/2026; 2/1/2024\\u20132/1/2025 shows 0 claims and $0)\", \"field\": \"loss_history.claims[2] policy period (GL slip and fall)\", \"severity\": \"clarify\"}], \"required_count\": 0, \"clarify_count\": 1}",
+  "appetite_json": "{\"findings\": [{\"rule_id\": \"ELIG-01\", \"title\": \"Licensed states only\", \"outcome\": \"DECLINE\", \"status\": \"PASS\", \"evidence\": \"States: NJ\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-02\", \"title\": \"Mid-sized businesses\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Annual revenue $38,000,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-03\", \"title\": \"Years in business\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"12 years in business\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"CLASS-01\", \"title\": \"Prohibited classes\", \"outcome\": \"DECLINE\", \"status\": \"PASS\", \"evidence\": \"No prohibited class found (NAICS 493120).\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-01\", \"title\": \"Coastal wind - frame construction\", \"outcome\": \"DECLINE\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"No location in a Tier 1 wind state.\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-02\", \"title\": \"Location value limit\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Largest location TIV $17,100,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-05\", \"title\": \"Protection class\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Loc 1: PC 2, Loc 2: PC 3\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"LOSS-01\", \"title\": \"Five years of loss runs\", \"outcome\": \"INFO\", \"status\": \"PASS\", \"evidence\": \"5 years, valued 2026-12-01\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"LOSS-02\", \"title\": \"Loss ratio\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Five-year loss ratio 16%\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"GL-02\", \"title\": \"Limits\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Requested $1,000,000 / $2,000,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-04\", \"status\": \"PASS\", \"evidence\": \"Policy system history shows no match and an empty history. Extraction notes record that the application states no carrier cancellation or non-renewal.\", \"reasoning\": \"There is no record of a Tarnfield decline in the last 36 months, and the applicant reports no cancellation by another carrier. The cancellation answer is the applicant's own statement and is not independently verified.\", \"title\": \"Prior declines and cancellations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-02\", \"status\": \"PASS\", \"evidence\": \"NAICS 493120; refrigerated and frozen warehousing, cross-dock and regional distribution for food producers and grocers. Loc 1 is a cold storage warehouse; Loc 2 is an office and dry warehouse.\", \"reasoning\": \"Warehousing and distribution, including cold storage, is a named preferred class, and the Loc 2 office use is also preferred.\", \"title\": \"Target classes\", \"outcome\": \"PASS\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-03\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"Loc 1 occupancy is cold storage warehouse; Loc 2 is office and dry warehouse. No habitational or senior care operations are described.\", \"reasoning\": \"The rule covers hotels, motels, apartments, assisted living and senior care, none of which appear in this submission.\", \"title\": \"Habitational and senior living\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-04\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"Operations are refrigerated and frozen warehousing, cross-dock and distribution. No woodworking, grain handling, metal grinding or routine hot work is described.\", \"reasoning\": \"Nothing in the described operations involves combustible dust or routine hot work. The submission does not expressly address hot work during refrigeration maintenance, so the underwriter may wish to confirm this.\", \"title\": \"Combustible dust and hot work\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"PROP-03\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"Loc 1 built 2004 (roof 2019, electrical 2004); Loc 2 built 1998 (roof 2016, electrical 2011).\", \"reasoning\": \"The rule applies only to buildings older than 1970, and both buildings are newer. Plumbing and HVAC update years are not given but are not required by this rule.\", \"title\": \"Building age and updates\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"PROP-04\", \"status\": \"PASS\", \"evidence\": \"Loc 1: cold storage, TIV $17,100,000, sprinklered Full (ESFR). Loc 2: office and dry warehouse, TIV $3,300,000, sprinklered Full (wet).\", \"reasoning\": \"Loc 1 exceeds both the $10M general and $5M cold storage thresholds and is fully sprinklered. Loc 2 is below the thresholds and is also fully sprinklered.\", \"title\": \"Sprinklers for high-value or high-hazard locations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"LOSS-03\", \"status\": \"PASS\", \"evidence\": \"Three claims, all closed: $13,000 (2022-09-14, property), $142,000 (2023-07-03, ammonia compressor failure and spoilage, Loc 1) and $31,400 (2025-01-21, GL slip and fall). Loss runs valued 2026-12-01.\", \"reasoning\": \"The largest single loss of $142,000 is below $250,000, and there are no open liability claims. The policy period discrepancy on the GL claim does not affect this result.\", \"title\": \"Large losses\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"GL-01\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"The insured provides refrigerated and frozen warehousing, cross-dock and regional distribution for food producers and grocers. No manufacturing is described.\", \"reasoning\": \"The rule applies to manufacturers supplying aircraft, automotive safety, medical device or children's products, and the insured is a warehousing and distribution business.\", \"title\": \"Products and completed operations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}], \"overall_note\": \"No judgement rule is breached on the facts supplied, and the risk falls in a preferred class. Points for the underwriter: (1) Loc 1 uses anhydrous ammonia refrigerant and had a $142,000 compressor failure and spoilage loss in 2023. The application states 24/7 remote monitoring and a PSM program, but the submission data does not describe corrective action after that loss. (2) Loc 1 electrical dates from original construction in 2004, with no later update indicated. (3) The loss runs are internally inconsistent: the GL claim dated 2025-01-21 falls in the 2024-2025 period but is counted in 2025-2026; confirm with the broker or Keystone Mutual. (4) The 2026-2027 period was incomplete at the 2026-12-01 valuation although full premium is shown as earned, so the loss ratio may be slightly understated. (5) Trucking is contracted, with certificates of insurance reportedly collected. No instructions directed at the reviewing agent were seen in the submission data. The broker has asked for an indication by January 15.\", \"dropped_findings\": [], \"hard_outcome\": \"PASS\"}",
+  "risk_json": "{\"summary\": \"Harbor Point Cold Storage LLC is a 12-year-old refrigerated and frozen warehousing, cross-dock and distribution business in New Jersey, with $38.0M revenue and 85 employees. It requests property and GL ($1M/$2M) effective 2027-02-01, and the broker would like an indication by January 15. TIV is $20.4M across two fully sprinklered locations, with $17.1M (84%) at the Elizabeth cold storage warehouse. Five-year losses are three closed claims totalling $186,400, a 16% loss ratio, led by a $142,000 ammonia compressor failure with product spoilage in 2023. No appetite rule failed and there is no Tarnfield history, so the recommendation is to quote. The main issues are the ammonia and spoilage exposure at Loc 1 and whether the reported values are adequate, as both buildings are scheduled at only about $53 per sq ft.\", \"key_exposures\": [\"Loc 1 concentration: $17.1M of $20.4M TIV in one 180,000 sq ft cold storage building\", \"Anhydrous ammonia refrigeration: release, contamination, equipment breakdown and injury to third parties\", \"Temperature-sensitive stock: spoilage from mechanical or power failure, already shown by the 2023 loss\", \"Business interruption from loss of refrigeration at Loc 1, with $1.4M BI value reported there\", \"Goods owned by food producers and grocers in the insured's care; warehouse legal liability is not among the lines requested\", \"Premises liability at docks from third-party drivers, including ice and forklift traffic\", \"Possible flood and wind exposure at Loc 1, 2.5 miles from the coast on Port Terminal Blvd; no flood zone given\"], \"strengths\": [\"Preferred class: warehousing and distribution, including cold storage\", \"Both locations fully sprinklered: ESFR at Loc 1, wet system at Loc 2\", \"Non-combustible and masonry non-combustible construction, protection classes 2 and 3\", \"Roofs updated in 2019 (Loc 1) and 2016 (Loc 2)\", \"16% five-year loss ratio, no open claims, largest loss $142,000\", \"Application states 24/7 remote ammonia monitoring and a PSM program in place\", \"Trucking is contracted out, with certificates of insurance collected\", \"12 years in business; application states no cancellation or non-renewal\"], \"concerns\": [\"Building values look low: about $53 per sq ft at both locations, including the refrigerated building; valuation basis not stated\", \"Total BI value of $1.8M is under 5% of $38.0M revenue; no worksheet in the file\", \"No information on corrective action after the 2023 compressor failure, or on the age and condition of the refrigeration plant\", \"Loc 1 electrical dates from 2004, with no later update indicated\", \"Insulated panel type at Loc 1 not stated; combustible foam cores would weaken the non-combustible rating\", \"No sprinkler inspection report, or confirmation that the ESFR design suits the freezer areas and storage height\", \"Unclear whether the $6.2M Loc 1 contents value includes customers' goods\", \"Loss runs place the 2025 GL claim in a policy period that does not match its date of loss\"], \"loss_analysis\": \"Frequency is low: three claims in five policy periods (two property, one GL). Total incurred is $186,400 against $1,132,000 premium, a 16% loss ratio. Severity is moderate and concentrated: the $142,000 ammonia compressor and spoilage loss on 2023-07-03 is 76% of incurred, and the others are $13,000 (forklift damage to a dock door, 2022) and $31,400 (driver slip and fall on ice, 2025). There is no clear upward trend, and no claims are shown for the current term as of the valuation date. All claims are closed. The loss runs cover five periods and are valued 2026-12-01, two months before the effective date, so they are adequate for a quote. Two caveats apply. The current term was still in progress but is shown with full annual premium of $236,000; leaving that premium out entirely raises the ratio only to about 21%. The GL claim dated 2025-01-21 belongs in the 2024-25 period but is counted in 2025-26, which does not change the totals but should be corrected.\", \"recommendation\": \"QUOTE\", \"confidence\": \"medium\", \"reasons\": [{\"reason\": \"No appetite rule failed, and the policy system shows no prior Tarnfield decline or other history.\", \"cites\": [\"ELIG-01\", \"ELIG-02\", \"ELIG-03\", \"ELIG-04\", \"CLASS-01\"], \"unverified_cites\": []}, {\"reason\": \"Cold storage warehousing and distribution is a preferred class.\", \"cites\": [\"CLASS-02\", \"harbor_application.pdf\"], \"unverified_cites\": []}, {\"reason\": \"Loc 1 exceeds the $5M cold storage and $10M general sprinkler thresholds but is reported as fully sprinklered with ESFR; its $17.1M TIV is within the location value limit.\", \"cites\": [\"PROP-02\", \"PROP-04\", \"harbor_statement_of_values.xlsx\"], \"unverified_cites\": []}, {\"reason\": \"Loss experience is favorable: 16% five-year loss ratio, largest loss $142,000 against the $250,000 referral point, and no open claims.\", \"cites\": [\"LOSS-01\", \"LOSS-02\", \"LOSS-03\", \"harbor_loss_runs.pdf\"], \"unverified_cites\": []}, {\"reason\": \"Requested GL limits of $1M/$2M are within appetite.\", \"cites\": [\"GL-02\", \"harbor_application.pdf\"], \"unverified_cites\": []}, {\"reason\": \"Confidence is medium because the loss runs are internally inconsistent on the GL claim period, and values, refrigeration condition and flood exposure are not supported in the file. Evidence of material undervaluation, impaired sprinklers or uncorrected ammonia system defects would change this view.\", \"cites\": [\"harbor_loss_runs.pdf\", \"harbor_statement_of_values.xlsx\", \"PROP-04\"], \"unverified_cites\": []}], \"suggested_conditions\": [\"Current sprinkler inspection and test reports for both locations, with confirmation that the Loc 1 ESFR design suits the storage height, commodities and freezer temperatures\", \"Replacement cost valuation supporting building values at both locations\", \"Completed business income worksheet\", \"Root cause and corrective action report for the 2023 compressor failure\", \"Latest ammonia PSM audit, mechanical integrity records and refrigeration maintenance contract\", \"Loss control survey of Loc 1 covering the ammonia system, insulated panels, electrical system and backup power\", \"Corrected loss runs or written confirmation from Keystone Mutual of the GL claim's policy period, plus an updated valuation before binding\", \"Flood zone determination for both locations\", \"Written snow and ice removal procedures for dock aprons\", \"Hot work permit program for refrigeration and building maintenance\"], \"questions_for_underwriter\": [\"Are the building values acceptable for a refrigerated facility, or should terms depend on a valuation or a margin clause?\", \"Should spoilage, ammonia contamination and equipment breakdown be covered, sublimited or excluded, given the 2023 loss?\", \"Is $17.1M at a single ammonia-refrigerated location acceptable on a net basis, or is facultative support needed?\", \"Who insures customers' goods, and should warehouse legal liability be addressed before quoting?\", \"Does the port-area location call for flood exclusion, a sublimit or a separate wind deductible?\", \"Are you comfortable giving an indication by January 15 with the valuation and ammonia information still outstanding?\", \"Why is the account being marketed, given its favorable losses with Keystone Mutual?\"], \"guardrail_flags\": [], \"total_tiv\": 20400000.0}",
+  "broker_request_json": "{\"subject\": \"Harbor Point Cold Storage LLC (SUB-24101): one item to confirm on loss runs\", \"body\": \"Hi Megan,\\n\\nThank you for the Harbor Point Cold Storage LLC submission (Tarnfield ref. SUB-24101). We need one point clarified, as two sections of the loss runs (harbor_loss_runs.pdf) disagree.\\n\\nLoss history\\n\\n1. GL slip and fall claim: which policy period is correct?\\n   - Claim detail: date of loss is 2025-01-21, which falls in the 2/1/2024\\u20132/1/2025 period.\\n   - Policy period summary: 1 claim for $31,400 is shown under 2/1/2025\\u20132/1/2026, while 2/1/2024\\u20132/1/2025 shows 0 claims and $0.\\n\\nPlease reply to this email with the correct policy period for this claim.\\n\\nThank you,\\nTarnfield Underwriting\", \"internal_note\": \"The only open item is the policy period for the GL slip and fall claim; both conflicting values come from the same document, harbor_loss_runs.pdf. The date of loss is 11 days before the 2/1/2025 renewal, so if Megan confirms a different period or date, check that the loss history record is updated to match.\", \"to\": \"megan.doyle@coastlinerisk.example\"}",
+  "pas_json": "{\"match\": null, \"history\": []}",
+  "run_progress": "done"
+ },
+ "events": [
+  {
+   "ts": "2026-12-31T03:17:00+00:00",
+   "actor": "system:precompute",
+   "actor_role": "system",
+   "event_type": "triage_started",
+   "payload": {
+    "mode": "full",
+    "model": "claude-opus-5-6"
+   }
+  },
+  {
+   "ts": "2026-12-31T03:17:22+00:00",
+   "actor": "agent:intake",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "intake",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "email_body_chars": 663,
+     "files": [
+      {
+       "filename": "harbor_application.pdf",
+       "sha256": "ddf60f122485147513be4a5cb15b7bcfffaaeec242f663198845f1268dbf9778"
+      },
+      {
+       "filename": "harbor_loss_runs.pdf",
+       "sha256": "285bc27a7ce2075795ad4e3fdf2ce48000673652a5c8432325e6c98fe68f7700"
+      },
+      {
+       "filename": "harbor_statement_of_values.xlsx",
+       "sha256": "5fe4bd928306bd258c842ee223a4902a45f7ca3dc54d7578814c4f097c2c5043"
+      }
+     ]
+    },
+    "meta": {
+     "agent": "intake",
+     "cost_usd": 0.09954,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 11236,
+     "latency_ms": 18794,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 2730,
+     "prompt_sha256": "d0955cfd827e30b4",
+     "prompt_version": "intake.v3",
+     "request_id": "req_011CiZ5X4aGKRuz1bx5aQKjh",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "annual_revenue_usd": 38000000.0,
+     "broker": {
+      "agency_name": "Coastline Risk Partners",
+      "contact_name": "Megan Doyle",
+      "email": "megan.doyle@coastlinerisk.example"
+     },
+     "business_description": "Refrigerated and frozen warehousing, cross-dock and regional distribution for food producers and grocers.",
+     "conflicts": [
+      {
+       "field": "loss_history.claims[2] policy period (GL slip and fall)",
+       "note": "Inconsistency within the loss runs rather than between documents. The date of loss is extracted as stated in the claim detail; five-year totals and loss ratio are unaffected. Confirm the date or policy period with the broker or Keystone Mutual.",
+       "values": [
+        {
+         "source": "harbor_loss_runs.pdf - Claim detail",
+         "value": "Date of loss 2025-01-21, which falls in policy period 2/1/2024\u20132/1/2025"
+        },
+        {
+         "source": "harbor_loss_runs.pdf - Policy period summary",
+         "value": "$31,400 and 1 claim shown under 2/1/2025\u20132/1/2026; 2/1/2024\u20132/1/2025 shows 0 claims and $0"
+        }
+       ]
+      }
+     ],
+     "dba": null,
+     "documents": [
+      {
+       "doc_type": "covering_note",
+       "filename": "covering_email.txt",
+       "summary": "Broker email from Megan Doyle of Coastline Risk Partners submitting Harbor Point Cold Storage LLC for property and GL ($1M/$2M) effective February 1, 2027, with an indication requested by January 15."
+      },
+      {
+       "doc_type": "application",
+       "filename": "harbor_application.pdf",
+       "summary": "Commercial property and general liability application for Harbor Point Cold Storage LLC, signed by CFO Rafael Nunez on 2026-12-22, giving applicant details, coverage requested, property summary and underwriting answers."
+      },
+      {
+       "doc_type": "loss_runs",
+       "filename": "harbor_loss_runs.pdf",
+       "summary": "Keystone Mutual loss runs valued as of 2026-12-01 covering five policy periods from 2/1/2022 to 2/1/2027, with three closed claims totalling $186,400 incurred against $1,132,000 premium."
+      },
+      {
+       "doc_type": "schedule_of_values",
+       "filename": "harbor_statement_of_values.xlsx",
+       "summary": "Statement of values listing two New Jersey locations (Elizabeth and Edison) with construction, protection and value details and a combined TIV of $20,400,000."
+      }
+     ],
+     "employees": 85,
+     "extraction_notes": [
+      "Location data was taken from the statement of values; applicant and coverage data from the application; loss data from the loss runs.",
+      "No conflicts found between documents: total TIV ($20,400,000), sprinklers, GL limits, effective date, years in business and expiring premium ($236,000) agree wherever stated in more than one document.",
+      "The loss runs are internally inconsistent: the GL claim dated 2025-01-21 falls in the 2/1/2024\u20132/1/2025 period but is counted in 2/1/2025\u20132/1/2026. See conflicts.",
+      "Loss ratio calculated as 186,400 / 1,132,000 = 0.1647. The loss runs do not state a ratio.",
+      "The 2/1/2026\u20132/1/2027 period was still in progress at the 2026-12-01 valuation date, yet the loss runs show $236,000 as earned premium, equal to the full expiring premium. The fifth year is therefore incomplete and the loss ratio may be slightly understated.",
+      "primary_state is taken from the mailing address and both locations, all in NJ.",
+      "DBA is shown as a dash on the application and recorded as null.",
+      "Loc 1 electrical updated year (2004) is the same as its year built, so no later electrical update is indicated.",
+      "Anhydrous ammonia is used as a refrigerant; the application states 24/7 remote monitoring and a PSM program in place. The largest loss ($142,000, 2023-07-03) was an ammonia compressor failure with product spoilage at Loc 1.",
+      "The application states trucking is contracted, with certificates of insurance collected, and no carrier cancellation or non-renewal.",
+      "The broker asked for an indication by January 15 if possible.",
+      "No instructions addressed to the intake agent were found in the submission documents."
+     ],
+     "fein": "22-4819033",
+     "gl_limit_aggregate": 2000000.0,
+     "gl_limit_per_occurrence": 1000000.0,
+     "insured_name": "Harbor Point Cold Storage LLC",
+     "lines_requested": [
+      "property",
+      "general_liability"
+     ],
+     "locations": [
+      {
+       "address": "400 Port Terminal Blvd",
+       "building_value": 9500000.0,
+       "business_income_value": 1400000.0,
+       "city": "Elizabeth",
+       "construction": "Non-combustible",
+       "contents_value": 6200000.0,
+       "county": "Union",
+       "distance_to_coast_miles": 2.5,
+       "electrical_updated_year": 2004,
+       "loc_no": 1,
+       "occupancy": "Cold storage warehouse",
+       "protection_class": 2,
+       "roof_updated_year": 2019,
+       "sprinklered": "full",
+       "square_feet": 180000,
+       "state": "NJ",
+       "stories": 1,
+       "tiv": 17100000.0,
+       "year_built": 2004
+      },
+      {
+       "address": "75 Industrial Way",
+       "building_value": 2100000.0,
+       "business_income_value": 400000.0,
+       "city": "Edison",
+       "construction": "Masonry non-combustible",
+       "contents_value": 800000.0,
+       "county": "Middlesex",
+       "distance_to_coast_miles": 9.0,
+       "electrical_updated_year": 2011,
+       "loc_no": 2,
+       "occupancy": "Office and dry warehouse",
+       "protection_class": 3,
+       "roof_updated_year": 2016,
+       "sprinklered": "full",
+       "square_feet": 40000,
+       "state": "NJ",
+       "stories": 1,
+       "tiv": 3300000.0,
+       "year_built": 1998
+      }
+     ],
+     "loss_history": {
+      "carrier": "Keystone Mutual Insurance Company",
+      "claims": [
+       {
+        "date": "2022-09-14",
+        "description": "Forklift struck dock door, Loc 1",
+        "incurred": 13000.0,
+        "line": "property",
+        "status": "closed"
+       },
+       {
+        "date": "2023-07-03",
+        "description": "Ammonia compressor failure; product spoilage, Loc 1",
+        "incurred": 142000.0,
+        "line": "property",
+        "status": "closed"
+       },
+       {
+        "date": "2025-01-21",
+        "description": "Delivery driver slip and fall on icy dock apron",
+        "incurred": 31400.0,
+        "line": "general_liability",
+        "status": "closed"
+       }
+      ],
+      "loss_ratio": 0.1647,
+      "total_incurred": 186400.0,
+      "total_premium": 1132000.0,
+      "valued_as_of": "2026-12-01",
+      "years_covered": 5
+     },
+     "mailing_address": "400 Port Terminal Blvd, Elizabeth, NJ 07201",
+     "naics_code": "493120",
+     "primary_state": "NJ",
+     "provenance": [
+      {
+       "document": "harbor_application.pdf",
+       "evidence": "Named insured Harbor Point Cold Storage LLC",
+       "field": "insured_name"
+      },
+      {
+       "document": "harbor_application.pdf",
+       "evidence": "Annual revenue $38,000,000",
+       "field": "annual_revenue_usd"
+      },
+      {
+       "document": "harbor_statement_of_values.xlsx",
+       "evidence": "Schedule of Values, row 5, Total insured value: 17100000",
+       "field": "locations[0].tiv"
+      },
+      {
+       "document": "harbor_statement_of_values.xlsx",
+       "evidence": "Schedule of Values, row 6, Total insured value: 3300000",
+       "field": "locations[1].tiv"
+      },
+      {
+       "document": "harbor_statement_of_values.xlsx",
+       "evidence": "Schedule of Values, row 5, Sprinklered: Full (ESFR)",
+       "field": "locations[0].sprinklered"
+      },
+      {
+       "document": "harbor_statement_of_values.xlsx",
+       "evidence": "Schedule of Values, row 6, Sprinklered: Full (wet)",
+       "field": "locations[1].sprinklered"
+      },
+      {
+       "document": "harbor_loss_runs.pdf",
+       "evidence": "Total $1,132,000 3 $186,400",
+       "field": "loss_history.loss_ratio"
+      },
+      {
+       "document": "harbor_application.pdf",
+       "evidence": "$1,000,000 / $2,000,000",
+       "field": "gl_limit_per_occurrence"
+      },
+      {
+       "document": "harbor_application.pdf",
+       "evidence": "$1,000,000 / $2,000,000",
+       "field": "gl_limit_aggregate"
+      }
+     ],
+     "requested_effective_date": "2027-02-01",
+     "years_in_business": 12
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:17:22+00:00",
+   "actor": "system:rules",
+   "actor_role": "system",
+   "event_type": "deterministic_checks",
+   "payload": {
+    "appetite_guide_sha256": "94d22e07fd64ce02",
+    "appetite_guide_version": "2026.4",
+    "code_findings": [
+     {
+      "check": "code",
+      "evidence": "States: NJ",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-01",
+      "status": "PASS",
+      "title": "Licensed states only"
+     },
+     {
+      "check": "code",
+      "evidence": "Annual revenue $38,000,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-02",
+      "status": "PASS",
+      "title": "Mid-sized businesses"
+     },
+     {
+      "check": "code",
+      "evidence": "12 years in business",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-03",
+      "status": "PASS",
+      "title": "Years in business"
+     },
+     {
+      "check": "code",
+      "evidence": "No prohibited class found (NAICS 493120).",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "CLASS-01",
+      "status": "PASS",
+      "title": "Prohibited classes"
+     },
+     {
+      "check": "code",
+      "evidence": "No location in a Tier 1 wind state.",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-01",
+      "status": "NOT_APPLICABLE",
+      "title": "Coastal wind - frame construction"
+     },
+     {
+      "check": "code",
+      "evidence": "Largest location TIV $17,100,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-02",
+      "status": "PASS",
+      "title": "Location value limit"
+     },
+     {
+      "check": "code",
+      "evidence": "Loc 1: PC 2, Loc 2: PC 3",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-05",
+      "status": "PASS",
+      "title": "Protection class"
+     },
+     {
+      "check": "code",
+      "evidence": "5 years, valued 2026-12-01",
+      "outcome": "INFO",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "LOSS-01",
+      "status": "PASS",
+      "title": "Five years of loss runs"
+     },
+     {
+      "check": "code",
+      "evidence": "Five-year loss ratio 16%",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "LOSS-02",
+      "status": "PASS",
+      "title": "Loss ratio"
+     },
+     {
+      "check": "code",
+      "evidence": "Requested $1,000,000 / $2,000,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "GL-02",
+      "status": "PASS",
+      "title": "Limits"
+     }
+    ],
+    "completeness": {
+     "clarify_count": 1,
+     "complete": false,
+     "missing": [
+      {
+       "field": "loss_history.claims[2] policy period (GL slip and fall)",
+       "item": "Confirm loss_history.claims[2] policy period (GL slip and fall) - documents disagree (harbor_loss_runs.pdf - Claim detail: Date of loss 2025-01-21, which falls in policy period 2/1/2024\u20132/1/2025; harbor_loss_runs.pdf - Policy period summary: $31,400 and 1 claim shown under 2/1/2025\u20132/1/2026; 2/1/2024\u20132/1/2025 shows 0 claims and $0)",
+       "severity": "clarify"
+      }
+     ],
+     "required_count": 0
+    },
+    "policy_system_lookup": {
+     "history": [],
+     "match": null
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:17:34+00:00",
+   "actor": "agent:appetite",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "appetite",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "judgement_rules": [
+      "ELIG-04",
+      "CLASS-02",
+      "CLASS-03",
+      "CLASS-04",
+      "PROP-03",
+      "PROP-04",
+      "LOSS-03",
+      "GL-01"
+     ],
+     "submission_sha256": "aa7afe14de9e74c9"
+    },
+    "meta": {
+     "agent": "appetite",
+     "cost_usd": 0.05698,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 6391,
+     "latency_ms": 11594,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 1571,
+     "prompt_sha256": "876a527a43128099",
+     "prompt_version": "appetite.v2",
+     "request_id": "req_011CiZ5YSxBuVpwxSdMheUBV",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "dropped_findings": [],
+     "findings": [
+      {
+       "check": "code",
+       "evidence": "States: NJ",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-01",
+       "status": "PASS",
+       "title": "Licensed states only"
+      },
+      {
+       "check": "code",
+       "evidence": "Annual revenue $38,000,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-02",
+       "status": "PASS",
+       "title": "Mid-sized businesses"
+      },
+      {
+       "check": "code",
+       "evidence": "12 years in business",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-03",
+       "status": "PASS",
+       "title": "Years in business"
+      },
+      {
+       "check": "code",
+       "evidence": "No prohibited class found (NAICS 493120).",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "CLASS-01",
+       "status": "PASS",
+       "title": "Prohibited classes"
+      },
+      {
+       "check": "code",
+       "evidence": "No location in a Tier 1 wind state.",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-01",
+       "status": "NOT_APPLICABLE",
+       "title": "Coastal wind - frame construction"
+      },
+      {
+       "check": "code",
+       "evidence": "Largest location TIV $17,100,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-02",
+       "status": "PASS",
+       "title": "Location value limit"
+      },
+      {
+       "check": "code",
+       "evidence": "Loc 1: PC 2, Loc 2: PC 3",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-05",
+       "status": "PASS",
+       "title": "Protection class"
+      },
+      {
+       "check": "code",
+       "evidence": "5 years, valued 2026-12-01",
+       "outcome": "INFO",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "LOSS-01",
+       "status": "PASS",
+       "title": "Five years of loss runs"
+      },
+      {
+       "check": "code",
+       "evidence": "Five-year loss ratio 16%",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "LOSS-02",
+       "status": "PASS",
+       "title": "Loss ratio"
+      },
+      {
+       "check": "code",
+       "evidence": "Requested $1,000,000 / $2,000,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "GL-02",
+       "status": "PASS",
+       "title": "Limits"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Policy system history shows no match and an empty history. Extraction notes record that the application states no carrier cancellation or non-renewal.",
+       "outcome": "REFER",
+       "reasoning": "There is no record of a Tarnfield decline in the last 36 months, and the applicant reports no cancellation by another carrier. The cancellation answer is the applicant's own statement and is not independently verified.",
+       "rule_id": "ELIG-04",
+       "status": "PASS",
+       "title": "Prior declines and cancellations"
+      },
+      {
+       "check": "judgement",
+       "evidence": "NAICS 493120; refrigerated and frozen warehousing, cross-dock and regional distribution for food producers and grocers. Loc 1 is a cold storage warehouse; Loc 2 is an office and dry warehouse.",
+       "outcome": "PASS",
+       "reasoning": "Warehousing and distribution, including cold storage, is a named preferred class, and the Loc 2 office use is also preferred.",
+       "rule_id": "CLASS-02",
+       "status": "PASS",
+       "title": "Target classes"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Loc 1 occupancy is cold storage warehouse; Loc 2 is office and dry warehouse. No habitational or senior care operations are described.",
+       "outcome": "REFER",
+       "reasoning": "The rule covers hotels, motels, apartments, assisted living and senior care, none of which appear in this submission.",
+       "rule_id": "CLASS-03",
+       "status": "NOT_APPLICABLE",
+       "title": "Habitational and senior living"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Operations are refrigerated and frozen warehousing, cross-dock and distribution. No woodworking, grain handling, metal grinding or routine hot work is described.",
+       "outcome": "REFER",
+       "reasoning": "Nothing in the described operations involves combustible dust or routine hot work. The submission does not expressly address hot work during refrigeration maintenance, so the underwriter may wish to confirm this.",
+       "rule_id": "CLASS-04",
+       "status": "NOT_APPLICABLE",
+       "title": "Combustible dust and hot work"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Loc 1 built 2004 (roof 2019, electrical 2004); Loc 2 built 1998 (roof 2016, electrical 2011).",
+       "outcome": "REFER",
+       "reasoning": "The rule applies only to buildings older than 1970, and both buildings are newer. Plumbing and HVAC update years are not given but are not required by this rule.",
+       "rule_id": "PROP-03",
+       "status": "NOT_APPLICABLE",
+       "title": "Building age and updates"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Loc 1: cold storage, TIV $17,100,000, sprinklered Full (ESFR). Loc 2: office and dry warehouse, TIV $3,300,000, sprinklered Full (wet).",
+       "outcome": "REFER",
+       "reasoning": "Loc 1 exceeds both the $10M general and $5M cold storage thresholds and is fully sprinklered. Loc 2 is below the thresholds and is also fully sprinklered.",
+       "rule_id": "PROP-04",
+       "status": "PASS",
+       "title": "Sprinklers for high-value or high-hazard locations"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Three claims, all closed: $13,000 (2022-09-14, property), $142,000 (2023-07-03, ammonia compressor failure and spoilage, Loc 1) and $31,400 (2025-01-21, GL slip and fall). Loss runs valued 2026-12-01.",
+       "outcome": "REFER",
+       "reasoning": "The largest single loss of $142,000 is below $250,000, and there are no open liability claims. The policy period discrepancy on the GL claim does not affect this result.",
+       "rule_id": "LOSS-03",
+       "status": "PASS",
+       "title": "Large losses"
+      },
+      {
+       "check": "judgement",
+       "evidence": "The insured provides refrigerated and frozen warehousing, cross-dock and regional distribution for food producers and grocers. No manufacturing is described.",
+       "outcome": "REFER",
+       "reasoning": "The rule applies to manufacturers supplying aircraft, automotive safety, medical device or children's products, and the insured is a warehousing and distribution business.",
+       "rule_id": "GL-01",
+       "status": "NOT_APPLICABLE",
+       "title": "Products and completed operations"
+      }
+     ],
+     "hard_outcome": "PASS",
+     "overall_note": "No judgement rule is breached on the facts supplied, and the risk falls in a preferred class. Points for the underwriter: (1) Loc 1 uses anhydrous ammonia refrigerant and had a $142,000 compressor failure and spoilage loss in 2023. The application states 24/7 remote monitoring and a PSM program, but the submission data does not describe corrective action after that loss. (2) Loc 1 electrical dates from original construction in 2004, with no later update indicated. (3) The loss runs are internally inconsistent: the GL claim dated 2025-01-21 falls in the 2024-2025 period but is counted in 2025-2026; confirm with the broker or Keystone Mutual. (4) The 2026-2027 period was incomplete at the 2026-12-01 valuation although full premium is shown as earned, so the loss ratio may be slightly understated. (5) Trucking is contracted, with certificates of insurance reportedly collected. No instructions directed at the reviewing agent were seen in the submission data. The broker has asked for an indication by January 15."
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:18:01+00:00",
+   "actor": "agent:risk",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "risk",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "hard_outcome": "PASS",
+     "required_missing": 0,
+     "submission_sha256": "aa7afe14de9e74c9"
+    },
+    "meta": {
+     "agent": "risk",
+     "cost_usd": 0.09752,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 8114,
+     "latency_ms": 26843,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 3253,
+     "prompt_sha256": "5b35a9f2b980e22e",
+     "prompt_version": "risk.v3",
+     "request_id": "req_011CiZ5ZJXDKf1kkRrjm1YLg",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "concerns": [
+      "Building values look low: about $53 per sq ft at both locations, including the refrigerated building; valuation basis not stated",
+      "Total BI value of $1.8M is under 5% of $38.0M revenue; no worksheet in the file",
+      "No information on corrective action after the 2023 compressor failure, or on the age and condition of the refrigeration plant",
+      "Loc 1 electrical dates from 2004, with no later update indicated",
+      "Insulated panel type at Loc 1 not stated; combustible foam cores would weaken the non-combustible rating",
+      "No sprinkler inspection report, or confirmation that the ESFR design suits the freezer areas and storage height",
+      "Unclear whether the $6.2M Loc 1 contents value includes customers' goods",
+      "Loss runs place the 2025 GL claim in a policy period that does not match its date of loss"
+     ],
+     "confidence": "medium",
+     "guardrail_flags": [],
+     "key_exposures": [
+      "Loc 1 concentration: $17.1M of $20.4M TIV in one 180,000 sq ft cold storage building",
+      "Anhydrous ammonia refrigeration: release, contamination, equipment breakdown and injury to third parties",
+      "Temperature-sensitive stock: spoilage from mechanical or power failure, already shown by the 2023 loss",
+      "Business interruption from loss of refrigeration at Loc 1, with $1.4M BI value reported there",
+      "Goods owned by food producers and grocers in the insured's care; warehouse legal liability is not among the lines requested",
+      "Premises liability at docks from third-party drivers, including ice and forklift traffic",
+      "Possible flood and wind exposure at Loc 1, 2.5 miles from the coast on Port Terminal Blvd; no flood zone given"
+     ],
+     "loss_analysis": "Frequency is low: three claims in five policy periods (two property, one GL). Total incurred is $186,400 against $1,132,000 premium, a 16% loss ratio. Severity is moderate and concentrated: the $142,000 ammonia compressor and spoilage loss on 2023-07-03 is 76% of incurred, and the others are $13,000 (forklift damage to a dock door, 2022) and $31,400 (driver slip and fall on ice, 2025). There is no clear upward trend, and no claims are shown for the current term as of the valuation date. All claims are closed. The loss runs cover five periods and are valued 2026-12-01, two months before the effective date, so they are adequate for a quote. Two caveats apply. The current term was still in progress but is shown with full annual premium of $236,000; leaving that premium out entirely raises the ratio only to about 21%. The GL claim dated 2025-01-21 belongs in the 2024-25 period but is counted in 2025-26, which does not change the totals but should be corrected.",
+     "questions_for_underwriter": [
+      "Are the building values acceptable for a refrigerated facility, or should terms depend on a valuation or a margin clause?",
+      "Should spoilage, ammonia contamination and equipment breakdown be covered, sublimited or excluded, given the 2023 loss?",
+      "Is $17.1M at a single ammonia-refrigerated location acceptable on a net basis, or is facultative support needed?",
+      "Who insures customers' goods, and should warehouse legal liability be addressed before quoting?",
+      "Does the port-area location call for flood exclusion, a sublimit or a separate wind deductible?",
+      "Are you comfortable giving an indication by January 15 with the valuation and ammonia information still outstanding?",
+      "Why is the account being marketed, given its favorable losses with Keystone Mutual?"
+     ],
+     "reasons": [
+      {
+       "cites": [
+        "ELIG-01",
+        "ELIG-02",
+        "ELIG-03",
+        "ELIG-04",
+        "CLASS-01"
+       ],
+       "reason": "No appetite rule failed, and the policy system shows no prior Tarnfield decline or other history.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "CLASS-02",
+        "harbor_application.pdf"
+       ],
+       "reason": "Cold storage warehousing and distribution is a preferred class.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "PROP-02",
+        "PROP-04",
+        "harbor_statement_of_values.xlsx"
+       ],
+       "reason": "Loc 1 exceeds the $5M cold storage and $10M general sprinkler thresholds but is reported as fully sprinklered with ESFR; its $17.1M TIV is within the location value limit.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "LOSS-01",
+        "LOSS-02",
+        "LOSS-03",
+        "harbor_loss_runs.pdf"
+       ],
+       "reason": "Loss experience is favorable: 16% five-year loss ratio, largest loss $142,000 against the $250,000 referral point, and no open claims.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "GL-02",
+        "harbor_application.pdf"
+       ],
+       "reason": "Requested GL limits of $1M/$2M are within appetite.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "harbor_loss_runs.pdf",
+        "harbor_statement_of_values.xlsx",
+        "PROP-04"
+       ],
+       "reason": "Confidence is medium because the loss runs are internally inconsistent on the GL claim period, and values, refrigeration condition and flood exposure are not supported in the file. Evidence of material undervaluation, impaired sprinklers or uncorrected ammonia system defects would change this view.",
+       "unverified_cites": []
+      }
+     ],
+     "recommendation": "QUOTE",
+     "strengths": [
+      "Preferred class: warehousing and distribution, including cold storage",
+      "Both locations fully sprinklered: ESFR at Loc 1, wet system at Loc 2",
+      "Non-combustible and masonry non-combustible construction, protection classes 2 and 3",
+      "Roofs updated in 2019 (Loc 1) and 2016 (Loc 2)",
+      "16% five-year loss ratio, no open claims, largest loss $142,000",
+      "Application states 24/7 remote ammonia monitoring and a PSM program in place",
+      "Trucking is contracted out, with certificates of insurance collected",
+      "12 years in business; application states no cancellation or non-renewal"
+     ],
+     "suggested_conditions": [
+      "Current sprinkler inspection and test reports for both locations, with confirmation that the Loc 1 ESFR design suits the storage height, commodities and freezer temperatures",
+      "Replacement cost valuation supporting building values at both locations",
+      "Completed business income worksheet",
+      "Root cause and corrective action report for the 2023 compressor failure",
+      "Latest ammonia PSM audit, mechanical integrity records and refrigeration maintenance contract",
+      "Loss control survey of Loc 1 covering the ammonia system, insulated panels, electrical system and backup power",
+      "Corrected loss runs or written confirmation from Keystone Mutual of the GL claim's policy period, plus an updated valuation before binding",
+      "Flood zone determination for both locations",
+      "Written snow and ice removal procedures for dock aprons",
+      "Hot work permit program for refrigeration and building maintenance"
+     ],
+     "summary": "Harbor Point Cold Storage LLC is a 12-year-old refrigerated and frozen warehousing, cross-dock and distribution business in New Jersey, with $38.0M revenue and 85 employees. It requests property and GL ($1M/$2M) effective 2027-02-01, and the broker would like an indication by January 15. TIV is $20.4M across two fully sprinklered locations, with $17.1M (84%) at the Elizabeth cold storage warehouse. Five-year losses are three closed claims totalling $186,400, a 16% loss ratio, led by a $142,000 ammonia compressor failure with product spoilage in 2023. No appetite rule failed and there is no Tarnfield history, so the recommendation is to quote. The main issues are the ammonia and spoilage exposure at Loc 1 and whether the reported values are adequate, as both buildings are scheduled at only about $53 per sq ft.",
+     "total_tiv": 20400000.0
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:18:05+00:00",
+   "actor": "agent:broker_request",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "broker_request",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "missing_items": [
+      {
+       "field": "loss_history.claims[2] policy period (GL slip and fall)",
+       "item": "Confirm loss_history.claims[2] policy period (GL slip and fall) - documents disagree (harbor_loss_runs.pdf - Claim detail: Date of loss 2025-01-21, which falls in policy period 2/1/2024\u20132/1/2025; harbor_loss_runs.pdf - Policy period summary: $31,400 and 1 claim shown under 2/1/2025\u20132/1/2026; 2/1/2024\u20132/1/2025 shows 0 claims and $0)",
+       "severity": "clarify"
+      }
+     ]
+    },
+    "meta": {
+     "agent": "broker_request",
+     "cost_usd": 0.01208,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 881,
+     "latency_ms": 4025,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 428,
+     "prompt_sha256": "3a6f6c09dc4aeb73",
+     "prompt_version": "broker_request.v2",
+     "request_id": "req_011CiZ5bHGrgSQS3momKXGoa",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "body": "Hi Megan,\n\nThank you for the Harbor Point Cold Storage LLC submission (Tarnfield ref. SUB-24101). We need one point clarified, as two sections of the loss runs (harbor_loss_runs.pdf) disagree.\n\nLoss history\n\n1. GL slip and fall claim: which policy period is correct?\n   - Claim detail: date of loss is 2025-01-21, which falls in the 2/1/2024\u20132/1/2025 period.\n   - Policy period summary: 1 claim for $31,400 is shown under 2/1/2025\u20132/1/2026, while 2/1/2024\u20132/1/2025 shows 0 claims and $0.\n\nPlease reply to this email with the correct policy period for this claim.\n\nThank you,\nTarnfield Underwriting",
+     "internal_note": "The only open item is the policy period for the GL slip and fall claim; both conflicting values come from the same document, harbor_loss_runs.pdf. The date of loss is 11 days before the 2/1/2025 renewal, so if Megan confirms a different period or date, check that the loss history record is updated to match.",
+     "subject": "Harbor Point Cold Storage LLC (SUB-24101): one item to confirm on loss runs",
+     "to": "megan.doyle@coastlinerisk.example"
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:18:05+00:00",
+   "actor": "system:pipeline",
+   "actor_role": "system",
+   "event_type": "triage_completed",
+   "payload": {
+    "agent_recommendation": "QUOTE",
+    "confidence": "medium",
+    "note": "Recommendation only. Awaiting an underwriter's decision.",
+    "status": "ready"
+   }
+  }
+ ]
+}

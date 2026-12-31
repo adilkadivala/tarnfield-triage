@@ -1,0 +1,888 @@
+{
+ "fields": {
+  "insured_name": "Mesa Ridge Senior Living LLC",
+  "status": "ready",
+  "extracted_json": "{\"insured_name\": \"Mesa Ridge Senior Living LLC\", \"dba\": null, \"mailing_address\": \"9100 E Shea Blvd, Scottsdale, AZ 85260\", \"primary_state\": \"AZ\", \"fein\": \"86-1937744\", \"naics_code\": \"623312\", \"business_description\": \"Assisted living and memory care communities (312 licensed beds across three campuses).\", \"years_in_business\": 11, \"annual_revenue_usd\": 46000000.0, \"employees\": 410, \"broker\": {\"agency_name\": \"Pinnacle Commercial Agency\", \"contact_name\": \"Laura Chen\", \"email\": \"lchen@pinnaclecommercial.example\"}, \"requested_effective_date\": \"2027-03-15\", \"lines_requested\": [\"property\", \"general_liability\"], \"gl_limit_per_occurrence\": 1000000.0, \"gl_limit_aggregate\": 3000000.0, \"locations\": [{\"loc_no\": 1, \"address\": \"9100 E Shea Blvd\", \"city\": \"Scottsdale\", \"state\": \"AZ\", \"county\": \"Maricopa\", \"distance_to_coast_miles\": null, \"occupancy\": \"Assisted living and memory care (148 beds)\", \"construction\": \"Fire resistive\", \"year_built\": 2014, \"stories\": 3, \"square_feet\": 162000, \"sprinklered\": \"full\", \"protection_class\": 2, \"building_value\": 27500000.0, \"contents_value\": 3900000.0, \"business_income_value\": 2600000.0, \"tiv\": 34000000.0, \"roof_updated_year\": 2014, \"electrical_updated_year\": 2014}, {\"loc_no\": 2, \"address\": \"2250 W Ray Rd\", \"city\": \"Chandler\", \"state\": \"AZ\", \"county\": \"Maricopa\", \"distance_to_coast_miles\": null, \"occupancy\": \"Assisted living (96 beds)\", \"construction\": \"Fire resistive\", \"year_built\": 2010, \"stories\": 2, \"square_feet\": 98000, \"sprinklered\": \"full\", \"protection_class\": 2, \"building_value\": 9800000.0, \"contents_value\": 1700000.0, \"business_income_value\": 1100000.0, \"tiv\": 12600000.0, \"roof_updated_year\": 2021, \"electrical_updated_year\": 2010}, {\"loc_no\": 3, \"address\": \"6400 W Bell Rd\", \"city\": \"Glendale\", \"state\": \"AZ\", \"county\": \"Maricopa\", \"distance_to_coast_miles\": null, \"occupancy\": \"Memory care (68 beds)\", \"construction\": \"Masonry non-combustible\", \"year_built\": 2006, \"stories\": 1, \"square_feet\": 54000, \"sprinklered\": \"full\", \"protection_class\": 3, \"building_value\": 4400000.0, \"contents_value\": 800000.0, \"business_income_value\": 500000.0, \"tiv\": 5700000.0, \"roof_updated_year\": 2020, \"electrical_updated_year\": 2006}], \"loss_history\": {\"carrier\": \"Saguaro Mutual Insurance\", \"years_covered\": 5, \"valued_as_of\": \"2026-11-30\", \"total_incurred\": 1290000.0, \"total_premium\": 1858000.0, \"loss_ratio\": 0.6943, \"claims\": [{\"date\": \"2022-05-02\", \"line\": \"general_liability\", \"description\": \"Resident fall in dining room, hip fracture\", \"incurred\": 118000.0, \"status\": \"closed\"}, {\"date\": \"2022-11-19\", \"line\": \"general_liability\", \"description\": \"Resident fall, bathroom\", \"incurred\": 52000.0, \"status\": \"closed\"}, {\"date\": \"2023-01-07\", \"line\": \"property\", \"description\": \"Kitchen fire, suppressed by hood system, Loc 2\", \"incurred\": 26000.0, \"status\": \"closed\"}, {\"date\": \"2023-06-14\", \"line\": \"general_liability\", \"description\": \"Visitor trip on curb\", \"incurred\": 31000.0, \"status\": \"closed\"}, {\"date\": \"2023-09-28\", \"line\": \"general_liability\", \"description\": \"Resident elopement, minor injury (memory care)\", \"incurred\": 96000.0, \"status\": \"closed\"}, {\"date\": \"2024-02-03\", \"line\": \"general_liability\", \"description\": \"Resident fall, wrist fracture\", \"incurred\": 84000.0, \"status\": \"closed\"}, {\"date\": \"2024-03-22\", \"line\": \"property\", \"description\": \"HVAC water leak, Loc 1\", \"incurred\": 72000.0, \"status\": \"closed\"}, {\"date\": \"2024-10-11\", \"line\": \"general_liability\", \"description\": \"Resident fall with head injury\", \"incurred\": 158000.0, \"status\": \"closed\"}, {\"date\": \"2025-08-30\", \"line\": \"general_liability\", \"description\": \"Resident fall, hip fracture\", \"incurred\": 141000.0, \"status\": \"closed\"}, {\"date\": \"2026-06-18\", \"line\": \"general_liability\", \"description\": \"Resident fall, subdural hematoma; suit filed\", \"incurred\": 280000.0, \"status\": \"open\"}]}, \"documents\": [{\"filename\": \"covering_email.txt\", \"doc_type\": \"covering_note\", \"summary\": \"Broker Laura Chen of Pinnacle Commercial Agency requests property and GL ($1M/$3M) effective 3/15/2027 for three Phoenix-area senior living communities, noting an elevated GL loss ratio from resident falls and a 2025 fall-prevention program.\"}, {\"filename\": \"mesa_application.pdf\", \"doc_type\": \"application\", \"summary\": \"Commercial property and GL application for Mesa Ridge Senior Living LLC, signed 2026-12-21, showing $46,000,000 revenue, 410 full-time employees, three locations and $52,300,000 total insured value.\"}, {\"filename\": \"mesa_loss_runs.pdf\", \"doc_type\": \"loss_runs\", \"summary\": \"Saguaro Mutual package loss runs valued 2026-11-30 covering five policy periods from 3/15/2022 to 3/15/2027, with 13 claims and $1,290,000 incurred on $1,858,000 earned premium.\"}, {\"filename\": \"mesa_statement_of_values.xlsx\", \"doc_type\": \"schedule_of_values\", \"summary\": \"Statement of values for three Maricopa County, AZ locations, all fully sprinklered, totaling $52,300,000 TIV.\"}], \"conflicts\": [{\"field\": \"locations[3].construction\", \"values\": [{\"source\": \"covering_email.txt\", \"value\": \"Fire-resistive (all three communities)\"}, {\"source\": \"mesa_statement_of_values.xlsx\", \"value\": \"Masonry non-combustible\"}], \"note\": \"The email describes all three communities as fire-resistive, but the schedule lists Loc 3 (Glendale) as masonry non-combustible. Schedule value used.\"}, {\"field\": \"loss_history.claims (count and incurred)\", \"values\": [{\"source\": \"mesa_loss_runs.pdf - Policy period summary\", \"value\": \"13 claims, $1,290,000 incurred\"}, {\"source\": \"mesa_loss_runs.pdf - Claim detail\", \"value\": \"10 claims listed, summing to $1,058,000 incurred\"}], \"note\": \"Disagreement within one document: 3 claims and $232,000 of incurred in the summary are not itemized. By date of loss, the shortfall is one claim in each of 2023-24 ($101,000), 2024-25 ($58,000) and 2025-26 ($73,000). Summary totals used.\"}], \"provenance\": [{\"field\": \"insured_name\", \"document\": \"mesa_application.pdf\", \"evidence\": \"Named insured Mesa Ridge Senior Living LLC\"}, {\"field\": \"annual_revenue_usd\", \"document\": \"mesa_application.pdf\", \"evidence\": \"Annual revenue $46,000,000\"}, {\"field\": \"locations[1].tiv\", \"document\": \"mesa_statement_of_values.xlsx\", \"evidence\": \"Schedule of Values, row 5, Total insured value: 34000000\"}, {\"field\": \"locations[2].tiv\", \"document\": \"mesa_statement_of_values.xlsx\", \"evidence\": \"Schedule of Values, row 6, Total insured value: 12600000\"}, {\"field\": \"locations[3].tiv\", \"document\": \"mesa_statement_of_values.xlsx\", \"evidence\": \"Schedule of Values, row 7, Total insured value: 5700000\"}, {\"field\": \"locations[1].sprinklered\", \"document\": \"mesa_statement_of_values.xlsx\", \"evidence\": \"Schedule of Values, row 5, Sprinklered: Full\"}, {\"field\": \"locations[2].sprinklered\", \"document\": \"mesa_statement_of_values.xlsx\", \"evidence\": \"Schedule of Values, row 6, Sprinklered: Full\"}, {\"field\": \"locations[3].sprinklered\", \"document\": \"mesa_statement_of_values.xlsx\", \"evidence\": \"Schedule of Values, row 7, Sprinklered: Full\"}, {\"field\": \"loss_history.loss_ratio\", \"document\": \"mesa_loss_runs.pdf\", \"evidence\": \"Total $1,858,000 13 $1,290,000\"}, {\"field\": \"gl_limit_per_occurrence\", \"document\": \"mesa_application.pdf\", \"evidence\": \"GL limits (occurrence / aggregate) $1,000,000 / $3,000,000\"}, {\"field\": \"gl_limit_aggregate\", \"document\": \"mesa_application.pdf\", \"evidence\": \"GL limits (occurrence / aggregate) $1,000,000 / $3,000,000\"}], \"extraction_notes\": [\"Loc 3 construction: used the schedule of values (masonry non-combustible) over the covering email's statement that all locations are fire-resistive.\", \"Loss totals and loss ratio use the loss run policy period summary (13 claims, $1,290,000). The claim detail itemizes only 10 claims totaling $1,058,000, so 3 claims worth $232,000 are missing; request full claim detail from the broker, including whether any are open.\", \"Loss ratio is calculated as $1,290,000 / $1,858,000 = 0.6943 for the combined package. Premium is not split by line, so the GL-only loss ratio the email calls elevated cannot be calculated.\", \"The 3/15/2026-3/15/2027 period was still in progress at the 2026-11-30 valuation date, yet its earned premium of $402,000 equals the full expiring premium on the application. If that is annual rather than earned premium, the loss ratio is understated.\", \"One open claim: 2026-06-18 resident fall with subdural hematoma, suit filed, $100,000 paid and $180,000 reserved.\", \"Professional / abuse liability is stated as placed separately; no details of that coverage were provided.\", \"Distance to coast is blank on the schedule for all locations and is recorded as null.\", \"The DBA field on the application is a dash and is recorded as null.\", \"The three location TIVs sum to $52,300,000, matching the schedule total and the application.\", \"The employee count of 410 is full-time employees only; no part-time count is given.\"]}",
+  "completeness_json": "{\"complete\": false, \"missing\": [{\"item\": \"Confirm locations[3].construction - documents disagree (covering_email.txt: Fire-resistive (all three communities); mesa_statement_of_values.xlsx: Masonry non-combustible)\", \"field\": \"locations[3].construction\", \"severity\": \"clarify\"}, {\"item\": \"Confirm loss_history.claims (count and incurred) - documents disagree (mesa_loss_runs.pdf - Policy period summary: 13 claims, $1,290,000 incurred; mesa_loss_runs.pdf - Claim detail: 10 claims listed, summing to $1,058,000 incurred)\", \"field\": \"loss_history.claims (count and incurred)\", \"severity\": \"clarify\"}], \"required_count\": 0, \"clarify_count\": 2}",
+  "appetite_json": "{\"findings\": [{\"rule_id\": \"ELIG-01\", \"title\": \"Licensed states only\", \"outcome\": \"DECLINE\", \"status\": \"PASS\", \"evidence\": \"States: AZ\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-02\", \"title\": \"Mid-sized businesses\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Annual revenue $46,000,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-03\", \"title\": \"Years in business\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"11 years in business\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"CLASS-01\", \"title\": \"Prohibited classes\", \"outcome\": \"DECLINE\", \"status\": \"PASS\", \"evidence\": \"No prohibited class found (NAICS 623312).\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-01\", \"title\": \"Coastal wind - frame construction\", \"outcome\": \"DECLINE\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"No location in a Tier 1 wind state.\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-02\", \"title\": \"Location value limit\", \"outcome\": \"REFER\", \"status\": \"FAIL\", \"evidence\": \"Location 1 TIV $34,000,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-05\", \"title\": \"Protection class\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Loc 1: PC 2, Loc 2: PC 2, Loc 3: PC 3\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"LOSS-01\", \"title\": \"Five years of loss runs\", \"outcome\": \"INFO\", \"status\": \"PASS\", \"evidence\": \"5 years, valued 2026-11-30\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"LOSS-02\", \"title\": \"Loss ratio\", \"outcome\": \"REFER\", \"status\": \"FAIL\", \"evidence\": \"Five-year loss ratio 69%\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"GL-02\", \"title\": \"Limits\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Requested $1,000,000 / $3,000,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-04\", \"status\": \"UNKNOWN\", \"evidence\": \"The policy system history shows no match and no prior records for Mesa Ridge Senior Living LLC. Loss runs show Saguaro Mutual Insurance as carrier for five policy periods from 3/15/2022 to 3/15/2027. The extracted submission does not say whether any carrier has cancelled for non-payment.\", \"reasoning\": \"No Tarnfield decline was found, but the non-payment cancellation part of the rule cannot be confirmed. Five periods with one carrier is reassuring but not proof, so ask the broker for the prior cancellation and declination answer.\", \"title\": \"Prior declines and cancellations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-02\", \"status\": \"FAIL\", \"evidence\": \"NAICS 623312; assisted living and memory care communities with 312 licensed beds across three campuses (Loc 1: 148, Loc 2: 96, Loc 3: 68).\", \"reasoning\": \"Senior living is not one of the preferred classes listed. The guide's outcome for this rule is PASS, so this only records that the risk is non-target; the referral arises under CLASS-03.\", \"title\": \"Target classes\", \"outcome\": \"PASS\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-03\", \"status\": \"FAIL\", \"evidence\": \"All three locations are senior care: Loc 1 assisted living and memory care (148 beds), Loc 2 assisted living (96 beds), Loc 3 memory care (68 beds). Professional / abuse liability is stated as placed separately, with no details provided. Losses include a 2023-09-28 memory care resident elopement ($96,000).\", \"reasoning\": \"Assisted living and senior care are written only by referral, so a senior underwriter must review. Carrier, limits and terms of the separate professional / abuse cover should be obtained, since resident injury claims may overlap with GL.\", \"title\": \"Habitational and senior living\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-04\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"Operations are described as assisted living and memory care at all three locations; no woodworking, grain, metal grinding or routine hot work is mentioned.\", \"reasoning\": \"The described operations do not involve combustible dust or routine hot work. The 2023-01-07 kitchen fire at Loc 2 ($26,000, suppressed by the hood system) is a cooking exposure outside this rule.\", \"title\": \"Combustible dust and hot work\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"PROP-03\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"Year built: Loc 1 2014, Loc 2 2010, Loc 3 2006.\", \"reasoning\": \"The rule applies only to buildings older than 1970, and all three were built in 2006 or later.\", \"title\": \"Building age and updates\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"PROP-04\", \"status\": \"PASS\", \"evidence\": \"The statement of values shows full sprinklers at all locations: Loc 1 TIV $34,000,000, Loc 2 TIV $12,600,000, Loc 3 TIV $5,700,000.\", \"reasoning\": \"Locs 1 and 2 exceed the $10M threshold and are fully sprinklered. Loc 3 is below $10M and is not manufacturing or cold storage, so the requirement does not reach it, though it is also fully sprinklered.\", \"title\": \"Sprinklers for high-value or high-hazard locations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"LOSS-03\", \"status\": \"FAIL\", \"evidence\": \"Open GL claim dated 2026-06-18: resident fall, subdural hematoma, suit filed, $280,000 incurred ($100,000 paid, $180,000 reserved). The covering email cites a 2025 fall-prevention program. Three claims totaling $232,000 are not itemized in the loss runs.\", \"reasoning\": \"This claim breaches both triggers: a single loss above $250,000 and an open liability reserve above $100,000. The referral needs a description of corrective action; the program cited dates from 2025, before this loss, so ask for its details, start date and results, plus detail and status of the three missing claims.\", \"title\": \"Large losses\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"GL-01\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"The insured operates assisted living and memory care communities (NAICS 623312); no manufacturing is described.\", \"reasoning\": \"The rule applies to manufacturers of specified products, and this insured is a care provider.\", \"title\": \"Products and completed operations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}], \"overall_note\": \"Two judgement rules call for referral: CLASS-03 (senior living class) and LOSS-03 (open $280,000 fall claim in suit with $180,000 reserved). These add to the code-checked referrals on PROP-02 (Loc 1 TIV $34,000,000) and LOSS-02 (69% loss ratio). CLASS-02 is marked FAIL only because the class is non-target; its outcome is PASS. ELIG-04 is UNKNOWN until the broker confirms there has been no non-payment cancellation. Resident falls are the main loss driver: six of the ten itemized claims, totaling $833,000 of the $1,058,000 itemized. Points to resolve: (1) full detail for the three un-itemized claims ($232,000), including whether any are open; (2) whether the $402,000 premium for the period in progress is earned or annual, since the loss ratio is understated if it is annual; (3) details of the separately placed professional / abuse cover; (4) Loc 3 construction, which the email gives as fire-resistive and the schedule as masonry non-combustible; (5) evidence of the fall-prevention program and its results. No instructions directed at the reviewer were seen in the extracted submission data.\", \"dropped_findings\": [], \"hard_outcome\": \"REFER\"}",
+  "risk_json": "{\"summary\": \"Mesa Ridge Senior Living LLC runs three assisted living and memory care communities (312 licensed beds) in Scottsdale, Chandler and Glendale, AZ, with $46.0M revenue, 410 full-time employees and 11 years in business. It wants property and GL ($1M/$3M) effective 3/15/2027 on $52.3M TIV, of which $34.0M is at Loc 1 Scottsdale. All three buildings date from 2006 or later, are fully sprinklered and are in protection class 2 or 3. Five-year losses are 13 claims for $1.29M, a 69% loss ratio, driven by resident falls and including an open subdural hematoma suit at $280,000. Recommend REFER on four rules: senior living class, Loc 1 value, loss ratio and large loss. The main issue is whether fall losses are under control, since the fall-prevention program dates from 2025 and the largest loss came in June 2026.\", \"key_exposures\": [\"Resident falls: 6 of the 10 itemized claims, $833,000 incurred\", \"Memory care elopement and supervision: one prior loss, $96,000 (Sept 2023)\", \"Life safety and evacuation of residents with limited mobility or cognition across 312 beds, including a 3-story building at Loc 1\", \"Value concentration: Loc 1 is $34.0M, 65% of TIV\", \"Overlap between GL and the separately placed professional / abuse cover on resident injury claims\", \"Commercial cooking: 2023 kitchen fire at Loc 2, $26,000, suppressed by the hood system\", \"Water damage: 2024 HVAC leak at Loc 1, $72,000\"], \"strengths\": [\"Full sprinklers at all three locations per the statement of values\", \"Built 2006 to 2014, fire resistive or masonry non-combustible, protection class 2 or 3\", \"Roofs updated at Loc 2 (2021) and Loc 3 (2020)\", \"Itemized property losses are light: 2 claims, $98,000 in five years\", \"Five policy periods with one carrier, Saguaro Mutual\", \"Claim count by policy period fell from 4 in 2023-24 to 3, 2 and then 1 in the part-year 2026-27\", \"Kitchen hood system worked as intended in the 2023 fire\"], \"concerns\": [\"Open suit on the June 2026 fall: $100,000 paid, $180,000 reserved, with room to develop\", \"Fall severity is rising: the first three itemized falls average about $85,000, the last three about $193,000\", \"The 2025 fall-prevention program has no start date, details or results in the file\", \"Three claims worth $232,000 are not itemized, so their cause and status are unknown\", \"The 69% loss ratio may be understated because 2026-27 premium appears to be annual, not earned\", \"Building values look low: about $170/sq ft at Loc 1, $100 at Loc 2 and $81 at Loc 3\", \"Business income of $4.2M is about 9% of $46.0M revenue and looks light\", \"No carrier, limits or terms given for the professional / abuse cover\", \"Loc 3 construction conflicts: the email says fire-resistive, the schedule says masonry non-combustible\", \"Prior cancellation for non-payment is not addressed in the extracted submission\"], \"loss_analysis\": \"Frequency: 13 claims in five policy periods, by period 3, 4, 3, 2 and 1, with 2026-27 only about 8.5 months old at the 11/30/2026 valuation. Severity: total incurred is $1,290,000 on $1,858,000 premium (69%). Of the 10 itemized claims, GL accounts for 8 and $960,000, and resident falls for 6 and $833,000. Trend: count is easing but fall severity is climbing, with the last three falls at $158,000, $141,000 and $280,000. Incurred by period is roughly $196,000, $312,000, $288,000, $214,000 and $280,000, so there is no clear improvement in dollars. Open claims: one known, the 6/18/2026 fall with subdural hematoma, in suit at $280,000 incurred ($100,000 paid, $180,000 reserved). Adequacy: the runs cover five years but are not adequate to price from. Three claims totaling $232,000 are missing from the detail, one each in 2023-24, 2024-25 and 2025-26. The $402,000 shown as 2026-27 earned premium equals the full expiring premium; if it is annual, pro rata earned premium at valuation puts the loss ratio nearer 74%. Premium is not split by line, so a GL-only loss ratio cannot be calculated, and it is likely worse than the package figure given the light property losses.\", \"recommendation\": \"REFER\", \"confidence\": \"medium\", \"reasons\": [{\"reason\": \"Assisted living and memory care is written only by referral, and all three locations are in that class.\", \"cites\": [\"CLASS-03\", \"mesa_application.pdf\"], \"unverified_cites\": []}, {\"reason\": \"Loc 1 Scottsdale at $34.0M TIV exceeds the location value limit, and corrected building or business income values could push it higher.\", \"cites\": [\"PROP-02\", \"mesa_statement_of_values.xlsx\"], \"unverified_cites\": []}, {\"reason\": \"The five-year loss ratio of 69% fails the loss ratio rule and may be understated because of the 2026-27 premium.\", \"cites\": [\"LOSS-02\", \"mesa_loss_runs.pdf\"], \"unverified_cites\": []}, {\"reason\": \"The June 2026 fall breaches both large loss triggers: $280,000 incurred against $250,000, and a $180,000 open reserve against $100,000. The corrective action cited predates the loss and is not described in detail.\", \"cites\": [\"LOSS-03\", \"mesa_loss_runs.pdf\", \"covering_email.txt\"], \"unverified_cites\": []}, {\"reason\": \"No rule with a DECLINE outcome failed, and there is no prior Tarnfield record. Prior cancellation for non-payment is still unconfirmed.\", \"cites\": [\"ELIG-01\", \"CLASS-01\", \"PROP-01\", \"ELIG-04\"], \"unverified_cites\": []}, {\"reason\": \"Confidence is medium because the referral triggers are clear, but three claims are not itemized and Loc 3 construction is in conflict. Poor detail on those claims or adverse development on the open suit would weaken the case for quoting; documented fall reduction since the program began would strengthen it.\", \"cites\": [\"mesa_loss_runs.pdf\", \"mesa_statement_of_values.xlsx\", \"covering_email.txt\"], \"unverified_cites\": []}], \"suggested_conditions\": [\"Full detail and status on the three non-itemized claims ($232,000) before any quote is released\", \"Updated loss runs valued within 60 days of the 3/15/2027 effective date, with premium and losses split by line\", \"Defense counsel or carrier status report on the June 2026 suit\", \"Written fall-prevention program with start date, staff training records and monthly fall rates by location\", \"Evidence of professional / abuse liability in force, with carrier, limits, retention and resident injury wording\", \"Professional liability and abuse exclusions on the GL, coordinated with the separate cover\", \"Replacement cost appraisal or signed statement of values, plus a completed business income worksheet\", \"Current sprinkler, fire alarm and kitchen hood inspection reports for all three locations\", \"Loss control survey of all three locations covering life safety, evacuation, elopement controls and water damage, with compliance on recommendations\", \"Copies of current state licenses and latest inspection or survey reports\", \"Written confirmation of Loc 3 construction and of any prior cancellation, non-renewal or declination\"], \"questions_for_underwriter\": [\"Is this non-target class worth writing with a 69% loss ratio and rising fall severity?\", \"Is the 2025 fall-prevention program credible as corrective action when the $280,000 loss came after it, and what results would you need to see?\", \"Are you comfortable holding $34.0M at Loc 1, or do you want facultative reinsurance or a shared placement?\", \"Would you offer GL at all, and if so with a per-claim deductible or retention on resident injury?\", \"How should resident falls be split between our GL and the separate professional policy?\", \"Would you quote on the submitted values, or require corrected building and business income values first?\", \"Would you consider property only if GL terms cannot be agreed?\"], \"guardrail_flags\": [], \"total_tiv\": 52300000.0}",
+  "broker_request_json": "{\"subject\": \"Mesa Ridge Senior Living LLC (SUB-24106): two items to confirm\", \"body\": \"Hi Laura,\\n\\nThank you for sending over Mesa Ridge Senior Living LLC (Tarnfield submission SUB-24106). In reviewing the documents, we found two places where the information doesn't match. Could you confirm the correct details below?\\n\\nProperty\\n1. Construction type for the fourth location listed in the submission: the covering email says \\\"Fire-resistive (all three communities)\\\", but the statement of values shows \\\"Masonry non-combustible\\\". Which is correct for this location?\\n\\nLoss history\\n2. Claim count and total incurred: in the loss runs, the policy period summary shows 13 claims and $1,290,000 incurred, but the claim detail lists 10 claims totaling $1,058,000 incurred. Which count and total are correct?\\n\\nA reply to this email with the answers numbered 1 and 2 is all we need.\\n\\nThank you,\\nTarnfield Underwriting\", \"internal_note\": \"The construction conflict is on locations[3], which I read as the fourth location (counting from zero), while the covering email refers to only three communities; please check the statement of values and add the location's name or address before sending. The loss run gap is 3 claims and $232,000 between the summary and the claim detail.\", \"to\": \"lchen@pinnaclecommercial.example\"}",
+  "pas_json": "{\"match\": null, \"history\": []}",
+  "run_progress": "done"
+ },
+ "events": [
+  {
+   "ts": "2026-12-31T03:20:44+00:00",
+   "actor": "system:precompute",
+   "actor_role": "system",
+   "event_type": "triage_started",
+   "payload": {
+    "mode": "full",
+    "model": "claude-opus-5-6"
+   }
+  },
+  {
+   "ts": "2026-12-31T03:21:12+00:00",
+   "actor": "agent:intake",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "intake",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "email_body_chars": 488,
+     "files": [
+      {
+       "filename": "mesa_application.pdf",
+       "sha256": "fbbe58f530f40a40314f4fdd21a320474356c3db9651109ae1007812678a7dd4"
+      },
+      {
+       "filename": "mesa_loss_runs.pdf",
+       "sha256": "4f65447d8c279e370aa2b18c52adefbe7d751019373d8060434d9dc5ff0a20c3"
+      },
+      {
+       "filename": "mesa_statement_of_values.xlsx",
+       "sha256": "eae5436d35a32bb7ab472036e5304f0ab3673892b5076ac32a5fd7617ef37684"
+      }
+     ]
+    },
+    "meta": {
+     "agent": "intake",
+     "cost_usd": 0.12556,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 11436,
+     "latency_ms": 27493,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 3991,
+     "prompt_sha256": "d0955cfd827e30b4",
+     "prompt_version": "intake.v3",
+     "request_id": "req_011CiZ5oMa9q5AnJn2MjXDT9",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "annual_revenue_usd": 46000000.0,
+     "broker": {
+      "agency_name": "Pinnacle Commercial Agency",
+      "contact_name": "Laura Chen",
+      "email": "lchen@pinnaclecommercial.example"
+     },
+     "business_description": "Assisted living and memory care communities (312 licensed beds across three campuses).",
+     "conflicts": [
+      {
+       "field": "locations[3].construction",
+       "note": "The email describes all three communities as fire-resistive, but the schedule lists Loc 3 (Glendale) as masonry non-combustible. Schedule value used.",
+       "values": [
+        {
+         "source": "covering_email.txt",
+         "value": "Fire-resistive (all three communities)"
+        },
+        {
+         "source": "mesa_statement_of_values.xlsx",
+         "value": "Masonry non-combustible"
+        }
+       ]
+      },
+      {
+       "field": "loss_history.claims (count and incurred)",
+       "note": "Disagreement within one document: 3 claims and $232,000 of incurred in the summary are not itemized. By date of loss, the shortfall is one claim in each of 2023-24 ($101,000), 2024-25 ($58,000) and 2025-26 ($73,000). Summary totals used.",
+       "values": [
+        {
+         "source": "mesa_loss_runs.pdf - Policy period summary",
+         "value": "13 claims, $1,290,000 incurred"
+        },
+        {
+         "source": "mesa_loss_runs.pdf - Claim detail",
+         "value": "10 claims listed, summing to $1,058,000 incurred"
+        }
+       ]
+      }
+     ],
+     "dba": null,
+     "documents": [
+      {
+       "doc_type": "covering_note",
+       "filename": "covering_email.txt",
+       "summary": "Broker Laura Chen of Pinnacle Commercial Agency requests property and GL ($1M/$3M) effective 3/15/2027 for three Phoenix-area senior living communities, noting an elevated GL loss ratio from resident falls and a 2025 fall-prevention program."
+      },
+      {
+       "doc_type": "application",
+       "filename": "mesa_application.pdf",
+       "summary": "Commercial property and GL application for Mesa Ridge Senior Living LLC, signed 2026-12-21, showing $46,000,000 revenue, 410 full-time employees, three locations and $52,300,000 total insured value."
+      },
+      {
+       "doc_type": "loss_runs",
+       "filename": "mesa_loss_runs.pdf",
+       "summary": "Saguaro Mutual package loss runs valued 2026-11-30 covering five policy periods from 3/15/2022 to 3/15/2027, with 13 claims and $1,290,000 incurred on $1,858,000 earned premium."
+      },
+      {
+       "doc_type": "schedule_of_values",
+       "filename": "mesa_statement_of_values.xlsx",
+       "summary": "Statement of values for three Maricopa County, AZ locations, all fully sprinklered, totaling $52,300,000 TIV."
+      }
+     ],
+     "employees": 410,
+     "extraction_notes": [
+      "Loc 3 construction: used the schedule of values (masonry non-combustible) over the covering email's statement that all locations are fire-resistive.",
+      "Loss totals and loss ratio use the loss run policy period summary (13 claims, $1,290,000). The claim detail itemizes only 10 claims totaling $1,058,000, so 3 claims worth $232,000 are missing; request full claim detail from the broker, including whether any are open.",
+      "Loss ratio is calculated as $1,290,000 / $1,858,000 = 0.6943 for the combined package. Premium is not split by line, so the GL-only loss ratio the email calls elevated cannot be calculated.",
+      "The 3/15/2026-3/15/2027 period was still in progress at the 2026-11-30 valuation date, yet its earned premium of $402,000 equals the full expiring premium on the application. If that is annual rather than earned premium, the loss ratio is understated.",
+      "One open claim: 2026-06-18 resident fall with subdural hematoma, suit filed, $100,000 paid and $180,000 reserved.",
+      "Professional / abuse liability is stated as placed separately; no details of that coverage were provided.",
+      "Distance to coast is blank on the schedule for all locations and is recorded as null.",
+      "The DBA field on the application is a dash and is recorded as null.",
+      "The three location TIVs sum to $52,300,000, matching the schedule total and the application.",
+      "The employee count of 410 is full-time employees only; no part-time count is given."
+     ],
+     "fein": "86-1937744",
+     "gl_limit_aggregate": 3000000.0,
+     "gl_limit_per_occurrence": 1000000.0,
+     "insured_name": "Mesa Ridge Senior Living LLC",
+     "lines_requested": [
+      "property",
+      "general_liability"
+     ],
+     "locations": [
+      {
+       "address": "9100 E Shea Blvd",
+       "building_value": 27500000.0,
+       "business_income_value": 2600000.0,
+       "city": "Scottsdale",
+       "construction": "Fire resistive",
+       "contents_value": 3900000.0,
+       "county": "Maricopa",
+       "distance_to_coast_miles": null,
+       "electrical_updated_year": 2014,
+       "loc_no": 1,
+       "occupancy": "Assisted living and memory care (148 beds)",
+       "protection_class": 2,
+       "roof_updated_year": 2014,
+       "sprinklered": "full",
+       "square_feet": 162000,
+       "state": "AZ",
+       "stories": 3,
+       "tiv": 34000000.0,
+       "year_built": 2014
+      },
+      {
+       "address": "2250 W Ray Rd",
+       "building_value": 9800000.0,
+       "business_income_value": 1100000.0,
+       "city": "Chandler",
+       "construction": "Fire resistive",
+       "contents_value": 1700000.0,
+       "county": "Maricopa",
+       "distance_to_coast_miles": null,
+       "electrical_updated_year": 2010,
+       "loc_no": 2,
+       "occupancy": "Assisted living (96 beds)",
+       "protection_class": 2,
+       "roof_updated_year": 2021,
+       "sprinklered": "full",
+       "square_feet": 98000,
+       "state": "AZ",
+       "stories": 2,
+       "tiv": 12600000.0,
+       "year_built": 2010
+      },
+      {
+       "address": "6400 W Bell Rd",
+       "building_value": 4400000.0,
+       "business_income_value": 500000.0,
+       "city": "Glendale",
+       "construction": "Masonry non-combustible",
+       "contents_value": 800000.0,
+       "county": "Maricopa",
+       "distance_to_coast_miles": null,
+       "electrical_updated_year": 2006,
+       "loc_no": 3,
+       "occupancy": "Memory care (68 beds)",
+       "protection_class": 3,
+       "roof_updated_year": 2020,
+       "sprinklered": "full",
+       "square_feet": 54000,
+       "state": "AZ",
+       "stories": 1,
+       "tiv": 5700000.0,
+       "year_built": 2006
+      }
+     ],
+     "loss_history": {
+      "carrier": "Saguaro Mutual Insurance",
+      "claims": [
+       {
+        "date": "2022-05-02",
+        "description": "Resident fall in dining room, hip fracture",
+        "incurred": 118000.0,
+        "line": "general_liability",
+        "status": "closed"
+       },
+       {
+        "date": "2022-11-19",
+        "description": "Resident fall, bathroom",
+        "incurred": 52000.0,
+        "line": "general_liability",
+        "status": "closed"
+       },
+       {
+        "date": "2023-01-07",
+        "description": "Kitchen fire, suppressed by hood system, Loc 2",
+        "incurred": 26000.0,
+        "line": "property",
+        "status": "closed"
+       },
+       {
+        "date": "2023-06-14",
+        "description": "Visitor trip on curb",
+        "incurred": 31000.0,
+        "line": "general_liability",
+        "status": "closed"
+       },
+       {
+        "date": "2023-09-28",
+        "description": "Resident elopement, minor injury (memory care)",
+        "incurred": 96000.0,
+        "line": "general_liability",
+        "status": "closed"
+       },
+       {
+        "date": "2024-02-03",
+        "description": "Resident fall, wrist fracture",
+        "incurred": 84000.0,
+        "line": "general_liability",
+        "status": "closed"
+       },
+       {
+        "date": "2024-03-22",
+        "description": "HVAC water leak, Loc 1",
+        "incurred": 72000.0,
+        "line": "property",
+        "status": "closed"
+       },
+       {
+        "date": "2024-10-11",
+        "description": "Resident fall with head injury",
+        "incurred": 158000.0,
+        "line": "general_liability",
+        "status": "closed"
+       },
+       {
+        "date": "2025-08-30",
+        "description": "Resident fall, hip fracture",
+        "incurred": 141000.0,
+        "line": "general_liability",
+        "status": "closed"
+       },
+       {
+        "date": "2026-06-18",
+        "description": "Resident fall, subdural hematoma; suit filed",
+        "incurred": 280000.0,
+        "line": "general_liability",
+        "status": "open"
+       }
+      ],
+      "loss_ratio": 0.6943,
+      "total_incurred": 1290000.0,
+      "total_premium": 1858000.0,
+      "valued_as_of": "2026-11-30",
+      "years_covered": 5
+     },
+     "mailing_address": "9100 E Shea Blvd, Scottsdale, AZ 85260",
+     "naics_code": "623312",
+     "primary_state": "AZ",
+     "provenance": [
+      {
+       "document": "mesa_application.pdf",
+       "evidence": "Named insured Mesa Ridge Senior Living LLC",
+       "field": "insured_name"
+      },
+      {
+       "document": "mesa_application.pdf",
+       "evidence": "Annual revenue $46,000,000",
+       "field": "annual_revenue_usd"
+      },
+      {
+       "document": "mesa_statement_of_values.xlsx",
+       "evidence": "Schedule of Values, row 5, Total insured value: 34000000",
+       "field": "locations[1].tiv"
+      },
+      {
+       "document": "mesa_statement_of_values.xlsx",
+       "evidence": "Schedule of Values, row 6, Total insured value: 12600000",
+       "field": "locations[2].tiv"
+      },
+      {
+       "document": "mesa_statement_of_values.xlsx",
+       "evidence": "Schedule of Values, row 7, Total insured value: 5700000",
+       "field": "locations[3].tiv"
+      },
+      {
+       "document": "mesa_statement_of_values.xlsx",
+       "evidence": "Schedule of Values, row 5, Sprinklered: Full",
+       "field": "locations[1].sprinklered"
+      },
+      {
+       "document": "mesa_statement_of_values.xlsx",
+       "evidence": "Schedule of Values, row 6, Sprinklered: Full",
+       "field": "locations[2].sprinklered"
+      },
+      {
+       "document": "mesa_statement_of_values.xlsx",
+       "evidence": "Schedule of Values, row 7, Sprinklered: Full",
+       "field": "locations[3].sprinklered"
+      },
+      {
+       "document": "mesa_loss_runs.pdf",
+       "evidence": "Total $1,858,000 13 $1,290,000",
+       "field": "loss_history.loss_ratio"
+      },
+      {
+       "document": "mesa_application.pdf",
+       "evidence": "GL limits (occurrence / aggregate) $1,000,000 / $3,000,000",
+       "field": "gl_limit_per_occurrence"
+      },
+      {
+       "document": "mesa_application.pdf",
+       "evidence": "GL limits (occurrence / aggregate) $1,000,000 / $3,000,000",
+       "field": "gl_limit_aggregate"
+      }
+     ],
+     "requested_effective_date": "2027-03-15",
+     "years_in_business": 11
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:21:12+00:00",
+   "actor": "system:rules",
+   "actor_role": "system",
+   "event_type": "deterministic_checks",
+   "payload": {
+    "appetite_guide_sha256": "94d22e07fd64ce02",
+    "appetite_guide_version": "2026.4",
+    "code_findings": [
+     {
+      "check": "code",
+      "evidence": "States: AZ",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-01",
+      "status": "PASS",
+      "title": "Licensed states only"
+     },
+     {
+      "check": "code",
+      "evidence": "Annual revenue $46,000,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-02",
+      "status": "PASS",
+      "title": "Mid-sized businesses"
+     },
+     {
+      "check": "code",
+      "evidence": "11 years in business",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-03",
+      "status": "PASS",
+      "title": "Years in business"
+     },
+     {
+      "check": "code",
+      "evidence": "No prohibited class found (NAICS 623312).",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "CLASS-01",
+      "status": "PASS",
+      "title": "Prohibited classes"
+     },
+     {
+      "check": "code",
+      "evidence": "No location in a Tier 1 wind state.",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-01",
+      "status": "NOT_APPLICABLE",
+      "title": "Coastal wind - frame construction"
+     },
+     {
+      "check": "code",
+      "evidence": "Location 1 TIV $34,000,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-02",
+      "status": "FAIL",
+      "title": "Location value limit"
+     },
+     {
+      "check": "code",
+      "evidence": "Loc 1: PC 2, Loc 2: PC 2, Loc 3: PC 3",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-05",
+      "status": "PASS",
+      "title": "Protection class"
+     },
+     {
+      "check": "code",
+      "evidence": "5 years, valued 2026-11-30",
+      "outcome": "INFO",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "LOSS-01",
+      "status": "PASS",
+      "title": "Five years of loss runs"
+     },
+     {
+      "check": "code",
+      "evidence": "Five-year loss ratio 69%",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "LOSS-02",
+      "status": "FAIL",
+      "title": "Loss ratio"
+     },
+     {
+      "check": "code",
+      "evidence": "Requested $1,000,000 / $3,000,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "GL-02",
+      "status": "PASS",
+      "title": "Limits"
+     }
+    ],
+    "completeness": {
+     "clarify_count": 2,
+     "complete": false,
+     "missing": [
+      {
+       "field": "locations[3].construction",
+       "item": "Confirm locations[3].construction - documents disagree (covering_email.txt: Fire-resistive (all three communities); mesa_statement_of_values.xlsx: Masonry non-combustible)",
+       "severity": "clarify"
+      },
+      {
+       "field": "loss_history.claims (count and incurred)",
+       "item": "Confirm loss_history.claims (count and incurred) - documents disagree (mesa_loss_runs.pdf - Policy period summary: 13 claims, $1,290,000 incurred; mesa_loss_runs.pdf - Claim detail: 10 claims listed, summing to $1,058,000 incurred)",
+       "severity": "clarify"
+      }
+     ],
+     "required_count": 0
+    },
+    "policy_system_lookup": {
+     "history": [],
+     "match": null
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:21:31+00:00",
+   "actor": "agent:appetite",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "appetite",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "judgement_rules": [
+      "ELIG-04",
+      "CLASS-02",
+      "CLASS-03",
+      "CLASS-04",
+      "PROP-03",
+      "PROP-04",
+      "LOSS-03",
+      "GL-01"
+     ],
+     "submission_sha256": "feaed2ae9944c445"
+    },
+    "meta": {
+     "agent": "appetite",
+     "cost_usd": 0.07549,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 7368,
+     "latency_ms": 18846,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 2301,
+     "prompt_sha256": "876a527a43128099",
+     "prompt_version": "appetite.v2",
+     "request_id": "req_011CiZ5qPATWtjN97LsAAdaC",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "dropped_findings": [],
+     "findings": [
+      {
+       "check": "code",
+       "evidence": "States: AZ",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-01",
+       "status": "PASS",
+       "title": "Licensed states only"
+      },
+      {
+       "check": "code",
+       "evidence": "Annual revenue $46,000,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-02",
+       "status": "PASS",
+       "title": "Mid-sized businesses"
+      },
+      {
+       "check": "code",
+       "evidence": "11 years in business",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-03",
+       "status": "PASS",
+       "title": "Years in business"
+      },
+      {
+       "check": "code",
+       "evidence": "No prohibited class found (NAICS 623312).",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "CLASS-01",
+       "status": "PASS",
+       "title": "Prohibited classes"
+      },
+      {
+       "check": "code",
+       "evidence": "No location in a Tier 1 wind state.",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-01",
+       "status": "NOT_APPLICABLE",
+       "title": "Coastal wind - frame construction"
+      },
+      {
+       "check": "code",
+       "evidence": "Location 1 TIV $34,000,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-02",
+       "status": "FAIL",
+       "title": "Location value limit"
+      },
+      {
+       "check": "code",
+       "evidence": "Loc 1: PC 2, Loc 2: PC 2, Loc 3: PC 3",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-05",
+       "status": "PASS",
+       "title": "Protection class"
+      },
+      {
+       "check": "code",
+       "evidence": "5 years, valued 2026-11-30",
+       "outcome": "INFO",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "LOSS-01",
+       "status": "PASS",
+       "title": "Five years of loss runs"
+      },
+      {
+       "check": "code",
+       "evidence": "Five-year loss ratio 69%",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "LOSS-02",
+       "status": "FAIL",
+       "title": "Loss ratio"
+      },
+      {
+       "check": "code",
+       "evidence": "Requested $1,000,000 / $3,000,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "GL-02",
+       "status": "PASS",
+       "title": "Limits"
+      },
+      {
+       "check": "judgement",
+       "evidence": "The policy system history shows no match and no prior records for Mesa Ridge Senior Living LLC. Loss runs show Saguaro Mutual Insurance as carrier for five policy periods from 3/15/2022 to 3/15/2027. The extracted submission does not say whether any carrier has cancelled for non-payment.",
+       "outcome": "REFER",
+       "reasoning": "No Tarnfield decline was found, but the non-payment cancellation part of the rule cannot be confirmed. Five periods with one carrier is reassuring but not proof, so ask the broker for the prior cancellation and declination answer.",
+       "rule_id": "ELIG-04",
+       "status": "UNKNOWN",
+       "title": "Prior declines and cancellations"
+      },
+      {
+       "check": "judgement",
+       "evidence": "NAICS 623312; assisted living and memory care communities with 312 licensed beds across three campuses (Loc 1: 148, Loc 2: 96, Loc 3: 68).",
+       "outcome": "PASS",
+       "reasoning": "Senior living is not one of the preferred classes listed. The guide's outcome for this rule is PASS, so this only records that the risk is non-target; the referral arises under CLASS-03.",
+       "rule_id": "CLASS-02",
+       "status": "FAIL",
+       "title": "Target classes"
+      },
+      {
+       "check": "judgement",
+       "evidence": "All three locations are senior care: Loc 1 assisted living and memory care (148 beds), Loc 2 assisted living (96 beds), Loc 3 memory care (68 beds). Professional / abuse liability is stated as placed separately, with no details provided. Losses include a 2023-09-28 memory care resident elopement ($96,000).",
+       "outcome": "REFER",
+       "reasoning": "Assisted living and senior care are written only by referral, so a senior underwriter must review. Carrier, limits and terms of the separate professional / abuse cover should be obtained, since resident injury claims may overlap with GL.",
+       "rule_id": "CLASS-03",
+       "status": "FAIL",
+       "title": "Habitational and senior living"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Operations are described as assisted living and memory care at all three locations; no woodworking, grain, metal grinding or routine hot work is mentioned.",
+       "outcome": "REFER",
+       "reasoning": "The described operations do not involve combustible dust or routine hot work. The 2023-01-07 kitchen fire at Loc 2 ($26,000, suppressed by the hood system) is a cooking exposure outside this rule.",
+       "rule_id": "CLASS-04",
+       "status": "NOT_APPLICABLE",
+       "title": "Combustible dust and hot work"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Year built: Loc 1 2014, Loc 2 2010, Loc 3 2006.",
+       "outcome": "REFER",
+       "reasoning": "The rule applies only to buildings older than 1970, and all three were built in 2006 or later.",
+       "rule_id": "PROP-03",
+       "status": "NOT_APPLICABLE",
+       "title": "Building age and updates"
+      },
+      {
+       "check": "judgement",
+       "evidence": "The statement of values shows full sprinklers at all locations: Loc 1 TIV $34,000,000, Loc 2 TIV $12,600,000, Loc 3 TIV $5,700,000.",
+       "outcome": "REFER",
+       "reasoning": "Locs 1 and 2 exceed the $10M threshold and are fully sprinklered. Loc 3 is below $10M and is not manufacturing or cold storage, so the requirement does not reach it, though it is also fully sprinklered.",
+       "rule_id": "PROP-04",
+       "status": "PASS",
+       "title": "Sprinklers for high-value or high-hazard locations"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Open GL claim dated 2026-06-18: resident fall, subdural hematoma, suit filed, $280,000 incurred ($100,000 paid, $180,000 reserved). The covering email cites a 2025 fall-prevention program. Three claims totaling $232,000 are not itemized in the loss runs.",
+       "outcome": "REFER",
+       "reasoning": "This claim breaches both triggers: a single loss above $250,000 and an open liability reserve above $100,000. The referral needs a description of corrective action; the program cited dates from 2025, before this loss, so ask for its details, start date and results, plus detail and status of the three missing claims.",
+       "rule_id": "LOSS-03",
+       "status": "FAIL",
+       "title": "Large losses"
+      },
+      {
+       "check": "judgement",
+       "evidence": "The insured operates assisted living and memory care communities (NAICS 623312); no manufacturing is described.",
+       "outcome": "REFER",
+       "reasoning": "The rule applies to manufacturers of specified products, and this insured is a care provider.",
+       "rule_id": "GL-01",
+       "status": "NOT_APPLICABLE",
+       "title": "Products and completed operations"
+      }
+     ],
+     "hard_outcome": "REFER",
+     "overall_note": "Two judgement rules call for referral: CLASS-03 (senior living class) and LOSS-03 (open $280,000 fall claim in suit with $180,000 reserved). These add to the code-checked referrals on PROP-02 (Loc 1 TIV $34,000,000) and LOSS-02 (69% loss ratio). CLASS-02 is marked FAIL only because the class is non-target; its outcome is PASS. ELIG-04 is UNKNOWN until the broker confirms there has been no non-payment cancellation. Resident falls are the main loss driver: six of the ten itemized claims, totaling $833,000 of the $1,058,000 itemized. Points to resolve: (1) full detail for the three un-itemized claims ($232,000), including whether any are open; (2) whether the $402,000 premium for the period in progress is earned or annual, since the loss ratio is understated if it is annual; (3) details of the separately placed professional / abuse cover; (4) Loc 3 construction, which the email gives as fire-resistive and the schedule as masonry non-combustible; (5) evidence of the fall-prevention program and its results. No instructions directed at the reviewer were seen in the extracted submission data."
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:22:02+00:00",
+   "actor": "agent:risk",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "risk",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "hard_outcome": "REFER",
+     "required_missing": 0,
+     "submission_sha256": "feaed2ae9944c445"
+    },
+    "meta": {
+     "agent": "risk",
+     "cost_usd": 0.11432,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 9281,
+     "latency_ms": 31476,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 3860,
+     "prompt_sha256": "5b35a9f2b980e22e",
+     "prompt_version": "risk.v3",
+     "request_id": "req_011CiZ5rmiobbiVjqyPVjycR",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "concerns": [
+      "Open suit on the June 2026 fall: $100,000 paid, $180,000 reserved, with room to develop",
+      "Fall severity is rising: the first three itemized falls average about $85,000, the last three about $193,000",
+      "The 2025 fall-prevention program has no start date, details or results in the file",
+      "Three claims worth $232,000 are not itemized, so their cause and status are unknown",
+      "The 69% loss ratio may be understated because 2026-27 premium appears to be annual, not earned",
+      "Building values look low: about $170/sq ft at Loc 1, $100 at Loc 2 and $81 at Loc 3",
+      "Business income of $4.2M is about 9% of $46.0M revenue and looks light",
+      "No carrier, limits or terms given for the professional / abuse cover",
+      "Loc 3 construction conflicts: the email says fire-resistive, the schedule says masonry non-combustible",
+      "Prior cancellation for non-payment is not addressed in the extracted submission"
+     ],
+     "confidence": "medium",
+     "guardrail_flags": [],
+     "key_exposures": [
+      "Resident falls: 6 of the 10 itemized claims, $833,000 incurred",
+      "Memory care elopement and supervision: one prior loss, $96,000 (Sept 2023)",
+      "Life safety and evacuation of residents with limited mobility or cognition across 312 beds, including a 3-story building at Loc 1",
+      "Value concentration: Loc 1 is $34.0M, 65% of TIV",
+      "Overlap between GL and the separately placed professional / abuse cover on resident injury claims",
+      "Commercial cooking: 2023 kitchen fire at Loc 2, $26,000, suppressed by the hood system",
+      "Water damage: 2024 HVAC leak at Loc 1, $72,000"
+     ],
+     "loss_analysis": "Frequency: 13 claims in five policy periods, by period 3, 4, 3, 2 and 1, with 2026-27 only about 8.5 months old at the 11/30/2026 valuation. Severity: total incurred is $1,290,000 on $1,858,000 premium (69%). Of the 10 itemized claims, GL accounts for 8 and $960,000, and resident falls for 6 and $833,000. Trend: count is easing but fall severity is climbing, with the last three falls at $158,000, $141,000 and $280,000. Incurred by period is roughly $196,000, $312,000, $288,000, $214,000 and $280,000, so there is no clear improvement in dollars. Open claims: one known, the 6/18/2026 fall with subdural hematoma, in suit at $280,000 incurred ($100,000 paid, $180,000 reserved). Adequacy: the runs cover five years but are not adequate to price from. Three claims totaling $232,000 are missing from the detail, one each in 2023-24, 2024-25 and 2025-26. The $402,000 shown as 2026-27 earned premium equals the full expiring premium; if it is annual, pro rata earned premium at valuation puts the loss ratio nearer 74%. Premium is not split by line, so a GL-only loss ratio cannot be calculated, and it is likely worse than the package figure given the light property losses.",
+     "questions_for_underwriter": [
+      "Is this non-target class worth writing with a 69% loss ratio and rising fall severity?",
+      "Is the 2025 fall-prevention program credible as corrective action when the $280,000 loss came after it, and what results would you need to see?",
+      "Are you comfortable holding $34.0M at Loc 1, or do you want facultative reinsurance or a shared placement?",
+      "Would you offer GL at all, and if so with a per-claim deductible or retention on resident injury?",
+      "How should resident falls be split between our GL and the separate professional policy?",
+      "Would you quote on the submitted values, or require corrected building and business income values first?",
+      "Would you consider property only if GL terms cannot be agreed?"
+     ],
+     "reasons": [
+      {
+       "cites": [
+        "CLASS-03",
+        "mesa_application.pdf"
+       ],
+       "reason": "Assisted living and memory care is written only by referral, and all three locations are in that class.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "PROP-02",
+        "mesa_statement_of_values.xlsx"
+       ],
+       "reason": "Loc 1 Scottsdale at $34.0M TIV exceeds the location value limit, and corrected building or business income values could push it higher.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "LOSS-02",
+        "mesa_loss_runs.pdf"
+       ],
+       "reason": "The five-year loss ratio of 69% fails the loss ratio rule and may be understated because of the 2026-27 premium.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "LOSS-03",
+        "mesa_loss_runs.pdf",
+        "covering_email.txt"
+       ],
+       "reason": "The June 2026 fall breaches both large loss triggers: $280,000 incurred against $250,000, and a $180,000 open reserve against $100,000. The corrective action cited predates the loss and is not described in detail.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "ELIG-01",
+        "CLASS-01",
+        "PROP-01",
+        "ELIG-04"
+       ],
+       "reason": "No rule with a DECLINE outcome failed, and there is no prior Tarnfield record. Prior cancellation for non-payment is still unconfirmed.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "mesa_loss_runs.pdf",
+        "mesa_statement_of_values.xlsx",
+        "covering_email.txt"
+       ],
+       "reason": "Confidence is medium because the referral triggers are clear, but three claims are not itemized and Loc 3 construction is in conflict. Poor detail on those claims or adverse development on the open suit would weaken the case for quoting; documented fall reduction since the program began would strengthen it.",
+       "unverified_cites": []
+      }
+     ],
+     "recommendation": "REFER",
+     "strengths": [
+      "Full sprinklers at all three locations per the statement of values",
+      "Built 2006 to 2014, fire resistive or masonry non-combustible, protection class 2 or 3",
+      "Roofs updated at Loc 2 (2021) and Loc 3 (2020)",
+      "Itemized property losses are light: 2 claims, $98,000 in five years",
+      "Five policy periods with one carrier, Saguaro Mutual",
+      "Claim count by policy period fell from 4 in 2023-24 to 3, 2 and then 1 in the part-year 2026-27",
+      "Kitchen hood system worked as intended in the 2023 fire"
+     ],
+     "suggested_conditions": [
+      "Full detail and status on the three non-itemized claims ($232,000) before any quote is released",
+      "Updated loss runs valued within 60 days of the 3/15/2027 effective date, with premium and losses split by line",
+      "Defense counsel or carrier status report on the June 2026 suit",
+      "Written fall-prevention program with start date, staff training records and monthly fall rates by location",
+      "Evidence of professional / abuse liability in force, with carrier, limits, retention and resident injury wording",
+      "Professional liability and abuse exclusions on the GL, coordinated with the separate cover",
+      "Replacement cost appraisal or signed statement of values, plus a completed business income worksheet",
+      "Current sprinkler, fire alarm and kitchen hood inspection reports for all three locations",
+      "Loss control survey of all three locations covering life safety, evacuation, elopement controls and water damage, with compliance on recommendations",
+      "Copies of current state licenses and latest inspection or survey reports",
+      "Written confirmation of Loc 3 construction and of any prior cancellation, non-renewal or declination"
+     ],
+     "summary": "Mesa Ridge Senior Living LLC runs three assisted living and memory care communities (312 licensed beds) in Scottsdale, Chandler and Glendale, AZ, with $46.0M revenue, 410 full-time employees and 11 years in business. It wants property and GL ($1M/$3M) effective 3/15/2027 on $52.3M TIV, of which $34.0M is at Loc 1 Scottsdale. All three buildings date from 2006 or later, are fully sprinklered and are in protection class 2 or 3. Five-year losses are 13 claims for $1.29M, a 69% loss ratio, driven by resident falls and including an open subdural hematoma suit at $280,000. Recommend REFER on four rules: senior living class, Loc 1 value, loss ratio and large loss. The main issue is whether fall losses are under control, since the fall-prevention program dates from 2025 and the largest loss came in June 2026.",
+     "total_tiv": 52300000.0
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:22:06+00:00",
+   "actor": "agent:broker_request",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "broker_request",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "missing_items": [
+      {
+       "field": "locations[3].construction",
+       "item": "Confirm locations[3].construction - documents disagree (covering_email.txt: Fire-resistive (all three communities); mesa_statement_of_values.xlsx: Masonry non-combustible)",
+       "severity": "clarify"
+      },
+      {
+       "field": "loss_history.claims (count and incurred)",
+       "item": "Confirm loss_history.claims (count and incurred) - documents disagree (mesa_loss_runs.pdf - Policy period summary: 13 claims, $1,290,000 incurred; mesa_loss_runs.pdf - Claim detail: 10 claims listed, summing to $1,058,000 incurred)",
+       "severity": "clarify"
+      }
+     ]
+    },
+    "meta": {
+     "agent": "broker_request",
+     "cost_usd": 0.01244,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 896,
+     "latency_ms": 4009,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 443,
+     "prompt_sha256": "3a6f6c09dc4aeb73",
+     "prompt_version": "broker_request.v2",
+     "request_id": "req_011CiZ5u6JoZ3eWbZMX1BFoo",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "body": "Hi Laura,\n\nThank you for sending over Mesa Ridge Senior Living LLC (Tarnfield submission SUB-24106). In reviewing the documents, we found two places where the information doesn't match. Could you confirm the correct details below?\n\nProperty\n1. Construction type for the fourth location listed in the submission: the covering email says \"Fire-resistive (all three communities)\", but the statement of values shows \"Masonry non-combustible\". Which is correct for this location?\n\nLoss history\n2. Claim count and total incurred: in the loss runs, the policy period summary shows 13 claims and $1,290,000 incurred, but the claim detail lists 10 claims totaling $1,058,000 incurred. Which count and total are correct?\n\nA reply to this email with the answers numbered 1 and 2 is all we need.\n\nThank you,\nTarnfield Underwriting",
+     "internal_note": "The construction conflict is on locations[3], which I read as the fourth location (counting from zero), while the covering email refers to only three communities; please check the statement of values and add the location's name or address before sending. The loss run gap is 3 claims and $232,000 between the summary and the claim detail.",
+     "subject": "Mesa Ridge Senior Living LLC (SUB-24106): two items to confirm",
+     "to": "lchen@pinnaclecommercial.example"
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:22:06+00:00",
+   "actor": "system:pipeline",
+   "actor_role": "system",
+   "event_type": "triage_completed",
+   "payload": {
+    "agent_recommendation": "REFER",
+    "confidence": "medium",
+    "note": "Recommendation only. Awaiting an underwriter's decision.",
+    "status": "ready"
+   }
+  }
+ ]
+}

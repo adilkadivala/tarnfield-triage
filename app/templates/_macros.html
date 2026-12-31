@@ -1,0 +1,15 @@
+{% macro status(s) -%}
+<span class="chip st-{{ s }}">{{ STATUS_LABEL.get(s, s) }}</span>
+{%- endmacro %}
+
+{% macro rec(r, conf=None) -%}
+{% if r %}<span class="rec rec-{{ r|lower }}">{{ r|title }}</span>{% if conf %} <span class="conf conf-{{ conf }}">{{ conf }} confidence</span>{% endif %}{% else %}<span class="muted">—</span>{% endif %}
+{%- endmacro %}
+
+{% macro finding_status(s, outcome=None) -%}
+{% if outcome == 'PASS' %}{# a "target class" rule: failing it means "not preferred", not a breach #}
+<span class="fs fs-{{ 'pass' if s == 'PASS' else 'not_applicable' }}">{{ {'PASS':'Preferred','FAIL':'Not preferred','UNKNOWN':'Unknown','NOT_APPLICABLE':'N/A'}.get(s, s) }}</span>
+{% else %}
+<span class="fs fs-{{ s|lower }}">{{ {'FAIL':'Breached','PASS':'Met','UNKNOWN':'Unknown','NOT_APPLICABLE':'N/A'}.get(s, s) }}</span>
+{% endif %}
+{%- endmacro %}

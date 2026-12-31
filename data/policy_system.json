@@ -1,0 +1,32 @@
+{
+  "_note": "Stand-in for Tarnfield's policy administration system. Fictional data.",
+  "accounts": [
+    {
+      "account_id": "ACC-10422",
+      "name": "Copperline Machine Works, Inc.",
+      "fein": "",
+      "existing_insured": false,
+      "history": [
+        {"date": "2023-02-02", "type": "quote", "outcome": "quoted, not bound", "underwriter": "elena.ortiz", "note": "Lost on price to incumbent; quoted with dust collection subjectivity."}
+      ]
+    },
+    {
+      "account_id": "ACC-11873",
+      "name": "Gulf Breeze Hospitality LLC",
+      "fein": "74-3302918",
+      "existing_insured": false,
+      "history": [
+        {"date": "2025-01-09", "type": "decline", "outcome": "declined", "underwriter": "tom.reyes", "note": "Frame construction 0.2 mi from coast, Tier 1 wind county (PROP-01). Recent large wind loss."}
+      ]
+    },
+    {
+      "account_id": "ACC-09310",
+      "name": "Bluegrass Family Dental Group, PLLC",
+      "fein": "61-1458820",
+      "existing_insured": true,
+      "history": [
+        {"date": "2024-03-01", "type": "policy", "outcome": "in force", "underwriter": "marcus.bell", "note": "Commercial umbrella $5M, policy UMB-2024-3318, renews 3/1/2027."}
+      ]
+    }
+  ]
+}

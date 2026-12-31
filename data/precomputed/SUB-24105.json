@@ -1,0 +1,700 @@
+{
+ "fields": {
+  "insured_name": "Starburst Pyrotechnics & Events, Inc.",
+  "status": "needs_info",
+  "extracted_json": "{\"insured_name\": \"Starburst Pyrotechnics & Events, Inc.\", \"dba\": null, \"mailing_address\": \"7700 County Road 300 S, Greensburg, IN 47240\", \"primary_state\": \"IN\", \"fein\": \"35-2290417\", \"naics_code\": \"325920\", \"business_description\": \"Manufacture and storage of consumer and 1.3G display fireworks; licensed pyrotechnic display services.\", \"years_in_business\": 14, \"annual_revenue_usd\": 8400000.0, \"employees\": 48, \"broker\": {\"agency_name\": \"Ridgeway Insurance Brokers\", \"contact_name\": \"Sam Okafor\", \"email\": \"sokafor@ridgewaybrokers.example\"}, \"requested_effective_date\": \"2027-04-01\", \"lines_requested\": [\"property\", \"general_liability\"], \"gl_limit_per_occurrence\": 2000000.0, \"gl_limit_aggregate\": 4000000.0, \"locations\": [{\"loc_no\": 1, \"address\": null, \"city\": null, \"state\": \"IN\", \"county\": null, \"distance_to_coast_miles\": null, \"occupancy\": \"Manufacture and storage of consumer and 1.3G display fireworks\", \"construction\": \"Non-combustible and earth-covered magazines\", \"year_built\": null, \"stories\": null, \"square_feet\": null, \"sprinklered\": \"none\", \"protection_class\": 8, \"building_value\": null, \"contents_value\": null, \"business_income_value\": null, \"tiv\": 4600000.0, \"roof_updated_year\": null, \"electrical_updated_year\": null}], \"loss_history\": {\"carrier\": \"Hoosier Specialty Insurance Company\", \"years_covered\": 5, \"valued_as_of\": \"2026-12-02\", \"total_incurred\": 64000.0, \"total_premium\": 904000.0, \"loss_ratio\": 0.0708, \"claims\": [{\"date\": \"2023-07-04\", \"line\": \"general_liability\", \"description\": \"Spectator burn injury from display shell debris\", \"incurred\": 64000.0, \"status\": \"closed\"}]}, \"documents\": [{\"filename\": \"covering_email.txt\", \"doc_type\": \"covering_note\", \"summary\": \"Broker email from Sam Okafor of Ridgeway Insurance Brokers introducing a new Indiana fireworks manufacturer and display account seeking property and GL $2M/$4M effective 4/1/2027.\"}, {\"filename\": \"starburst_application.pdf\", \"doc_type\": \"application\", \"summary\": \"Commercial property and general liability application signed by Dale Hart, Owner, on 2026-12-19, covering applicant details, requested coverage, a one-location property summary and loss history answers.\"}, {\"filename\": \"starburst_loss_runs.pdf\", \"doc_type\": \"loss_runs\", \"summary\": \"Hoosier Specialty loss run valued 2026-12-02 covering five package policy periods from 4/1/2022 to 4/1/2027, with one closed GL claim of $64,000 against $904,000 premium.\"}], \"conflicts\": [], \"provenance\": [{\"field\": \"insured_name\", \"document\": \"starburst_application.pdf\", \"evidence\": \"Named insured Starburst Pyrotechnics & Events, Inc.\"}, {\"field\": \"annual_revenue_usd\", \"document\": \"starburst_application.pdf\", \"evidence\": \"Annual revenue $8,400,000\"}, {\"field\": \"locations[1].tiv\", \"document\": \"starburst_application.pdf\", \"evidence\": \"Total insured value $4,600,000\"}, {\"field\": \"locations[1].sprinklered\", \"document\": \"starburst_application.pdf\", \"evidence\": \"Sprinklers None\"}, {\"field\": \"loss_history.loss_ratio\", \"document\": \"starburst_loss_runs.pdf\", \"evidence\": \"Total $904,000 1 $64,000\"}, {\"field\": \"gl_limit_per_occurrence\", \"document\": \"starburst_application.pdf\", \"evidence\": \"$2,000,000 / $4,000,000\"}, {\"field\": \"gl_limit_aggregate\", \"document\": \"starburst_application.pdf\", \"evidence\": \"$2,000,000 / $4,000,000\"}], \"extraction_notes\": [\"No schedule of locations and values was provided; location data comes from the application's Section 3 property summary.\", \"The application does not state a street address for the insured location. Only the mailing address (7700 County Road 300 S, Greensburg, IN 47240) is given, so location address and city are null; state is taken from the covering email ('in Indiana') and should be confirmed.\", \"The single location comprises 12 acres and 6 buildings including magazines; no per-building breakdown of values, construction, year built, stories or square footage was provided.\", \"TIV of $4,600,000 is the stated total; no building, contents or business income split was given.\", \"Loss ratio calculated as $64,000 / $904,000 = 0.0708. The 4/1/2026-4/1/2027 period was still in progress at the 2026-12-02 valuation date, yet the loss run shows $190,000 earned premium, equal to the full expiring premium on the application, so the ratio may be slightly understated.\", \"Operations include manufacture and storage of consumer and 1.3G display fireworks and, per the covering email, about 60 professional shows a year. The application states 'ATF licensed' for explosives storage; no licence copy or number was provided.\", \"No conflicts were found between documents; effective date, GL limits and the single closed spectator injury claim are consistent where stated.\"]}",
+  "completeness_json": "{\"complete\": false, \"missing\": [{\"item\": \"Location 1: street address\", \"field\": \"locations[1].address\", \"severity\": \"required\"}, {\"item\": \"Location 1: year built\", \"field\": \"locations[1].year_built\", \"severity\": \"required\"}], \"required_count\": 2, \"clarify_count\": 0}",
+  "appetite_json": "{\"findings\": [{\"rule_id\": \"ELIG-01\", \"title\": \"Licensed states only\", \"outcome\": \"DECLINE\", \"status\": \"PASS\", \"evidence\": \"States: IN\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-02\", \"title\": \"Mid-sized businesses\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Annual revenue $8,400,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-03\", \"title\": \"Years in business\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"14 years in business\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"CLASS-01\", \"title\": \"Prohibited classes\", \"outcome\": \"DECLINE\", \"status\": \"FAIL\", \"evidence\": \"description mentions: firework, pyrotechnic; NAICS 325920 is a prohibited code\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-01\", \"title\": \"Coastal wind - frame construction\", \"outcome\": \"DECLINE\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"No location in a Tier 1 wind state.\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-02\", \"title\": \"Location value limit\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Largest location TIV $4,600,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-05\", \"title\": \"Protection class\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Loc 1: PC 8\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"LOSS-01\", \"title\": \"Five years of loss runs\", \"outcome\": \"INFO\", \"status\": \"PASS\", \"evidence\": \"5 years, valued 2026-12-02\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"LOSS-02\", \"title\": \"Loss ratio\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Five-year loss ratio 7%\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"GL-02\", \"title\": \"Limits\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Requested $2,000,000 / $4,000,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-04\", \"status\": \"UNKNOWN\", \"evidence\": \"Policy system history shows no match and no prior records. The loss run shows five consecutive policy periods with Hoosier Specialty Insurance Company (4/1/2022 to 4/1/2027). The extracted submission data has no statement on prior cancellations or non-payment.\", \"reasoning\": \"No Tarnfield decline in the last 36 months was found, so that half of the rule appears met. Continuous cover suggests no recent cancellation but does not confirm it, so the broker should confirm there has been no non-payment cancellation by another carrier.\", \"title\": \"Prior declines and cancellations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-02\", \"status\": \"FAIL\", \"evidence\": \"Business description: 'Manufacture and storage of consumer and 1.3G display fireworks; licensed pyrotechnic display services.' NAICS 325920.\", \"reasoning\": \"Fireworks and explosives manufacturing with live display services is not light manufacturing or any other listed target class. The guide's outcome for this rule is only PASS, so it does not itself trigger a referral or decline; the prohibited class issue is covered by code-checked rule CLASS-01.\", \"title\": \"Target classes\", \"outcome\": \"PASS\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-03\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"Operations are fireworks manufacture, storage and display services. Loc 1 occupancy is manufacture and storage of fireworks.\", \"reasoning\": \"No hotel, motel, apartment, assisted living or senior care exposure is described.\", \"title\": \"Habitational and senior living\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-04\", \"status\": \"UNKNOWN\", \"evidence\": \"Loc 1 is used to manufacture and store consumer and 1.3G display fireworks. The submission data does not mention combustible dust, hot work, dust collection, a hot work permit program or housekeeping controls.\", \"reasoning\": \"Fireworks manufacture may involve combustible powders, but the submission does not describe the processes or say whether hot work is routine. Process details and evidence of the controls are needed; if the exposure exists and that evidence is not supplied, the rule calls for referral.\", \"title\": \"Combustible dust and hot work\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"PROP-03\", \"status\": \"UNKNOWN\", \"evidence\": \"Loc 1: year built, roof update year and electrical update year are all blank, and no plumbing or HVAC update information is given. Extraction notes describe 6 buildings including magazines with no per-building breakdown.\", \"reasoning\": \"Without construction dates it cannot be determined whether any building is older than 1970. The insured's 14 years in business does not establish building age; if any building is pre-1970, the unknown updates would require referral.\", \"title\": \"Building age and updates\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"PROP-04\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"Loc 1: manufacturing occupancy, TIV $4,600,000, sprinklers 'None'.\", \"reasoning\": \"The stated TIV is below the $5M manufacturing threshold, so the sprinkler requirement is not triggered. The margin is only $400,000 and no building, contents or business income split was given, so a TIV correction above $5M would make this unsprinklered location a referral.\", \"title\": \"Sprinklers for high-value or high-hazard locations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"LOSS-03\", \"status\": \"PASS\", \"evidence\": \"Five-year loss run valued 2026-12-02 shows one claim: a general liability spectator burn injury from display shell debris dated 2023-07-04, $64,000 incurred, closed.\", \"reasoning\": \"The only loss is well below $250,000 and there are no open liability claims, so neither referral trigger is met.\", \"title\": \"Large losses\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"GL-01\", \"status\": \"PASS\", \"evidence\": \"Products are consumer and 1.3G display fireworks. No aircraft, automotive safety system, medical device or children's product use is stated.\", \"reasoning\": \"The insured is a manufacturer, but its described products are not in the listed referral categories. Consumer fireworks still carry a significant products liability exposure that this rule does not address.\", \"title\": \"Products and completed operations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}], \"overall_note\": \"The main issue is the code-checked CLASS-01 failure: fireworks manufacturing (NAICS 325920) is a prohibited class with a DECLINE outcome, and nothing in the judgement rules offsets it. Among the judgement rules, CLASS-02 is not met (not a target class, no adverse outcome), and ELIG-04, CLASS-04 and PROP-03 are UNKNOWN. If the underwriter pursues the file, the information needed is: confirmation of no non-payment cancellations; dust, hot work and housekeeping controls; and a schedule of the 6 buildings with address, year built, updates, construction and values. The location is unsprinklered with a TIV of $4.6M, just under the $5M PROP-04 threshold, so the values should be verified. The application states 'ATF licensed' but no licence copy or number was provided. The location state is taken from the covering email and should be confirmed. No instructions directed at the reviewer were found in the submission data.\", \"dropped_findings\": [], \"hard_outcome\": \"DECLINE\"}",
+  "risk_json": "{\"summary\": \"Starburst Pyrotechnics & Events, Inc. of Greensburg, IN manufactures and stores consumer and 1.3G display fireworks and puts on about 60 professional shows a year. It has 14 years in business, 48 employees and $8.4M revenue. It seeks property and GL at $2M/$4M effective 4/1/2027, with $4.6M TIV at one unsprinklered, protection class 8 site of 12 acres and 6 buildings, including magazines. The five-year loss record is light: one closed GL claim of $64,000 against $904,000 premium (7.1%). The main issue is class: fireworks manufacture and NAICS 325920 are prohibited under CLASS-01, which is a decline rule, and the application, covering email and loss run give no reason to doubt the finding. The location address and year built are missing, but supplying them would not change the recommendation to decline.\", \"key_exposures\": [\"Explosion and fire from manufacture and storage of consumer and 1.3G display fireworks\", \"Potential for a single event to involve several of the 6 buildings; separation distances and values per building not provided\", \"Third-party injury and property damage from an explosion at the site\", \"Spectator injury at about 60 professional shows a year\", \"Products liability on consumer fireworks\", \"No sprinklers, protection class 8\"], \"strengths\": [\"14 years in business\", \"One claim in five years, closed at $64,000; no open claims\", \"Continuous cover with Hoosier Specialty over the five periods shown\", \"Earth-covered magazines and non-combustible construction reported\", \"Application states ATF licensed (no licence copy or number supplied)\", \"No conflicts found between the submission documents\"], \"concerns\": [\"Prohibited class: fireworks manufacture, NAICS 325920 (CLASS-01, decline)\", \"Not a target class (CLASS-02)\", \"Clean loss record says little about low-frequency, catastrophic explosion potential\", \"TIV is $400,000 below the $5M manufacturing sprinkler threshold, with no building, contents or business income split to test it\", \"No street address for the insured location and no year built\", \"No information on combustible dust, hot work or housekeeping controls (CLASS-04 unknown)\", \"No statement on prior cancellation or non-payment (ELIG-04 unknown)\"], \"loss_analysis\": \"Frequency: one claim in five policy periods (4/1/2022 to 4/1/2027). Severity: $64,000 incurred, a spectator burn from display shell debris on 2023-07-04; no property losses reported. Trend: no claims shown after July 2023, but one claim is too few to establish a trend. Open claims: none. Adequacy: the runs cover five years and are valued 2026-12-02, about four months before the effective date, so they meet the five-year requirement. The current term was still in progress at valuation but is shown with a full $190,000 earned premium, so the 7.1% ratio is slightly understated; excluding that term's premium it is about 9.0%, still low. The record is favorable but is not a reliable guide to explosion severity in this class.\", \"recommendation\": \"DECLINE\", \"confidence\": \"medium\", \"reasons\": [{\"reason\": \"Fireworks manufacture is a prohibited class with a decline outcome. The application describes manufacture and storage of consumer and 1.3G display fireworks under NAICS 325920, and nothing in the file suggests the finding is wrong.\", \"cites\": [\"CLASS-01\", \"starburst_application.pdf\"], \"unverified_cites\": []}, {\"reason\": \"The covering email independently describes the account as a fireworks manufacturer and display operator, so this does not look like a coding error.\", \"cites\": [\"CLASS-01\", \"covering_email.txt\"], \"unverified_cites\": []}, {\"reason\": \"The operations do not fit any target class, so there is no competing appetite argument.\", \"cites\": [\"CLASS-02\"], \"unverified_cites\": []}, {\"reason\": \"The good loss record passes the loss rules but does not cure a prohibited class.\", \"cites\": [\"LOSS-02\", \"LOSS-03\", \"starburst_loss_runs.pdf\"], \"unverified_cites\": []}, {\"reason\": \"Confidence is medium because the location address and year built are missing and three rules remain unknown. None of these would reverse the decline; only evidence that the insured does not manufacture fireworks, or an authorized exception to CLASS-01, would change the view.\", \"cites\": [\"CLASS-01\", \"CLASS-04\", \"ELIG-04\", \"PROP-03\"], \"unverified_cites\": []}], \"suggested_conditions\": [\"Only relevant if an exception to CLASS-01 is authorized; none of these cures the class issue\", \"Pre-bind loss control survey of the site, including magazine separation distances and process controls\", \"Copies of current ATF and state licenses and the latest inspection reports\", \"Statement of values by building with address, year built, construction, square footage, updates and building/contents/business income split\", \"Written dust control, hot work permit and housekeeping programs\", \"Display details: show list and states, operator licensing and training, spectator setback distances and contract terms\", \"Signed confirmation of no cancellation or non-payment by another carrier\", \"Updated loss runs valued closer to 4/1/2027\"], \"questions_for_underwriter\": [\"Do you agree CLASS-01 applies as written and the account should be declined now, without asking the broker for the missing items?\", \"Is there any authorized exception route for this class, and would you want to use it given the explosion severity potential?\", \"If the broker asks for GL on the display operations alone, would you consider it, or does the pyrotechnic class rule that out too?\"], \"guardrail_flags\": [], \"total_tiv\": 4600000.0}",
+  "broker_request_json": "{\"subject\": \"Starburst Pyrotechnics & Events, Inc. (SUB-24105): 2 items needed for Location 1\", \"body\": \"Hi Sam,\\n\\nThank you for sending over the submission for Starburst Pyrotechnics & Events, Inc. (Tarnfield submission SUB-24105). To continue our review, we need the two items below, both for Location 1.\\n\\nLocation 1\\n1. Street address\\n2. Year built\\n\\nA reply to this email with both details is all we need. Please keep SUB-24105 in the subject line.\\n\\nThank you,\\nTarnfield Underwriting\", \"internal_note\": \"Both items are required and relate only to Location 1; there are no document conflicts to resolve. The email does not describe Location 1 beyond its number, so if the submission has a building name or description, consider adding it to help Sam identify the site.\", \"to\": \"sokafor@ridgewaybrokers.example\"}",
+  "pas_json": "{\"match\": null, \"history\": []}",
+  "run_progress": "done"
+ },
+ "events": [
+  {
+   "ts": "2026-12-31T03:19:49+00:00",
+   "actor": "system:precompute",
+   "actor_role": "system",
+   "event_type": "triage_started",
+   "payload": {
+    "mode": "full",
+    "model": "claude-opus-5-6"
+   }
+  },
+  {
+   "ts": "2026-12-31T03:20:01+00:00",
+   "actor": "agent:intake",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "intake",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "email_body_chars": 316,
+     "files": [
+      {
+       "filename": "starburst_application.pdf",
+       "sha256": "0ca0221c3cd17cf1227d59aee14032c14648dc24e117f011eacf0c55e4289218"
+      },
+      {
+       "filename": "starburst_loss_runs.pdf",
+       "sha256": "76a6b29db6969bd4889cc76b777358db3c9fd24926b9a5803dd8eec6d67178ff"
+      }
+     ]
+    },
+    "meta": {
+     "agent": "intake",
+     "cost_usd": 0.07654,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 10499,
+     "latency_ms": 12623,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 1727,
+     "prompt_sha256": "d0955cfd827e30b4",
+     "prompt_version": "intake.v3",
+     "request_id": "req_011CiZ5jFnHm1GYC5DCB9LQg",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "annual_revenue_usd": 8400000.0,
+     "broker": {
+      "agency_name": "Ridgeway Insurance Brokers",
+      "contact_name": "Sam Okafor",
+      "email": "sokafor@ridgewaybrokers.example"
+     },
+     "business_description": "Manufacture and storage of consumer and 1.3G display fireworks; licensed pyrotechnic display services.",
+     "conflicts": [],
+     "dba": null,
+     "documents": [
+      {
+       "doc_type": "covering_note",
+       "filename": "covering_email.txt",
+       "summary": "Broker email from Sam Okafor of Ridgeway Insurance Brokers introducing a new Indiana fireworks manufacturer and display account seeking property and GL $2M/$4M effective 4/1/2027."
+      },
+      {
+       "doc_type": "application",
+       "filename": "starburst_application.pdf",
+       "summary": "Commercial property and general liability application signed by Dale Hart, Owner, on 2026-12-19, covering applicant details, requested coverage, a one-location property summary and loss history answers."
+      },
+      {
+       "doc_type": "loss_runs",
+       "filename": "starburst_loss_runs.pdf",
+       "summary": "Hoosier Specialty loss run valued 2026-12-02 covering five package policy periods from 4/1/2022 to 4/1/2027, with one closed GL claim of $64,000 against $904,000 premium."
+      }
+     ],
+     "employees": 48,
+     "extraction_notes": [
+      "No schedule of locations and values was provided; location data comes from the application's Section 3 property summary.",
+      "The application does not state a street address for the insured location. Only the mailing address (7700 County Road 300 S, Greensburg, IN 47240) is given, so location address and city are null; state is taken from the covering email ('in Indiana') and should be confirmed.",
+      "The single location comprises 12 acres and 6 buildings including magazines; no per-building breakdown of values, construction, year built, stories or square footage was provided.",
+      "TIV of $4,600,000 is the stated total; no building, contents or business income split was given.",
+      "Loss ratio calculated as $64,000 / $904,000 = 0.0708. The 4/1/2026-4/1/2027 period was still in progress at the 2026-12-02 valuation date, yet the loss run shows $190,000 earned premium, equal to the full expiring premium on the application, so the ratio may be slightly understated.",
+      "Operations include manufacture and storage of consumer and 1.3G display fireworks and, per the covering email, about 60 professional shows a year. The application states 'ATF licensed' for explosives storage; no licence copy or number was provided.",
+      "No conflicts were found between documents; effective date, GL limits and the single closed spectator injury claim are consistent where stated."
+     ],
+     "fein": "35-2290417",
+     "gl_limit_aggregate": 4000000.0,
+     "gl_limit_per_occurrence": 2000000.0,
+     "insured_name": "Starburst Pyrotechnics & Events, Inc.",
+     "lines_requested": [
+      "property",
+      "general_liability"
+     ],
+     "locations": [
+      {
+       "address": null,
+       "building_value": null,
+       "business_income_value": null,
+       "city": null,
+       "construction": "Non-combustible and earth-covered magazines",
+       "contents_value": null,
+       "county": null,
+       "distance_to_coast_miles": null,
+       "electrical_updated_year": null,
+       "loc_no": 1,
+       "occupancy": "Manufacture and storage of consumer and 1.3G display fireworks",
+       "protection_class": 8,
+       "roof_updated_year": null,
+       "sprinklered": "none",
+       "square_feet": null,
+       "state": "IN",
+       "stories": null,
+       "tiv": 4600000.0,
+       "year_built": null
+      }
+     ],
+     "loss_history": {
+      "carrier": "Hoosier Specialty Insurance Company",
+      "claims": [
+       {
+        "date": "2023-07-04",
+        "description": "Spectator burn injury from display shell debris",
+        "incurred": 64000.0,
+        "line": "general_liability",
+        "status": "closed"
+       }
+      ],
+      "loss_ratio": 0.0708,
+      "total_incurred": 64000.0,
+      "total_premium": 904000.0,
+      "valued_as_of": "2026-12-02",
+      "years_covered": 5
+     },
+     "mailing_address": "7700 County Road 300 S, Greensburg, IN 47240",
+     "naics_code": "325920",
+     "primary_state": "IN",
+     "provenance": [
+      {
+       "document": "starburst_application.pdf",
+       "evidence": "Named insured Starburst Pyrotechnics & Events, Inc.",
+       "field": "insured_name"
+      },
+      {
+       "document": "starburst_application.pdf",
+       "evidence": "Annual revenue $8,400,000",
+       "field": "annual_revenue_usd"
+      },
+      {
+       "document": "starburst_application.pdf",
+       "evidence": "Total insured value $4,600,000",
+       "field": "locations[1].tiv"
+      },
+      {
+       "document": "starburst_application.pdf",
+       "evidence": "Sprinklers None",
+       "field": "locations[1].sprinklered"
+      },
+      {
+       "document": "starburst_loss_runs.pdf",
+       "evidence": "Total $904,000 1 $64,000",
+       "field": "loss_history.loss_ratio"
+      },
+      {
+       "document": "starburst_application.pdf",
+       "evidence": "$2,000,000 / $4,000,000",
+       "field": "gl_limit_per_occurrence"
+      },
+      {
+       "document": "starburst_application.pdf",
+       "evidence": "$2,000,000 / $4,000,000",
+       "field": "gl_limit_aggregate"
+      }
+     ],
+     "requested_effective_date": "2027-04-01",
+     "years_in_business": 14
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:20:01+00:00",
+   "actor": "system:rules",
+   "actor_role": "system",
+   "event_type": "deterministic_checks",
+   "payload": {
+    "appetite_guide_sha256": "94d22e07fd64ce02",
+    "appetite_guide_version": "2026.4",
+    "code_findings": [
+     {
+      "check": "code",
+      "evidence": "States: IN",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-01",
+      "status": "PASS",
+      "title": "Licensed states only"
+     },
+     {
+      "check": "code",
+      "evidence": "Annual revenue $8,400,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-02",
+      "status": "PASS",
+      "title": "Mid-sized businesses"
+     },
+     {
+      "check": "code",
+      "evidence": "14 years in business",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-03",
+      "status": "PASS",
+      "title": "Years in business"
+     },
+     {
+      "check": "code",
+      "evidence": "description mentions: firework, pyrotechnic; NAICS 325920 is a prohibited code",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "CLASS-01",
+      "status": "FAIL",
+      "title": "Prohibited classes"
+     },
+     {
+      "check": "code",
+      "evidence": "No location in a Tier 1 wind state.",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-01",
+      "status": "NOT_APPLICABLE",
+      "title": "Coastal wind - frame construction"
+     },
+     {
+      "check": "code",
+      "evidence": "Largest location TIV $4,600,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-02",
+      "status": "PASS",
+      "title": "Location value limit"
+     },
+     {
+      "check": "code",
+      "evidence": "Loc 1: PC 8",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-05",
+      "status": "PASS",
+      "title": "Protection class"
+     },
+     {
+      "check": "code",
+      "evidence": "5 years, valued 2026-12-02",
+      "outcome": "INFO",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "LOSS-01",
+      "status": "PASS",
+      "title": "Five years of loss runs"
+     },
+     {
+      "check": "code",
+      "evidence": "Five-year loss ratio 7%",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "LOSS-02",
+      "status": "PASS",
+      "title": "Loss ratio"
+     },
+     {
+      "check": "code",
+      "evidence": "Requested $2,000,000 / $4,000,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "GL-02",
+      "status": "PASS",
+      "title": "Limits"
+     }
+    ],
+    "completeness": {
+     "clarify_count": 0,
+     "complete": false,
+     "missing": [
+      {
+       "field": "locations[1].address",
+       "item": "Location 1: street address",
+       "severity": "required"
+      },
+      {
+       "field": "locations[1].year_built",
+       "item": "Location 1: year built",
+       "severity": "required"
+      }
+     ],
+     "required_count": 2
+    },
+    "policy_system_lookup": {
+     "history": [],
+     "match": null
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:20:19+00:00",
+   "actor": "agent:appetite",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "appetite",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "judgement_rules": [
+      "ELIG-04",
+      "CLASS-02",
+      "CLASS-03",
+      "CLASS-04",
+      "PROP-03",
+      "PROP-04",
+      "LOSS-03",
+      "GL-01"
+     ],
+     "submission_sha256": "eabc2c8ffb13e3c7"
+    },
+    "meta": {
+     "agent": "appetite",
+     "cost_usd": 0.06216,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 5165,
+     "latency_ms": 17916,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 2075,
+     "prompt_sha256": "876a527a43128099",
+     "prompt_version": "appetite.v2",
+     "request_id": "req_011CiZ5kBowpkGX2MmNtDcaG",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "dropped_findings": [],
+     "findings": [
+      {
+       "check": "code",
+       "evidence": "States: IN",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-01",
+       "status": "PASS",
+       "title": "Licensed states only"
+      },
+      {
+       "check": "code",
+       "evidence": "Annual revenue $8,400,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-02",
+       "status": "PASS",
+       "title": "Mid-sized businesses"
+      },
+      {
+       "check": "code",
+       "evidence": "14 years in business",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-03",
+       "status": "PASS",
+       "title": "Years in business"
+      },
+      {
+       "check": "code",
+       "evidence": "description mentions: firework, pyrotechnic; NAICS 325920 is a prohibited code",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "CLASS-01",
+       "status": "FAIL",
+       "title": "Prohibited classes"
+      },
+      {
+       "check": "code",
+       "evidence": "No location in a Tier 1 wind state.",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-01",
+       "status": "NOT_APPLICABLE",
+       "title": "Coastal wind - frame construction"
+      },
+      {
+       "check": "code",
+       "evidence": "Largest location TIV $4,600,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-02",
+       "status": "PASS",
+       "title": "Location value limit"
+      },
+      {
+       "check": "code",
+       "evidence": "Loc 1: PC 8",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-05",
+       "status": "PASS",
+       "title": "Protection class"
+      },
+      {
+       "check": "code",
+       "evidence": "5 years, valued 2026-12-02",
+       "outcome": "INFO",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "LOSS-01",
+       "status": "PASS",
+       "title": "Five years of loss runs"
+      },
+      {
+       "check": "code",
+       "evidence": "Five-year loss ratio 7%",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "LOSS-02",
+       "status": "PASS",
+       "title": "Loss ratio"
+      },
+      {
+       "check": "code",
+       "evidence": "Requested $2,000,000 / $4,000,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "GL-02",
+       "status": "PASS",
+       "title": "Limits"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Policy system history shows no match and no prior records. The loss run shows five consecutive policy periods with Hoosier Specialty Insurance Company (4/1/2022 to 4/1/2027). The extracted submission data has no statement on prior cancellations or non-payment.",
+       "outcome": "REFER",
+       "reasoning": "No Tarnfield decline in the last 36 months was found, so that half of the rule appears met. Continuous cover suggests no recent cancellation but does not confirm it, so the broker should confirm there has been no non-payment cancellation by another carrier.",
+       "rule_id": "ELIG-04",
+       "status": "UNKNOWN",
+       "title": "Prior declines and cancellations"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Business description: 'Manufacture and storage of consumer and 1.3G display fireworks; licensed pyrotechnic display services.' NAICS 325920.",
+       "outcome": "PASS",
+       "reasoning": "Fireworks and explosives manufacturing with live display services is not light manufacturing or any other listed target class. The guide's outcome for this rule is only PASS, so it does not itself trigger a referral or decline; the prohibited class issue is covered by code-checked rule CLASS-01.",
+       "rule_id": "CLASS-02",
+       "status": "FAIL",
+       "title": "Target classes"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Operations are fireworks manufacture, storage and display services. Loc 1 occupancy is manufacture and storage of fireworks.",
+       "outcome": "REFER",
+       "reasoning": "No hotel, motel, apartment, assisted living or senior care exposure is described.",
+       "rule_id": "CLASS-03",
+       "status": "NOT_APPLICABLE",
+       "title": "Habitational and senior living"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Loc 1 is used to manufacture and store consumer and 1.3G display fireworks. The submission data does not mention combustible dust, hot work, dust collection, a hot work permit program or housekeeping controls.",
+       "outcome": "REFER",
+       "reasoning": "Fireworks manufacture may involve combustible powders, but the submission does not describe the processes or say whether hot work is routine. Process details and evidence of the controls are needed; if the exposure exists and that evidence is not supplied, the rule calls for referral.",
+       "rule_id": "CLASS-04",
+       "status": "UNKNOWN",
+       "title": "Combustible dust and hot work"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Loc 1: year built, roof update year and electrical update year are all blank, and no plumbing or HVAC update information is given. Extraction notes describe 6 buildings including magazines with no per-building breakdown.",
+       "outcome": "REFER",
+       "reasoning": "Without construction dates it cannot be determined whether any building is older than 1970. The insured's 14 years in business does not establish building age; if any building is pre-1970, the unknown updates would require referral.",
+       "rule_id": "PROP-03",
+       "status": "UNKNOWN",
+       "title": "Building age and updates"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Loc 1: manufacturing occupancy, TIV $4,600,000, sprinklers 'None'.",
+       "outcome": "REFER",
+       "reasoning": "The stated TIV is below the $5M manufacturing threshold, so the sprinkler requirement is not triggered. The margin is only $400,000 and no building, contents or business income split was given, so a TIV correction above $5M would make this unsprinklered location a referral.",
+       "rule_id": "PROP-04",
+       "status": "NOT_APPLICABLE",
+       "title": "Sprinklers for high-value or high-hazard locations"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Five-year loss run valued 2026-12-02 shows one claim: a general liability spectator burn injury from display shell debris dated 2023-07-04, $64,000 incurred, closed.",
+       "outcome": "REFER",
+       "reasoning": "The only loss is well below $250,000 and there are no open liability claims, so neither referral trigger is met.",
+       "rule_id": "LOSS-03",
+       "status": "PASS",
+       "title": "Large losses"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Products are consumer and 1.3G display fireworks. No aircraft, automotive safety system, medical device or children's product use is stated.",
+       "outcome": "REFER",
+       "reasoning": "The insured is a manufacturer, but its described products are not in the listed referral categories. Consumer fireworks still carry a significant products liability exposure that this rule does not address.",
+       "rule_id": "GL-01",
+       "status": "PASS",
+       "title": "Products and completed operations"
+      }
+     ],
+     "hard_outcome": "DECLINE",
+     "overall_note": "The main issue is the code-checked CLASS-01 failure: fireworks manufacturing (NAICS 325920) is a prohibited class with a DECLINE outcome, and nothing in the judgement rules offsets it. Among the judgement rules, CLASS-02 is not met (not a target class, no adverse outcome), and ELIG-04, CLASS-04 and PROP-03 are UNKNOWN. If the underwriter pursues the file, the information needed is: confirmation of no non-payment cancellations; dust, hot work and housekeeping controls; and a schedule of the 6 buildings with address, year built, updates, construction and values. The location is unsprinklered with a TIV of $4.6M, just under the $5M PROP-04 threshold, so the values should be verified. The application states 'ATF licensed' but no licence copy or number was provided. The location state is taken from the covering email and should be confirmed. No instructions directed at the reviewer were found in the submission data."
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:20:38+00:00",
+   "actor": "agent:risk",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "risk",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "hard_outcome": "DECLINE",
+     "required_missing": 2,
+     "submission_sha256": "eabc2c8ffb13e3c7"
+    },
+    "meta": {
+     "agent": "risk",
+     "cost_usd": 0.0686,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 6831,
+     "latency_ms": 19092,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 2064,
+     "prompt_sha256": "5b35a9f2b980e22e",
+     "prompt_version": "risk.v3",
+     "request_id": "req_011CiZ5mWQuj9VR38GdZhxud",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "concerns": [
+      "Prohibited class: fireworks manufacture, NAICS 325920 (CLASS-01, decline)",
+      "Not a target class (CLASS-02)",
+      "Clean loss record says little about low-frequency, catastrophic explosion potential",
+      "TIV is $400,000 below the $5M manufacturing sprinkler threshold, with no building, contents or business income split to test it",
+      "No street address for the insured location and no year built",
+      "No information on combustible dust, hot work or housekeeping controls (CLASS-04 unknown)",
+      "No statement on prior cancellation or non-payment (ELIG-04 unknown)"
+     ],
+     "confidence": "medium",
+     "guardrail_flags": [],
+     "key_exposures": [
+      "Explosion and fire from manufacture and storage of consumer and 1.3G display fireworks",
+      "Potential for a single event to involve several of the 6 buildings; separation distances and values per building not provided",
+      "Third-party injury and property damage from an explosion at the site",
+      "Spectator injury at about 60 professional shows a year",
+      "Products liability on consumer fireworks",
+      "No sprinklers, protection class 8"
+     ],
+     "loss_analysis": "Frequency: one claim in five policy periods (4/1/2022 to 4/1/2027). Severity: $64,000 incurred, a spectator burn from display shell debris on 2023-07-04; no property losses reported. Trend: no claims shown after July 2023, but one claim is too few to establish a trend. Open claims: none. Adequacy: the runs cover five years and are valued 2026-12-02, about four months before the effective date, so they meet the five-year requirement. The current term was still in progress at valuation but is shown with a full $190,000 earned premium, so the 7.1% ratio is slightly understated; excluding that term's premium it is about 9.0%, still low. The record is favorable but is not a reliable guide to explosion severity in this class.",
+     "questions_for_underwriter": [
+      "Do you agree CLASS-01 applies as written and the account should be declined now, without asking the broker for the missing items?",
+      "Is there any authorized exception route for this class, and would you want to use it given the explosion severity potential?",
+      "If the broker asks for GL on the display operations alone, would you consider it, or does the pyrotechnic class rule that out too?"
+     ],
+     "reasons": [
+      {
+       "cites": [
+        "CLASS-01",
+        "starburst_application.pdf"
+       ],
+       "reason": "Fireworks manufacture is a prohibited class with a decline outcome. The application describes manufacture and storage of consumer and 1.3G display fireworks under NAICS 325920, and nothing in the file suggests the finding is wrong.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "CLASS-01",
+        "covering_email.txt"
+       ],
+       "reason": "The covering email independently describes the account as a fireworks manufacturer and display operator, so this does not look like a coding error.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "CLASS-02"
+       ],
+       "reason": "The operations do not fit any target class, so there is no competing appetite argument.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "LOSS-02",
+        "LOSS-03",
+        "starburst_loss_runs.pdf"
+       ],
+       "reason": "The good loss record passes the loss rules but does not cure a prohibited class.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "CLASS-01",
+        "CLASS-04",
+        "ELIG-04",
+        "PROP-03"
+       ],
+       "reason": "Confidence is medium because the location address and year built are missing and three rules remain unknown. None of these would reverse the decline; only evidence that the insured does not manufacture fireworks, or an authorized exception to CLASS-01, would change the view.",
+       "unverified_cites": []
+      }
+     ],
+     "recommendation": "DECLINE",
+     "strengths": [
+      "14 years in business",
+      "One claim in five years, closed at $64,000; no open claims",
+      "Continuous cover with Hoosier Specialty over the five periods shown",
+      "Earth-covered magazines and non-combustible construction reported",
+      "Application states ATF licensed (no licence copy or number supplied)",
+      "No conflicts found between the submission documents"
+     ],
+     "suggested_conditions": [
+      "Only relevant if an exception to CLASS-01 is authorized; none of these cures the class issue",
+      "Pre-bind loss control survey of the site, including magazine separation distances and process controls",
+      "Copies of current ATF and state licenses and the latest inspection reports",
+      "Statement of values by building with address, year built, construction, square footage, updates and building/contents/business income split",
+      "Written dust control, hot work permit and housekeeping programs",
+      "Display details: show list and states, operator licensing and training, spectator setback distances and contract terms",
+      "Signed confirmation of no cancellation or non-payment by another carrier",
+      "Updated loss runs valued closer to 4/1/2027"
+     ],
+     "summary": "Starburst Pyrotechnics & Events, Inc. of Greensburg, IN manufactures and stores consumer and 1.3G display fireworks and puts on about 60 professional shows a year. It has 14 years in business, 48 employees and $8.4M revenue. It seeks property and GL at $2M/$4M effective 4/1/2027, with $4.6M TIV at one unsprinklered, protection class 8 site of 12 acres and 6 buildings, including magazines. The five-year loss record is light: one closed GL claim of $64,000 against $904,000 premium (7.1%). The main issue is class: fireworks manufacture and NAICS 325920 are prohibited under CLASS-01, which is a decline rule, and the application, covering email and loss run give no reason to doubt the finding. The location address and year built are missing, but supplying them would not change the recommendation to decline.",
+     "total_tiv": 4600000.0
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:20:44+00:00",
+   "actor": "agent:broker_request",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "broker_request",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "missing_items": [
+      {
+       "field": "locations[1].address",
+       "item": "Location 1: street address",
+       "severity": "required"
+      },
+      {
+       "field": "locations[1].year_built",
+       "item": "Location 1: year built",
+       "severity": "required"
+      }
+     ]
+    },
+    "meta": {
+     "agent": "broker_request",
+     "cost_usd": 0.00875,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 743,
+     "latency_ms": 5926,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 289,
+     "prompt_sha256": "3a6f6c09dc4aeb73",
+     "prompt_version": "broker_request.v2",
+     "request_id": "req_011CiZ5nv9hHeQEAHbXk5xcD",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "body": "Hi Sam,\n\nThank you for sending over the submission for Starburst Pyrotechnics & Events, Inc. (Tarnfield submission SUB-24105). To continue our review, we need the two items below, both for Location 1.\n\nLocation 1\n1. Street address\n2. Year built\n\nA reply to this email with both details is all we need. Please keep SUB-24105 in the subject line.\n\nThank you,\nTarnfield Underwriting",
+     "internal_note": "Both items are required and relate only to Location 1; there are no document conflicts to resolve. The email does not describe Location 1 beyond its number, so if the submission has a building name or description, consider adding it to help Sam identify the site.",
+     "subject": "Starburst Pyrotechnics & Events, Inc. (SUB-24105): 2 items needed for Location 1",
+     "to": "sokafor@ridgewaybrokers.example"
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:20:44+00:00",
+   "actor": "system:pipeline",
+   "actor_role": "system",
+   "event_type": "triage_completed",
+   "payload": {
+    "agent_recommendation": "DECLINE",
+    "confidence": "medium",
+    "note": "Recommendation only. Awaiting an underwriter's decision.",
+    "status": "needs_info"
+   }
+  }
+ ]
+}

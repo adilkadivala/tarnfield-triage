@@ -1,0 +1,18 @@
+{% set steps = [('intake','Intake agent','Reading documents and extracting the submission'),
+                ('checks','Rules and lookups','Appetite rules in code, completeness, policy system history'),
+                ('appetite','Appetite agent','Judgement rules, each finding cited to the guide'),
+                ('risk','Risk agent','Summary, loss analysis and recommendation'),
+                ('broker_request','Broker request agent','Drafting the request for missing items')] %}
+{% set names = steps|map(attribute=0)|list %}
+{% set cur = names.index(sub.run_progress) if sub.run_progress in names else -1 %}
+<div class="progress" {% if sub.status == 'processing' %}hx-get="/submissions/{{ sub.id }}/progress" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %}>
+  <h3>Agents working on {{ sub.id }}</h3>
+  <ol>
+  {% for key, label, desc in steps %}
+    <li class="{{ 'done' if loop.index0 < cur else ('now' if loop.index0 == cur else '') }}">
+      <b>{{ label }}</b><span class="muted small">{{ desc }}</span>
+    </li>
+  {% endfor %}
+  </ol>
+  <p class="muted small">Typically 1–3 minutes. This page updates by itself.</p>
+</div>

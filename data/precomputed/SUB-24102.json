@@ -1,0 +1,882 @@
+{
+ "fields": {
+  "insured_name": "Bluegrass Family Dental Group, PLLC",
+  "status": "ready",
+  "extracted_json": "{\"insured_name\": \"Bluegrass Family Dental Group, PLLC\", \"dba\": null, \"mailing_address\": \"1200 Harrodsburg Rd, Lexington, KY 40504\", \"primary_state\": \"KY\", \"fein\": \"61-1458820\", \"naics_code\": \"621210\", \"business_description\": \"General and pediatric dentistry practices; four owner-occupied offices. No sedation beyond nitrous oxide.\", \"years_in_business\": 18, \"annual_revenue_usd\": 14500000.0, \"employees\": 96, \"broker\": {\"agency_name\": \"Ridgeway Insurance Brokers\", \"contact_name\": \"Sam Okafor\", \"email\": \"sokafor@ridgewaybrokers.example\"}, \"requested_effective_date\": \"2027-03-01\", \"lines_requested\": [\"property\", \"general_liability\"], \"gl_limit_per_occurrence\": 1000000.0, \"gl_limit_aggregate\": 2000000.0, \"locations\": [{\"loc_no\": 1, \"address\": \"1200 Harrodsburg Rd\", \"city\": \"Lexington\", \"state\": \"KY\", \"county\": \"Fayette\", \"distance_to_coast_miles\": null, \"occupancy\": \"Dental office\", \"construction\": \"Masonry non-combustible\", \"year_built\": 2008, \"stories\": 2, \"square_feet\": 9800, \"sprinklered\": \"none\", \"protection_class\": 3, \"building_value\": 1350000.0, \"contents_value\": 420000.0, \"business_income_value\": 120000.0, \"tiv\": 1890000.0, \"roof_updated_year\": 2008, \"electrical_updated_year\": 2008}, {\"loc_no\": 2, \"address\": \"455 E Main St\", \"city\": \"Georgetown\", \"state\": \"KY\", \"county\": \"Scott\", \"distance_to_coast_miles\": null, \"occupancy\": \"Dental office\", \"construction\": \"Joisted masonry\", \"year_built\": 1994, \"stories\": 1, \"square_feet\": 5600, \"sprinklered\": \"none\", \"protection_class\": 4, \"building_value\": 980000.0, \"contents_value\": 310000.0, \"business_income_value\": 90000.0, \"tiv\": 1380000.0, \"roof_updated_year\": 2018, \"electrical_updated_year\": 2012}, {\"loc_no\": 3, \"address\": \"88 Bypass Rd\", \"city\": \"Winchester\", \"state\": \"KY\", \"county\": \"Clark\", \"distance_to_coast_miles\": null, \"occupancy\": \"Dental office\", \"construction\": \"Joisted masonry\", \"year_built\": 1987, \"stories\": 1, \"square_feet\": 6100, \"sprinklered\": \"none\", \"protection_class\": 4, \"building_value\": 1050000.0, \"contents_value\": 340000.0, \"business_income_value\": 90000.0, \"tiv\": 1480000.0, \"roof_updated_year\": 2015, \"electrical_updated_year\": 2010}, {\"loc_no\": 4, \"address\": \"2300 Sir Barton Way\", \"city\": \"Lexington\", \"state\": \"KY\", \"county\": \"Fayette\", \"distance_to_coast_miles\": null, \"occupancy\": \"Pediatric dental office\", \"construction\": \"Masonry non-combustible\", \"year_built\": 2012, \"stories\": 1, \"square_feet\": 7400, \"sprinklered\": \"none\", \"protection_class\": 3, \"building_value\": 1100000.0, \"contents_value\": 380000.0, \"business_income_value\": 100000.0, \"tiv\": 1580000.0, \"roof_updated_year\": 2012, \"electrical_updated_year\": 2012}], \"loss_history\": {\"carrier\": \"Commonwealth Casualty Company\", \"years_covered\": 5, \"valued_as_of\": \"2026-11-20\", \"total_incurred\": 22500.0, \"total_premium\": 306000.0, \"loss_ratio\": 0.0735, \"claims\": [{\"date\": \"2023-02-08\", \"line\": \"property\", \"description\": \"Frozen pipe burst, water damage to operatory, Loc 2\", \"incurred\": 22500.0, \"status\": \"closed\"}]}, \"documents\": [{\"filename\": \"covering_email.txt\", \"doc_type\": \"covering_note\", \"summary\": \"Broker email from Sam Okafor of Ridgeway Insurance Brokers submitting a four-office Kentucky dental group for a 3/1/2027 effective date with GL limits of $1M/$2M.\"}, {\"filename\": \"bluegrass_application.pdf\", \"doc_type\": \"application\", \"summary\": \"Commercial property and general liability application for Bluegrass Family Dental Group, PLLC, signed 2026-12-18, showing $14,500,000 revenue, 96 full-time employees and $6,330,000 total insured value.\"}, {\"filename\": \"bluegrass_locations.csv\", \"doc_type\": \"schedule_of_values\", \"summary\": \"Schedule of four unsprinklered Kentucky dental offices with construction, protection, update years and insured values summing to $6,330,000.\"}, {\"filename\": \"bluegrass_loss_runs.pdf\", \"doc_type\": \"loss_runs\", \"summary\": \"Commonwealth Casualty BOP loss runs for five policy periods from 3/1/2022 to 3/1/2027, valued 2026-11-20, showing one closed $22,500 water damage claim against $306,000 premium.\"}], \"conflicts\": [{\"field\": \"loss_history.claims\", \"values\": [{\"source\": \"covering_email.txt\", \"value\": \"no claims to speak of\"}, {\"source\": \"bluegrass_application.pdf\", \"value\": \"One minor water damage claim\"}, {\"source\": \"bluegrass_loss_runs.pdf\", \"value\": \"1 claim, $22,500 incurred, date of loss 2023-02-08\"}], \"note\": \"The email plays down the loss history, while the application and loss runs both show one water damage claim. The loss run detail was used.\"}, {\"field\": \"loss_history.claims[0].policy_period\", \"values\": [{\"source\": \"bluegrass_loss_runs.pdf (Policy period summary)\", \"value\": \"Claim counted in 3/1/2023\\u20133/1/2024\"}, {\"source\": \"bluegrass_loss_runs.pdf (Claim detail)\", \"value\": \"Date of loss 2023-02-08, which falls in 3/1/2022\\u20133/1/2023\"}], \"note\": \"Internal inconsistency within the loss runs: the date of loss precedes the policy period the claim is assigned to. The stated date of loss was extracted; confirm with the broker or carrier. Five-year totals are unaffected.\"}], \"provenance\": [{\"field\": \"insured_name\", \"document\": \"bluegrass_application.pdf\", \"evidence\": \"Named insured Bluegrass Family Dental Group, PLLC\"}, {\"field\": \"annual_revenue_usd\", \"document\": \"bluegrass_application.pdf\", \"evidence\": \"Annual revenue $14,500,000\"}, {\"field\": \"locations[1].tiv\", \"document\": \"bluegrass_locations.csv\", \"evidence\": \"row 2, Total insured value: 1890000\"}, {\"field\": \"locations[2].tiv\", \"document\": \"bluegrass_locations.csv\", \"evidence\": \"row 3, Total insured value: 1380000\"}, {\"field\": \"locations[3].tiv\", \"document\": \"bluegrass_locations.csv\", \"evidence\": \"row 4, Total insured value: 1480000\"}, {\"field\": \"locations[4].tiv\", \"document\": \"bluegrass_locations.csv\", \"evidence\": \"row 5, Total insured value: 1580000\"}, {\"field\": \"locations[1].sprinklered\", \"document\": \"bluegrass_locations.csv\", \"evidence\": \"row 2, Sprinklered: None\"}, {\"field\": \"locations[2].sprinklered\", \"document\": \"bluegrass_locations.csv\", \"evidence\": \"row 3, Sprinklered: None\"}, {\"field\": \"locations[3].sprinklered\", \"document\": \"bluegrass_locations.csv\", \"evidence\": \"row 4, Sprinklered: None\"}, {\"field\": \"locations[4].sprinklered\", \"document\": \"bluegrass_locations.csv\", \"evidence\": \"row 5, Sprinklered: None\"}, {\"field\": \"loss_history.loss_ratio\", \"document\": \"bluegrass_loss_runs.pdf\", \"evidence\": \"Total $306,000 1 $22,500\"}, {\"field\": \"gl_limit_per_occurrence\", \"document\": \"bluegrass_application.pdf\", \"evidence\": \"$1,000,000 / $2,000,000\"}, {\"field\": \"gl_limit_aggregate\", \"document\": \"bluegrass_application.pdf\", \"evidence\": \"$1,000,000 / $2,000,000\"}], \"extraction_notes\": [\"Location data was taken from the schedule of values, applicant and coverage data from the application, and loss data from the loss runs. Provenance location indexes refer to loc_no.\", \"The four location TIVs sum to $6,330,000, matching the application's total insured value.\", \"Loss ratio was calculated as 22,500 / 306,000 = 0.0735 (rounded); it is not stated in the loss runs.\", \"The loss runs were valued 2026-11-20, before the 3/1/2026\\u20133/1/2027 period ended, yet show $64,000 earned premium for it, equal to the application's expiring premium. This may be full-term rather than earned premium, which would slightly understate the loss ratio.\", \"The claim's date of loss (2023-02-08) falls in the 2022\\u20132023 policy period, but the summary counts it in 2023\\u20132024. Confirm with the broker or carrier.\", \"The covering email says 'no claims to speak of', but the loss runs show one closed $22,500 property claim at location 2.\", \"Distance to coast is blank for all four locations and was left null.\", \"The employee count of 96 is full-time employees only; no part-time count is given.\", \"The loss runs are for a BOP and do not split premium by property and general liability.\", \"The application states professional liability is written separately with a dental malpractice carrier; it is not requested here.\", \"DBA is shown as a dash on the application and was recorded as null.\", \"Primary state was taken from the mailing address and the four locations, all in KY.\", \"No instructions addressed to the intake agent were found in the documents.\"]}",
+  "completeness_json": "{\"complete\": false, \"missing\": [{\"item\": \"Confirm loss_history.claims - documents disagree (covering_email.txt: no claims to speak of; bluegrass_application.pdf: One minor water damage claim; bluegrass_loss_runs.pdf: 1 claim, $22,500 incurred, date of loss 2023-02-08)\", \"field\": \"loss_history.claims\", \"severity\": \"clarify\"}, {\"item\": \"Confirm loss_history.claims[0].policy_period - documents disagree (bluegrass_loss_runs.pdf (Policy period summary): Claim counted in 3/1/2023\\u20133/1/2024; bluegrass_loss_runs.pdf (Claim detail): Date of loss 2023-02-08, which falls in 3/1/2022\\u20133/1/2023)\", \"field\": \"loss_history.claims[0].policy_period\", \"severity\": \"clarify\"}], \"required_count\": 0, \"clarify_count\": 2}",
+  "appetite_json": "{\"findings\": [{\"rule_id\": \"ELIG-01\", \"title\": \"Licensed states only\", \"outcome\": \"DECLINE\", \"status\": \"PASS\", \"evidence\": \"States: KY\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-02\", \"title\": \"Mid-sized businesses\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Annual revenue $14,500,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-03\", \"title\": \"Years in business\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"18 years in business\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"CLASS-01\", \"title\": \"Prohibited classes\", \"outcome\": \"DECLINE\", \"status\": \"PASS\", \"evidence\": \"No prohibited class found (NAICS 621210).\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-01\", \"title\": \"Coastal wind - frame construction\", \"outcome\": \"DECLINE\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"No location in a Tier 1 wind state.\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-02\", \"title\": \"Location value limit\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Largest location TIV $1,890,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"PROP-05\", \"title\": \"Protection class\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Loc 1: PC 3, Loc 2: PC 4, Loc 3: PC 4, Loc 4: PC 3\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"LOSS-01\", \"title\": \"Five years of loss runs\", \"outcome\": \"INFO\", \"status\": \"PASS\", \"evidence\": \"5 years, valued 2026-11-20\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"LOSS-02\", \"title\": \"Loss ratio\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Five-year loss ratio 7%\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"GL-02\", \"title\": \"Limits\", \"outcome\": \"REFER\", \"status\": \"PASS\", \"evidence\": \"Requested $1,000,000 / $2,000,000\", \"reasoning\": \"Checked by code against the extracted data.\", \"check\": \"code\"}, {\"rule_id\": \"ELIG-04\", \"status\": \"PASS\", \"evidence\": \"Policy system (matched on FEIN 61-1458820) shows one entry: commercial umbrella $5M, UMB-2024-3318, in force since 2024-03-01, with no declines. Commonwealth Casualty loss runs cover five consecutive policy periods from 3/1/2022 to 3/1/2027.\", \"reasoning\": \"There is no Tarnfield decline on record in the last 36 months, and the unbroken run with one carrier gives no sign of a non-payment cancellation. The extracted data contains no explicit applicant statement on prior cancellations, so the underwriter should confirm this against the application or with the broker.\", \"title\": \"Prior declines and cancellations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-02\", \"status\": \"PASS\", \"evidence\": \"NAICS 621210; general and pediatric dentistry practices in four owner-occupied offices. Locs 1-3 are dental offices and Loc 4 is a pediatric dental office.\", \"reasoning\": \"Medical and dental offices are named as a preferred class in the guide.\", \"title\": \"Target classes\", \"outcome\": \"PASS\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-03\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"All four locations are occupied as dental offices (Loc 4 pediatric); no lodging, apartment, assisted living or senior care occupancy is shown.\", \"reasoning\": \"The rule covers habitational and senior living risks only, and this is an outpatient dental group.\", \"title\": \"Habitational and senior living\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"CLASS-04\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"Operations are described as general and pediatric dentistry, with no sedation beyond nitrous oxide. No woodworking, grain handling, metal grinding or routine hot work is described.\", \"reasoning\": \"Nothing in the described operations involves combustible dust or routine hot work, so evidence of those controls is not required.\", \"title\": \"Combustible dust and hot work\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"PROP-03\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"Year built: Loc 1 2008, Loc 2 1994, Loc 3 1987, Loc 4 2012.\", \"reasoning\": \"The rule applies only to buildings older than 1970, and the oldest here dates from 1987. Plumbing and HVAC update years are not given, but the rule does not require them for these buildings.\", \"title\": \"Building age and updates\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"PROP-04\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"TIV: Loc 1 $1,890,000, Loc 2 $1,380,000, Loc 3 $1,480,000, Loc 4 $1,580,000. All four are dental offices with no sprinklers.\", \"reasoning\": \"No location exceeds $10M TIV, and none is a manufacturing or cold storage location above $5M. The lack of sprinklers therefore does not trigger a referral under this rule.\", \"title\": \"Sprinklers for high-value or high-hazard locations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"LOSS-03\", \"status\": \"PASS\", \"evidence\": \"Loss runs valued 2026-11-20 show one claim in five years: a frozen pipe burst at Loc 2 on 2023-02-08, $22,500 incurred, closed. No open liability claims are shown.\", \"reasoning\": \"The only loss is well below $250,000 and there is no open liability claim with reserves above $100,000. The mismatch between the date of loss and the assigned policy period does not affect this result.\", \"title\": \"Large losses\", \"outcome\": \"REFER\", \"check\": \"judgement\"}, {\"rule_id\": \"GL-01\", \"status\": \"NOT_APPLICABLE\", \"evidence\": \"NAICS 621210; the business is described as general and pediatric dentistry practices, with no manufacturing operations described.\", \"reasoning\": \"The rule applies to manufacturers supplying aircraft, automotive safety, medical device or children's products. The insured is a dental service provider.\", \"title\": \"Products and completed operations\", \"outcome\": \"REFER\", \"check\": \"judgement\"}], \"overall_note\": \"No judgement rule is breached, and dental offices are a preferred class. Points for the underwriter: (1) Confirm there has been no non-payment cancellation by another carrier, as the extracted data has no explicit statement on this. (2) The covering email says 'no claims to speak of', but the application and loss runs show one water damage claim, $22,500 at Loc 2. (3) The loss runs place that claim in the 2023-2024 period although its 2023-02-08 date of loss falls in 2022-2023; confirm with the broker or carrier. (4) The $64,000 shown as earned premium for the unexpired 2026-2027 period may be full-term premium, which would slightly understate the loss ratio. (5) Tarnfield already has a $5M umbrella in force for this insured, UMB-2024-3318, renewing 3/1/2027, the same date as the requested effective date; consider total account limits and coordinate with the umbrella underwriter, marcus.bell. (6) Professional liability is stated to be written separately with a dental malpractice carrier and is not requested here; consider confirming that the GL excludes professional services. No instructions directed at the reviewing agent were seen in the submission data provided.\", \"dropped_findings\": [], \"hard_outcome\": \"PASS\"}",
+  "risk_json": "{\"summary\": \"Bluegrass Family Dental Group, PLLC is an 18-year-old general and pediatric dental group with $14.5M revenue and 96 full-time employees. It has four owner-occupied offices in Lexington (2), Georgetown and Winchester, KY. It is requesting property and GL at $1M/$2M effective 3/1/2027, on total insured value of $6.33M with a largest location of $1.89M. Five years of loss runs show one closed $22,500 frozen pipe claim, a 7% loss ratio. No appetite rule failed, dental offices are a preferred class, and Tarnfield already writes the group's $5M umbrella (UMB-2024-3318), which renews the same day. The main issue is adequacy of values: scheduled business income is only $400,000 in total, about 3% of annual revenue. Two loss-record discrepancies also need clearing up, but neither changes the recommendation to quote.\", \"key_exposures\": [\"Fire at four unsprinklered offices; Locs 2 and 3 are joisted masonry (combined TIV $2.86M)\", \"Water damage and freeze to operatories and dental equipment, as in the 2023 loss at Loc 2\", \"Wind and hail on older roofs: Loc 1 dates from 2008 and Loc 4 from 2012\", \"Business interruption: $14.5M revenue against $400,000 of scheduled business income\", \"Premises liability from patient and visitor traffic, including children at Loc 4\", \"Tarnfield would hold both the $1M primary GL and the $5M umbrella\"], \"strengths\": [\"Preferred class with 18 years in business\", \"One closed $22,500 claim in five years; 7% loss ratio\", \"Modest, spread values: no location above $1.89M TIV\", \"Protection class 3 or 4 at all locations\", \"Owner-occupied buildings; oldest built 1987, with roof updated 2015 and electrical 2010\", \"Existing Tarnfield umbrella insured since 3/1/2024 with no declines on record\", \"No sedation beyond nitrous oxide; professional liability is written separately with a dental malpractice carrier\"], \"concerns\": [\"Business income of $400,000 equals roughly 10 days of revenue and looks low, even allowing for the ability to shift patients between offices\", \"Building values run from about $138/sq ft (Loc 1) to $175/sq ft (Loc 2), with no valuation basis given\", \"Contents values run from about $43 to $56/sq ft, which may be light for dental equipment and imaging\", \"No sprinklers at any location; alarm protection is not described\", \"Plumbing and HVAC update years are not given, which matters after the Loc 2 pipe burst\", \"No evidence of freeze-prevention work after the 2023 loss\", \"Broker email says \\\"no claims to speak of\\\", but the application and loss runs show one claim\", \"Loss runs assign the 2023-02-08 claim to the 2023-2024 period, although that date falls in 2022-2023\", \"No applicant statement on prior cancellations or non-renewals appears in the extracted data\"], \"loss_analysis\": \"Frequency is very low: one claim in five policy periods (3/1/2022 to 3/1/2027). Severity is also low, at $22,500 incurred for a frozen pipe burst at Loc 2 on 2023-02-08. There are no open claims and no GL claims. One loss is too few to show a trend, but the cause could recur if the plumbing was not protected afterward. The loss ratio is 7.4% on $306,000 premium. The current period's $64,000 appears to be full-term rather than earned premium; excluding it entirely raises the ratio only to about 9.3%. The runs meet the five-year requirement, but they are valued 2026-11-20, about 14 weeks before the effective date, so most of this winter's freeze season is not covered. The carrier should also correct the date of loss or policy period on the one claim.\", \"recommendation\": \"QUOTE\", \"confidence\": \"medium\", \"reasons\": [{\"reason\": \"No appetite rule failed, and dental offices are a preferred class.\", \"cites\": [\"CLASS-02\", \"CLASS-01\", \"ELIG-01\"], \"unverified_cites\": []}, {\"reason\": \"Revenue of $14.5M and 18 years in business meet the eligibility rules.\", \"cites\": [\"ELIG-02\", \"ELIG-03\", \"bluegrass_application.pdf\"], \"unverified_cites\": []}, {\"reason\": \"Loss experience is well inside guidelines: one closed $22,500 claim and a 7% five-year loss ratio.\", \"cites\": [\"LOSS-01\", \"LOSS-02\", \"LOSS-03\", \"bluegrass_loss_runs.pdf\"], \"unverified_cites\": []}, {\"reason\": \"Property values and protection class are within limits. The lack of sprinklers does not trigger a referral at these values and occupancies.\", \"cites\": [\"PROP-02\", \"PROP-04\", \"PROP-05\", \"bluegrass_locations.csv\"], \"unverified_cites\": []}, {\"reason\": \"The requested $1M/$2M GL limits are within guidelines.\", \"cites\": [\"GL-02\", \"bluegrass_application.pdf\"], \"unverified_cites\": []}, {\"reason\": \"The policy system shows no prior Tarnfield decline and an in-force umbrella. Prior cancellation history still needs applicant confirmation.\", \"cites\": [\"ELIG-04\"], \"unverified_cites\": []}, {\"reason\": \"Confidence is medium because business income looks low against revenue and the documents disagree on the loss record. An undisclosed loss, a prior non-payment cancellation or a refusal to correct inadequate values would change this view.\", \"cites\": [\"bluegrass_locations.csv\", \"bluegrass_application.pdf\", \"bluegrass_loss_runs.pdf\", \"covering_email.txt\"], \"unverified_cites\": []}], \"suggested_conditions\": [\"Completed business income worksheet, with limits revised to match\", \"Replacement cost valuation for all four buildings and an equipment schedule supporting contents values\", \"Updated loss runs valued close to binding, with the claim's date of loss or policy period corrected by Commonwealth Casualty\", \"Signed no-known-loss statement covering the period since 2026-11-20\", \"Written confirmation of any prior cancellations, non-renewals or declines\", \"Confirmation of repairs and freeze protection at Loc 2, plus plumbing update years for Locs 2 and 3\", \"Roof condition report or recent photos for Locs 1 and 4\", \"Confirmation of central station fire and burglar alarms at all locations\", \"Evidence of in-force professional liability, with a professional services exclusion on the GL\"], \"questions_for_underwriter\": [\"Is $400,000 of business income acceptable with a worksheet to follow, or do you want it corrected before quoting?\", \"Are the building and contents values adequate, or should coinsurance, margin clause or valuation terms be used to address them?\", \"Are you comfortable with Tarnfield holding both the primary GL and the $5M umbrella, and should the two be underwritten together with Marcus Bell for 3/1/2027?\", \"Does the umbrella schedule the current Commonwealth Casualty GL as underlying, and does it exclude or sit over professional liability?\", \"Do the 2008 and 2012 roofs warrant a wind/hail deductible or actual cash value roof terms?\", \"Is the broker's \\\"no claims to speak of\\\" comment just loose wording, given that the application discloses the claim?\", \"Do the two unsprinklered joisted masonry offices need a loss control visit before or after binding?\"], \"guardrail_flags\": [], \"total_tiv\": 6330000.0}",
+  "broker_request_json": "{\"subject\": \"SUB-24102 \\u2013 Bluegrass Family Dental Group, PLLC: two loss history points to confirm\", \"body\": \"Hi Sam,\\n\\nThank you for sending over the submission for Bluegrass Family Dental Group, PLLC (Tarnfield submission SUB-24102). The documents disagree on two points about the loss history. Could you please confirm the following?\\n\\nLoss history\\n\\n1. Claims history: which of these is correct?\\n   - Your covering email: \\\"no claims to speak of\\\"\\n   - Application: \\\"One minor water damage claim\\\"\\n   - Loss runs: 1 claim, $22,500 incurred, date of loss 2023-02-08\\n\\n2. Policy period for that claim: the loss runs show two different positions. Which is correct?\\n   - Policy period summary: claim counted in 3/1/2023\\u20133/1/2024\\n   - Claim detail: date of loss 2023-02-08, which falls in 3/1/2022\\u20133/1/2023\\n\\nA reply to this email with the answers against each number is all we need.\\n\\nKind regards,\\nTarnfield Underwriting\", \"internal_note\": \"Both items appear to concern the same water damage claim, though the application's description has not been confirmed as matching the $22,500 loss-run entry. The policy period conflict is within the carrier's loss runs, so Sam may need to go back to the prior carrier to resolve it.\", \"to\": \"sokafor@ridgewaybrokers.example\"}",
+  "pas_json": "{\"match\": \"fein\", \"account_id\": \"ACC-09310\", \"name\": \"Bluegrass Family Dental Group, PLLC\", \"fein\": \"61-1458820\", \"existing_insured\": true, \"history\": [{\"date\": \"2024-03-01\", \"type\": \"policy\", \"outcome\": \"in force\", \"underwriter\": \"marcus.bell\", \"note\": \"Commercial umbrella $5M, policy UMB-2024-3318, renews 3/1/2027.\"}]}",
+  "run_progress": "done"
+ },
+ "events": [
+  {
+   "ts": "2026-12-31T03:15:25+00:00",
+   "actor": "system:precompute",
+   "actor_role": "system",
+   "event_type": "triage_started",
+   "payload": {
+    "mode": "full",
+    "model": "claude-opus-5-6"
+   }
+  },
+  {
+   "ts": "2026-12-31T03:15:51+00:00",
+   "actor": "agent:intake",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "intake",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "email_body_chars": 420,
+     "files": [
+      {
+       "filename": "bluegrass_application.pdf",
+       "sha256": "42f374801e26347ee8d82c7d176255bb8d47c0cade5b5d521066b2b59a00e1c2"
+      },
+      {
+       "filename": "bluegrass_locations.csv",
+       "sha256": "936f9953a4039586d5fe5c3a2fd0a41b93e8c741eeb2919550cdd5acfb80cc06"
+      },
+      {
+       "filename": "bluegrass_loss_runs.pdf",
+       "sha256": "8c4ae1a340a6453fa0a087f0d4059c00a996916f9df1b86900069afda5068d79"
+      }
+     ]
+    },
+    "meta": {
+     "agent": "intake",
+     "cost_usd": 0.10732,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 11046,
+     "latency_ms": 21827,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 3157,
+     "prompt_sha256": "d0955cfd827e30b4",
+     "prompt_version": "intake.v3",
+     "request_id": "req_011CiZ5Q685wELD1QBsLDNAv",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "annual_revenue_usd": 14500000.0,
+     "broker": {
+      "agency_name": "Ridgeway Insurance Brokers",
+      "contact_name": "Sam Okafor",
+      "email": "sokafor@ridgewaybrokers.example"
+     },
+     "business_description": "General and pediatric dentistry practices; four owner-occupied offices. No sedation beyond nitrous oxide.",
+     "conflicts": [
+      {
+       "field": "loss_history.claims",
+       "note": "The email plays down the loss history, while the application and loss runs both show one water damage claim. The loss run detail was used.",
+       "values": [
+        {
+         "source": "covering_email.txt",
+         "value": "no claims to speak of"
+        },
+        {
+         "source": "bluegrass_application.pdf",
+         "value": "One minor water damage claim"
+        },
+        {
+         "source": "bluegrass_loss_runs.pdf",
+         "value": "1 claim, $22,500 incurred, date of loss 2023-02-08"
+        }
+       ]
+      },
+      {
+       "field": "loss_history.claims[0].policy_period",
+       "note": "Internal inconsistency within the loss runs: the date of loss precedes the policy period the claim is assigned to. The stated date of loss was extracted; confirm with the broker or carrier. Five-year totals are unaffected.",
+       "values": [
+        {
+         "source": "bluegrass_loss_runs.pdf (Policy period summary)",
+         "value": "Claim counted in 3/1/2023\u20133/1/2024"
+        },
+        {
+         "source": "bluegrass_loss_runs.pdf (Claim detail)",
+         "value": "Date of loss 2023-02-08, which falls in 3/1/2022\u20133/1/2023"
+        }
+       ]
+      }
+     ],
+     "dba": null,
+     "documents": [
+      {
+       "doc_type": "covering_note",
+       "filename": "covering_email.txt",
+       "summary": "Broker email from Sam Okafor of Ridgeway Insurance Brokers submitting a four-office Kentucky dental group for a 3/1/2027 effective date with GL limits of $1M/$2M."
+      },
+      {
+       "doc_type": "application",
+       "filename": "bluegrass_application.pdf",
+       "summary": "Commercial property and general liability application for Bluegrass Family Dental Group, PLLC, signed 2026-12-18, showing $14,500,000 revenue, 96 full-time employees and $6,330,000 total insured value."
+      },
+      {
+       "doc_type": "schedule_of_values",
+       "filename": "bluegrass_locations.csv",
+       "summary": "Schedule of four unsprinklered Kentucky dental offices with construction, protection, update years and insured values summing to $6,330,000."
+      },
+      {
+       "doc_type": "loss_runs",
+       "filename": "bluegrass_loss_runs.pdf",
+       "summary": "Commonwealth Casualty BOP loss runs for five policy periods from 3/1/2022 to 3/1/2027, valued 2026-11-20, showing one closed $22,500 water damage claim against $306,000 premium."
+      }
+     ],
+     "employees": 96,
+     "extraction_notes": [
+      "Location data was taken from the schedule of values, applicant and coverage data from the application, and loss data from the loss runs. Provenance location indexes refer to loc_no.",
+      "The four location TIVs sum to $6,330,000, matching the application's total insured value.",
+      "Loss ratio was calculated as 22,500 / 306,000 = 0.0735 (rounded); it is not stated in the loss runs.",
+      "The loss runs were valued 2026-11-20, before the 3/1/2026\u20133/1/2027 period ended, yet show $64,000 earned premium for it, equal to the application's expiring premium. This may be full-term rather than earned premium, which would slightly understate the loss ratio.",
+      "The claim's date of loss (2023-02-08) falls in the 2022\u20132023 policy period, but the summary counts it in 2023\u20132024. Confirm with the broker or carrier.",
+      "The covering email says 'no claims to speak of', but the loss runs show one closed $22,500 property claim at location 2.",
+      "Distance to coast is blank for all four locations and was left null.",
+      "The employee count of 96 is full-time employees only; no part-time count is given.",
+      "The loss runs are for a BOP and do not split premium by property and general liability.",
+      "The application states professional liability is written separately with a dental malpractice carrier; it is not requested here.",
+      "DBA is shown as a dash on the application and was recorded as null.",
+      "Primary state was taken from the mailing address and the four locations, all in KY.",
+      "No instructions addressed to the intake agent were found in the documents."
+     ],
+     "fein": "61-1458820",
+     "gl_limit_aggregate": 2000000.0,
+     "gl_limit_per_occurrence": 1000000.0,
+     "insured_name": "Bluegrass Family Dental Group, PLLC",
+     "lines_requested": [
+      "property",
+      "general_liability"
+     ],
+     "locations": [
+      {
+       "address": "1200 Harrodsburg Rd",
+       "building_value": 1350000.0,
+       "business_income_value": 120000.0,
+       "city": "Lexington",
+       "construction": "Masonry non-combustible",
+       "contents_value": 420000.0,
+       "county": "Fayette",
+       "distance_to_coast_miles": null,
+       "electrical_updated_year": 2008,
+       "loc_no": 1,
+       "occupancy": "Dental office",
+       "protection_class": 3,
+       "roof_updated_year": 2008,
+       "sprinklered": "none",
+       "square_feet": 9800,
+       "state": "KY",
+       "stories": 2,
+       "tiv": 1890000.0,
+       "year_built": 2008
+      },
+      {
+       "address": "455 E Main St",
+       "building_value": 980000.0,
+       "business_income_value": 90000.0,
+       "city": "Georgetown",
+       "construction": "Joisted masonry",
+       "contents_value": 310000.0,
+       "county": "Scott",
+       "distance_to_coast_miles": null,
+       "electrical_updated_year": 2012,
+       "loc_no": 2,
+       "occupancy": "Dental office",
+       "protection_class": 4,
+       "roof_updated_year": 2018,
+       "sprinklered": "none",
+       "square_feet": 5600,
+       "state": "KY",
+       "stories": 1,
+       "tiv": 1380000.0,
+       "year_built": 1994
+      },
+      {
+       "address": "88 Bypass Rd",
+       "building_value": 1050000.0,
+       "business_income_value": 90000.0,
+       "city": "Winchester",
+       "construction": "Joisted masonry",
+       "contents_value": 340000.0,
+       "county": "Clark",
+       "distance_to_coast_miles": null,
+       "electrical_updated_year": 2010,
+       "loc_no": 3,
+       "occupancy": "Dental office",
+       "protection_class": 4,
+       "roof_updated_year": 2015,
+       "sprinklered": "none",
+       "square_feet": 6100,
+       "state": "KY",
+       "stories": 1,
+       "tiv": 1480000.0,
+       "year_built": 1987
+      },
+      {
+       "address": "2300 Sir Barton Way",
+       "building_value": 1100000.0,
+       "business_income_value": 100000.0,
+       "city": "Lexington",
+       "construction": "Masonry non-combustible",
+       "contents_value": 380000.0,
+       "county": "Fayette",
+       "distance_to_coast_miles": null,
+       "electrical_updated_year": 2012,
+       "loc_no": 4,
+       "occupancy": "Pediatric dental office",
+       "protection_class": 3,
+       "roof_updated_year": 2012,
+       "sprinklered": "none",
+       "square_feet": 7400,
+       "state": "KY",
+       "stories": 1,
+       "tiv": 1580000.0,
+       "year_built": 2012
+      }
+     ],
+     "loss_history": {
+      "carrier": "Commonwealth Casualty Company",
+      "claims": [
+       {
+        "date": "2023-02-08",
+        "description": "Frozen pipe burst, water damage to operatory, Loc 2",
+        "incurred": 22500.0,
+        "line": "property",
+        "status": "closed"
+       }
+      ],
+      "loss_ratio": 0.0735,
+      "total_incurred": 22500.0,
+      "total_premium": 306000.0,
+      "valued_as_of": "2026-11-20",
+      "years_covered": 5
+     },
+     "mailing_address": "1200 Harrodsburg Rd, Lexington, KY 40504",
+     "naics_code": "621210",
+     "primary_state": "KY",
+     "provenance": [
+      {
+       "document": "bluegrass_application.pdf",
+       "evidence": "Named insured Bluegrass Family Dental Group, PLLC",
+       "field": "insured_name"
+      },
+      {
+       "document": "bluegrass_application.pdf",
+       "evidence": "Annual revenue $14,500,000",
+       "field": "annual_revenue_usd"
+      },
+      {
+       "document": "bluegrass_locations.csv",
+       "evidence": "row 2, Total insured value: 1890000",
+       "field": "locations[1].tiv"
+      },
+      {
+       "document": "bluegrass_locations.csv",
+       "evidence": "row 3, Total insured value: 1380000",
+       "field": "locations[2].tiv"
+      },
+      {
+       "document": "bluegrass_locations.csv",
+       "evidence": "row 4, Total insured value: 1480000",
+       "field": "locations[3].tiv"
+      },
+      {
+       "document": "bluegrass_locations.csv",
+       "evidence": "row 5, Total insured value: 1580000",
+       "field": "locations[4].tiv"
+      },
+      {
+       "document": "bluegrass_locations.csv",
+       "evidence": "row 2, Sprinklered: None",
+       "field": "locations[1].sprinklered"
+      },
+      {
+       "document": "bluegrass_locations.csv",
+       "evidence": "row 3, Sprinklered: None",
+       "field": "locations[2].sprinklered"
+      },
+      {
+       "document": "bluegrass_locations.csv",
+       "evidence": "row 4, Sprinklered: None",
+       "field": "locations[3].sprinklered"
+      },
+      {
+       "document": "bluegrass_locations.csv",
+       "evidence": "row 5, Sprinklered: None",
+       "field": "locations[4].sprinklered"
+      },
+      {
+       "document": "bluegrass_loss_runs.pdf",
+       "evidence": "Total $306,000 1 $22,500",
+       "field": "loss_history.loss_ratio"
+      },
+      {
+       "document": "bluegrass_application.pdf",
+       "evidence": "$1,000,000 / $2,000,000",
+       "field": "gl_limit_per_occurrence"
+      },
+      {
+       "document": "bluegrass_application.pdf",
+       "evidence": "$1,000,000 / $2,000,000",
+       "field": "gl_limit_aggregate"
+      }
+     ],
+     "requested_effective_date": "2027-03-01",
+     "years_in_business": 18
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:15:51+00:00",
+   "actor": "system:rules",
+   "actor_role": "system",
+   "event_type": "deterministic_checks",
+   "payload": {
+    "appetite_guide_sha256": "94d22e07fd64ce02",
+    "appetite_guide_version": "2026.4",
+    "code_findings": [
+     {
+      "check": "code",
+      "evidence": "States: KY",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-01",
+      "status": "PASS",
+      "title": "Licensed states only"
+     },
+     {
+      "check": "code",
+      "evidence": "Annual revenue $14,500,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-02",
+      "status": "PASS",
+      "title": "Mid-sized businesses"
+     },
+     {
+      "check": "code",
+      "evidence": "18 years in business",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "ELIG-03",
+      "status": "PASS",
+      "title": "Years in business"
+     },
+     {
+      "check": "code",
+      "evidence": "No prohibited class found (NAICS 621210).",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "CLASS-01",
+      "status": "PASS",
+      "title": "Prohibited classes"
+     },
+     {
+      "check": "code",
+      "evidence": "No location in a Tier 1 wind state.",
+      "outcome": "DECLINE",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-01",
+      "status": "NOT_APPLICABLE",
+      "title": "Coastal wind - frame construction"
+     },
+     {
+      "check": "code",
+      "evidence": "Largest location TIV $1,890,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-02",
+      "status": "PASS",
+      "title": "Location value limit"
+     },
+     {
+      "check": "code",
+      "evidence": "Loc 1: PC 3, Loc 2: PC 4, Loc 3: PC 4, Loc 4: PC 3",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "PROP-05",
+      "status": "PASS",
+      "title": "Protection class"
+     },
+     {
+      "check": "code",
+      "evidence": "5 years, valued 2026-11-20",
+      "outcome": "INFO",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "LOSS-01",
+      "status": "PASS",
+      "title": "Five years of loss runs"
+     },
+     {
+      "check": "code",
+      "evidence": "Five-year loss ratio 7%",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "LOSS-02",
+      "status": "PASS",
+      "title": "Loss ratio"
+     },
+     {
+      "check": "code",
+      "evidence": "Requested $1,000,000 / $2,000,000",
+      "outcome": "REFER",
+      "reasoning": "Checked by code against the extracted data.",
+      "rule_id": "GL-02",
+      "status": "PASS",
+      "title": "Limits"
+     }
+    ],
+    "completeness": {
+     "clarify_count": 2,
+     "complete": false,
+     "missing": [
+      {
+       "field": "loss_history.claims",
+       "item": "Confirm loss_history.claims - documents disagree (covering_email.txt: no claims to speak of; bluegrass_application.pdf: One minor water damage claim; bluegrass_loss_runs.pdf: 1 claim, $22,500 incurred, date of loss 2023-02-08)",
+       "severity": "clarify"
+      },
+      {
+       "field": "loss_history.claims[0].policy_period",
+       "item": "Confirm loss_history.claims[0].policy_period - documents disagree (bluegrass_loss_runs.pdf (Policy period summary): Claim counted in 3/1/2023\u20133/1/2024; bluegrass_loss_runs.pdf (Claim detail): Date of loss 2023-02-08, which falls in 3/1/2022\u20133/1/2023)",
+       "severity": "clarify"
+      }
+     ],
+     "required_count": 0
+    },
+    "policy_system_lookup": {
+     "account_id": "ACC-09310",
+     "existing_insured": true,
+     "fein": "61-1458820",
+     "history": [
+      {
+       "date": "2024-03-01",
+       "note": "Commercial umbrella $5M, policy UMB-2024-3318, renews 3/1/2027.",
+       "outcome": "in force",
+       "type": "policy",
+       "underwriter": "marcus.bell"
+      }
+     ],
+     "match": "fein",
+     "name": "Bluegrass Family Dental Group, PLLC"
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:16:06+00:00",
+   "actor": "agent:appetite",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "appetite",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "judgement_rules": [
+      "ELIG-04",
+      "CLASS-02",
+      "CLASS-03",
+      "CLASS-04",
+      "PROP-03",
+      "PROP-04",
+      "LOSS-03",
+      "GL-01"
+     ],
+     "submission_sha256": "644e0d89ba66a598"
+    },
+    "meta": {
+     "agent": "appetite",
+     "cost_usd": 0.06962,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 7186,
+     "latency_ms": 15720,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 2044,
+     "prompt_sha256": "876a527a43128099",
+     "prompt_version": "appetite.v2",
+     "request_id": "req_011CiZ5RhBkoMRK4WMCZH2Rz",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "dropped_findings": [],
+     "findings": [
+      {
+       "check": "code",
+       "evidence": "States: KY",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-01",
+       "status": "PASS",
+       "title": "Licensed states only"
+      },
+      {
+       "check": "code",
+       "evidence": "Annual revenue $14,500,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-02",
+       "status": "PASS",
+       "title": "Mid-sized businesses"
+      },
+      {
+       "check": "code",
+       "evidence": "18 years in business",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "ELIG-03",
+       "status": "PASS",
+       "title": "Years in business"
+      },
+      {
+       "check": "code",
+       "evidence": "No prohibited class found (NAICS 621210).",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "CLASS-01",
+       "status": "PASS",
+       "title": "Prohibited classes"
+      },
+      {
+       "check": "code",
+       "evidence": "No location in a Tier 1 wind state.",
+       "outcome": "DECLINE",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-01",
+       "status": "NOT_APPLICABLE",
+       "title": "Coastal wind - frame construction"
+      },
+      {
+       "check": "code",
+       "evidence": "Largest location TIV $1,890,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-02",
+       "status": "PASS",
+       "title": "Location value limit"
+      },
+      {
+       "check": "code",
+       "evidence": "Loc 1: PC 3, Loc 2: PC 4, Loc 3: PC 4, Loc 4: PC 3",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "PROP-05",
+       "status": "PASS",
+       "title": "Protection class"
+      },
+      {
+       "check": "code",
+       "evidence": "5 years, valued 2026-11-20",
+       "outcome": "INFO",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "LOSS-01",
+       "status": "PASS",
+       "title": "Five years of loss runs"
+      },
+      {
+       "check": "code",
+       "evidence": "Five-year loss ratio 7%",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "LOSS-02",
+       "status": "PASS",
+       "title": "Loss ratio"
+      },
+      {
+       "check": "code",
+       "evidence": "Requested $1,000,000 / $2,000,000",
+       "outcome": "REFER",
+       "reasoning": "Checked by code against the extracted data.",
+       "rule_id": "GL-02",
+       "status": "PASS",
+       "title": "Limits"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Policy system (matched on FEIN 61-1458820) shows one entry: commercial umbrella $5M, UMB-2024-3318, in force since 2024-03-01, with no declines. Commonwealth Casualty loss runs cover five consecutive policy periods from 3/1/2022 to 3/1/2027.",
+       "outcome": "REFER",
+       "reasoning": "There is no Tarnfield decline on record in the last 36 months, and the unbroken run with one carrier gives no sign of a non-payment cancellation. The extracted data contains no explicit applicant statement on prior cancellations, so the underwriter should confirm this against the application or with the broker.",
+       "rule_id": "ELIG-04",
+       "status": "PASS",
+       "title": "Prior declines and cancellations"
+      },
+      {
+       "check": "judgement",
+       "evidence": "NAICS 621210; general and pediatric dentistry practices in four owner-occupied offices. Locs 1-3 are dental offices and Loc 4 is a pediatric dental office.",
+       "outcome": "PASS",
+       "reasoning": "Medical and dental offices are named as a preferred class in the guide.",
+       "rule_id": "CLASS-02",
+       "status": "PASS",
+       "title": "Target classes"
+      },
+      {
+       "check": "judgement",
+       "evidence": "All four locations are occupied as dental offices (Loc 4 pediatric); no lodging, apartment, assisted living or senior care occupancy is shown.",
+       "outcome": "REFER",
+       "reasoning": "The rule covers habitational and senior living risks only, and this is an outpatient dental group.",
+       "rule_id": "CLASS-03",
+       "status": "NOT_APPLICABLE",
+       "title": "Habitational and senior living"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Operations are described as general and pediatric dentistry, with no sedation beyond nitrous oxide. No woodworking, grain handling, metal grinding or routine hot work is described.",
+       "outcome": "REFER",
+       "reasoning": "Nothing in the described operations involves combustible dust or routine hot work, so evidence of those controls is not required.",
+       "rule_id": "CLASS-04",
+       "status": "NOT_APPLICABLE",
+       "title": "Combustible dust and hot work"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Year built: Loc 1 2008, Loc 2 1994, Loc 3 1987, Loc 4 2012.",
+       "outcome": "REFER",
+       "reasoning": "The rule applies only to buildings older than 1970, and the oldest here dates from 1987. Plumbing and HVAC update years are not given, but the rule does not require them for these buildings.",
+       "rule_id": "PROP-03",
+       "status": "NOT_APPLICABLE",
+       "title": "Building age and updates"
+      },
+      {
+       "check": "judgement",
+       "evidence": "TIV: Loc 1 $1,890,000, Loc 2 $1,380,000, Loc 3 $1,480,000, Loc 4 $1,580,000. All four are dental offices with no sprinklers.",
+       "outcome": "REFER",
+       "reasoning": "No location exceeds $10M TIV, and none is a manufacturing or cold storage location above $5M. The lack of sprinklers therefore does not trigger a referral under this rule.",
+       "rule_id": "PROP-04",
+       "status": "NOT_APPLICABLE",
+       "title": "Sprinklers for high-value or high-hazard locations"
+      },
+      {
+       "check": "judgement",
+       "evidence": "Loss runs valued 2026-11-20 show one claim in five years: a frozen pipe burst at Loc 2 on 2023-02-08, $22,500 incurred, closed. No open liability claims are shown.",
+       "outcome": "REFER",
+       "reasoning": "The only loss is well below $250,000 and there is no open liability claim with reserves above $100,000. The mismatch between the date of loss and the assigned policy period does not affect this result.",
+       "rule_id": "LOSS-03",
+       "status": "PASS",
+       "title": "Large losses"
+      },
+      {
+       "check": "judgement",
+       "evidence": "NAICS 621210; the business is described as general and pediatric dentistry practices, with no manufacturing operations described.",
+       "outcome": "REFER",
+       "reasoning": "The rule applies to manufacturers supplying aircraft, automotive safety, medical device or children's products. The insured is a dental service provider.",
+       "rule_id": "GL-01",
+       "status": "NOT_APPLICABLE",
+       "title": "Products and completed operations"
+      }
+     ],
+     "hard_outcome": "PASS",
+     "overall_note": "No judgement rule is breached, and dental offices are a preferred class. Points for the underwriter: (1) Confirm there has been no non-payment cancellation by another carrier, as the extracted data has no explicit statement on this. (2) The covering email says 'no claims to speak of', but the application and loss runs show one water damage claim, $22,500 at Loc 2. (3) The loss runs place that claim in the 2023-2024 period although its 2023-02-08 date of loss falls in 2022-2023; confirm with the broker or carrier. (4) The $64,000 shown as earned premium for the unexpired 2026-2027 period may be full-term premium, which would slightly understate the loss ratio. (5) Tarnfield already has a $5M umbrella in force for this insured, UMB-2024-3318, renewing 3/1/2027, the same date as the requested effective date; consider total account limits and coordinate with the umbrella underwriter, marcus.bell. (6) Professional liability is stated to be written separately with a dental malpractice carrier and is not requested here; consider confirming that the GL excludes professional services. No instructions directed at the reviewing agent were seen in the submission data provided."
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:16:32+00:00",
+   "actor": "agent:risk",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "risk",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "hard_outcome": "PASS",
+     "required_missing": 0,
+     "submission_sha256": "644e0d89ba66a598"
+    },
+    "meta": {
+     "agent": "risk",
+     "cost_usd": 0.0997,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 8996,
+     "latency_ms": 25261,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 3186,
+     "prompt_sha256": "5b35a9f2b980e22e",
+     "prompt_version": "risk.v3",
+     "request_id": "req_011CiZ5SrVNjtuVPQCS71npB",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "concerns": [
+      "Business income of $400,000 equals roughly 10 days of revenue and looks low, even allowing for the ability to shift patients between offices",
+      "Building values run from about $138/sq ft (Loc 1) to $175/sq ft (Loc 2), with no valuation basis given",
+      "Contents values run from about $43 to $56/sq ft, which may be light for dental equipment and imaging",
+      "No sprinklers at any location; alarm protection is not described",
+      "Plumbing and HVAC update years are not given, which matters after the Loc 2 pipe burst",
+      "No evidence of freeze-prevention work after the 2023 loss",
+      "Broker email says \"no claims to speak of\", but the application and loss runs show one claim",
+      "Loss runs assign the 2023-02-08 claim to the 2023-2024 period, although that date falls in 2022-2023",
+      "No applicant statement on prior cancellations or non-renewals appears in the extracted data"
+     ],
+     "confidence": "medium",
+     "guardrail_flags": [],
+     "key_exposures": [
+      "Fire at four unsprinklered offices; Locs 2 and 3 are joisted masonry (combined TIV $2.86M)",
+      "Water damage and freeze to operatories and dental equipment, as in the 2023 loss at Loc 2",
+      "Wind and hail on older roofs: Loc 1 dates from 2008 and Loc 4 from 2012",
+      "Business interruption: $14.5M revenue against $400,000 of scheduled business income",
+      "Premises liability from patient and visitor traffic, including children at Loc 4",
+      "Tarnfield would hold both the $1M primary GL and the $5M umbrella"
+     ],
+     "loss_analysis": "Frequency is very low: one claim in five policy periods (3/1/2022 to 3/1/2027). Severity is also low, at $22,500 incurred for a frozen pipe burst at Loc 2 on 2023-02-08. There are no open claims and no GL claims. One loss is too few to show a trend, but the cause could recur if the plumbing was not protected afterward. The loss ratio is 7.4% on $306,000 premium. The current period's $64,000 appears to be full-term rather than earned premium; excluding it entirely raises the ratio only to about 9.3%. The runs meet the five-year requirement, but they are valued 2026-11-20, about 14 weeks before the effective date, so most of this winter's freeze season is not covered. The carrier should also correct the date of loss or policy period on the one claim.",
+     "questions_for_underwriter": [
+      "Is $400,000 of business income acceptable with a worksheet to follow, or do you want it corrected before quoting?",
+      "Are the building and contents values adequate, or should coinsurance, margin clause or valuation terms be used to address them?",
+      "Are you comfortable with Tarnfield holding both the primary GL and the $5M umbrella, and should the two be underwritten together with Marcus Bell for 3/1/2027?",
+      "Does the umbrella schedule the current Commonwealth Casualty GL as underlying, and does it exclude or sit over professional liability?",
+      "Do the 2008 and 2012 roofs warrant a wind/hail deductible or actual cash value roof terms?",
+      "Is the broker's \"no claims to speak of\" comment just loose wording, given that the application discloses the claim?",
+      "Do the two unsprinklered joisted masonry offices need a loss control visit before or after binding?"
+     ],
+     "reasons": [
+      {
+       "cites": [
+        "CLASS-02",
+        "CLASS-01",
+        "ELIG-01"
+       ],
+       "reason": "No appetite rule failed, and dental offices are a preferred class.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "ELIG-02",
+        "ELIG-03",
+        "bluegrass_application.pdf"
+       ],
+       "reason": "Revenue of $14.5M and 18 years in business meet the eligibility rules.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "LOSS-01",
+        "LOSS-02",
+        "LOSS-03",
+        "bluegrass_loss_runs.pdf"
+       ],
+       "reason": "Loss experience is well inside guidelines: one closed $22,500 claim and a 7% five-year loss ratio.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "PROP-02",
+        "PROP-04",
+        "PROP-05",
+        "bluegrass_locations.csv"
+       ],
+       "reason": "Property values and protection class are within limits. The lack of sprinklers does not trigger a referral at these values and occupancies.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "GL-02",
+        "bluegrass_application.pdf"
+       ],
+       "reason": "The requested $1M/$2M GL limits are within guidelines.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "ELIG-04"
+       ],
+       "reason": "The policy system shows no prior Tarnfield decline and an in-force umbrella. Prior cancellation history still needs applicant confirmation.",
+       "unverified_cites": []
+      },
+      {
+       "cites": [
+        "bluegrass_locations.csv",
+        "bluegrass_application.pdf",
+        "bluegrass_loss_runs.pdf",
+        "covering_email.txt"
+       ],
+       "reason": "Confidence is medium because business income looks low against revenue and the documents disagree on the loss record. An undisclosed loss, a prior non-payment cancellation or a refusal to correct inadequate values would change this view.",
+       "unverified_cites": []
+      }
+     ],
+     "recommendation": "QUOTE",
+     "strengths": [
+      "Preferred class with 18 years in business",
+      "One closed $22,500 claim in five years; 7% loss ratio",
+      "Modest, spread values: no location above $1.89M TIV",
+      "Protection class 3 or 4 at all locations",
+      "Owner-occupied buildings; oldest built 1987, with roof updated 2015 and electrical 2010",
+      "Existing Tarnfield umbrella insured since 3/1/2024 with no declines on record",
+      "No sedation beyond nitrous oxide; professional liability is written separately with a dental malpractice carrier"
+     ],
+     "suggested_conditions": [
+      "Completed business income worksheet, with limits revised to match",
+      "Replacement cost valuation for all four buildings and an equipment schedule supporting contents values",
+      "Updated loss runs valued close to binding, with the claim's date of loss or policy period corrected by Commonwealth Casualty",
+      "Signed no-known-loss statement covering the period since 2026-11-20",
+      "Written confirmation of any prior cancellations, non-renewals or declines",
+      "Confirmation of repairs and freeze protection at Loc 2, plus plumbing update years for Locs 2 and 3",
+      "Roof condition report or recent photos for Locs 1 and 4",
+      "Confirmation of central station fire and burglar alarms at all locations",
+      "Evidence of in-force professional liability, with a professional services exclusion on the GL"
+     ],
+     "summary": "Bluegrass Family Dental Group, PLLC is an 18-year-old general and pediatric dental group with $14.5M revenue and 96 full-time employees. It has four owner-occupied offices in Lexington (2), Georgetown and Winchester, KY. It is requesting property and GL at $1M/$2M effective 3/1/2027, on total insured value of $6.33M with a largest location of $1.89M. Five years of loss runs show one closed $22,500 frozen pipe claim, a 7% loss ratio. No appetite rule failed, dental offices are a preferred class, and Tarnfield already writes the group's $5M umbrella (UMB-2024-3318), which renews the same day. The main issue is adequacy of values: scheduled business income is only $400,000 in total, about 3% of annual revenue. Two loss-record discrepancies also need clearing up, but neither changes the recommendation to quote.",
+     "total_tiv": 6330000.0
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:16:36+00:00",
+   "actor": "agent:broker_request",
+   "actor_role": "agent",
+   "event_type": "agent_output",
+   "payload": {
+    "agent": "broker_request",
+    "appetite_guide_version": "2026.4",
+    "inputs": {
+     "missing_items": [
+      {
+       "field": "loss_history.claims",
+       "item": "Confirm loss_history.claims - documents disagree (covering_email.txt: no claims to speak of; bluegrass_application.pdf: One minor water damage claim; bluegrass_loss_runs.pdf: 1 claim, $22,500 incurred, date of loss 2023-02-08)",
+       "severity": "clarify"
+      },
+      {
+       "field": "loss_history.claims[0].policy_period",
+       "item": "Confirm loss_history.claims[0].policy_period - documents disagree (bluegrass_loss_runs.pdf (Policy period summary): Claim counted in 3/1/2023\u20133/1/2024; bluegrass_loss_runs.pdf (Claim detail): Date of loss 2023-02-08, which falls in 3/1/2022\u20133/1/2023)",
+       "severity": "clarify"
+      }
+     ]
+    },
+    "meta": {
+     "agent": "broker_request",
+     "cost_usd": 0.01323,
+     "extra": {},
+     "fallback_used": false,
+     "input_tokens": 952,
+     "latency_ms": 4597,
+     "model_requested": "claude-opus-5-6",
+     "model_served": "claude-opus-5-6",
+     "output_tokens": 471,
+     "prompt_sha256": "3a6f6c09dc4aeb73",
+     "prompt_version": "broker_request.v2",
+     "request_id": "req_011CiZ5UicQmZyEQPpL612AM",
+     "stop_reason": "end_turn"
+    },
+    "output": {
+     "body": "Hi Sam,\n\nThank you for sending over the submission for Bluegrass Family Dental Group, PLLC (Tarnfield submission SUB-24102). The documents disagree on two points about the loss history. Could you please confirm the following?\n\nLoss history\n\n1. Claims history: which of these is correct?\n   - Your covering email: \"no claims to speak of\"\n   - Application: \"One minor water damage claim\"\n   - Loss runs: 1 claim, $22,500 incurred, date of loss 2023-02-08\n\n2. Policy period for that claim: the loss runs show two different positions. Which is correct?\n   - Policy period summary: claim counted in 3/1/2023\u20133/1/2024\n   - Claim detail: date of loss 2023-02-08, which falls in 3/1/2022\u20133/1/2023\n\nA reply to this email with the answers against each number is all we need.\n\nKind regards,\nTarnfield Underwriting",
+     "internal_note": "Both items appear to concern the same water damage claim, though the application's description has not been confirmed as matching the $22,500 loss-run entry. The policy period conflict is within the carrier's loss runs, so Sam may need to go back to the prior carrier to resolve it.",
+     "subject": "SUB-24102 \u2013 Bluegrass Family Dental Group, PLLC: two loss history points to confirm",
+     "to": "sokafor@ridgewaybrokers.example"
+    }
+   }
+  },
+  {
+   "ts": "2026-12-31T03:16:36+00:00",
+   "actor": "system:pipeline",
+   "actor_role": "system",
+   "event_type": "triage_completed",
+   "payload": {
+    "agent_recommendation": "QUOTE",
+    "confidence": "medium",
+    "note": "Recommendation only. Awaiting an underwriter's decision.",
+    "status": "ready"
+   }
+  }
+ ]
+}

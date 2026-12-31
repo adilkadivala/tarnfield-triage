@@ -1,0 +1,152 @@
+# Tarnfield Commercial Insurance - Property & General Liability appetite guide (fictional stand-in)
+# Rules marked `check: code` are evaluated deterministically by app/appetite.py.
+# Rules marked `check: judgement` are assessed by the appetite agent, which must cite the rule id.
+version: "2026.4"
+effective: "2026-10-01"
+owner: "Underwriting Operations"
+authority_note: >
+  Agents never bind, quote or decline. A DECLINE outcome means "outside appetite - recommend decline";
+  a REFER outcome means the file needs an underwriter with the authority shown in the authority table.
+
+licensed_states: [AZ, CA, CO, GA, IL, IN, KY, MA, MI, NC, NJ, NY, OH, OR, PA, TN, TX, VA, WA, WI]
+
+authority_limits_usd:   # maximum total insured value (TIV) an underwriter may quote
+  underwriter: 25000000
+  senior_underwriter: 100000000
+
+sections:
+  - id: ELIG
+    title: Eligibility
+    rules:
+      - id: ELIG-01
+        title: Licensed states only
+        outcome: DECLINE
+        check: code
+        text: All insured locations must be in a state where Tarnfield is licensed (see licensed_states).
+      - id: ELIG-02
+        title: Mid-sized businesses
+        outcome: REFER
+        check: code
+        text: >
+          Target accounts have annual revenue between $2M and $250M. Accounts outside the band need an
+          underwriter referral.
+      - id: ELIG-03
+        title: Years in business
+        outcome: REFER
+        check: code
+        text: Businesses with fewer than 3 years under current ownership are referred.
+      - id: ELIG-04
+        title: Prior declines and cancellations
+        outcome: REFER
+        check: judgement
+        text: >
+          Any Tarnfield decline in the last 36 months, or any non-payment cancellation by another carrier,
+          must be referred with the reason the prior decline was made and what has changed since.
+
+  - id: CLASS
+    title: Classes of business
+    rules:
+      - id: CLASS-01
+        title: Prohibited classes
+        outcome: DECLINE
+        check: code
+        text: >
+          Not written: fireworks / explosives manufacture or storage, cannabis cultivation or dispensaries,
+          firearms and ammunition manufacture, crypto-mining facilities, demolition contractors,
+          amusement parks, waste-to-energy and chemical manufacturing.
+      - id: CLASS-02
+        title: Target classes
+        outcome: PASS
+        check: judgement
+        text: >
+          Preferred: light manufacturing, warehousing and distribution (including cold storage), offices,
+          medical and dental offices, retail, wholesale, food and beverage production, craft breweries
+          with fewer than 50,000 barrels a year.
+      - id: CLASS-03
+        title: Habitational and senior living
+        outcome: REFER
+        check: judgement
+        text: >
+          Hotels, motels, apartments, assisted living and senior care are written only by referral.
+          Assisted living and skilled nursing carry professional and abuse exposures that need a senior
+          underwriter.
+      - id: CLASS-04
+        title: Combustible dust and hot work
+        outcome: REFER
+        check: judgement
+        text: >
+          Operations with combustible dust (woodworking, grain, metal grinding) or routine hot work need
+          evidence of a dust collection system, a hot work permit program and housekeeping controls.
+          Without that evidence, refer.
+
+  - id: PROP
+    title: Property
+    rules:
+      - id: PROP-01
+        title: Coastal wind - frame construction
+        outcome: DECLINE
+        check: code
+        text: >
+          Frame or joisted masonry buildings within 1 mile of the coast in a Tier 1 wind county
+          (FL, TX Gulf coast, LA, MS, AL, SC, NC Outer Banks) are declined.
+      - id: PROP-02
+        title: Location value limit
+        outcome: REFER
+        check: code
+        text: Any single location with TIV above $30M is referred to a senior underwriter.
+      - id: PROP-03
+        title: Building age and updates
+        outcome: REFER
+        check: judgement
+        text: >
+          Buildings older than 1970 need roof, electrical, plumbing and HVAC updates within the last
+          25 years. If updates are unknown or older, refer.
+      - id: PROP-04
+        title: Sprinklers for high-value or high-hazard locations
+        outcome: REFER
+        check: judgement
+        text: >
+          Locations above $10M TIV, and any manufacturing or cold storage location above $5M, should be
+          fully sprinklered. Partial or no sprinklers is a referral.
+      - id: PROP-05
+        title: Protection class
+        outcome: REFER
+        check: code
+        text: Public protection class 9 or 10 locations are referred.
+
+  - id: LOSS
+    title: Loss experience
+    rules:
+      - id: LOSS-01
+        title: Five years of loss runs
+        outcome: INFO
+        check: code
+        text: Currently valued loss runs (within 90 days) covering five years are required for every submission.
+      - id: LOSS-02
+        title: Loss ratio
+        outcome: REFER
+        check: code
+        text: A five-year incurred loss ratio above 60% is referred.
+      - id: LOSS-03
+        title: Large losses
+        outcome: REFER
+        check: judgement
+        text: >
+          Any single loss above $250,000 in five years, or any open liability claim with reserves above
+          $100,000, is referred with a description of the corrective action taken.
+
+  - id: GL
+    title: General liability
+    rules:
+      - id: GL-01
+        title: Products and completed operations
+        outcome: REFER
+        check: judgement
+        text: >
+          Manufacturers whose products go into aircraft, automotive safety systems, medical devices or
+          children's products are referred.
+      - id: GL-02
+        title: Limits
+        outcome: REFER
+        check: code
+        text: Tarnfield writes up to $2M per occurrence / $4M aggregate. Higher requested limits are referred.
